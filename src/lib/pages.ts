@@ -1,0 +1,98 @@
+// 주소별 페이지에 쓰는 값. 빌드할 때 서버에서만 부른다. 숫자는 모두 저장된 결과에서 온다.
+import { FEW, items, pageSlugs, planner, region, rent, rules, week, type Choice, type ItemInfo } from './data.ts';
+import type { ItemKey } from './furnish.ts';
+import { homeOf, solveHome, zonesHome, type Home } from './home.ts';
+import type { Item, Rect } from './layout.ts';
+import { encode } from './share.ts';
+import type { Solved } from './solve.ts';
+import { basePick, itemsFor, startOf, type Pick } from './start.ts';
+import { josa, list } from './words.ts';
+
+export const label = (id: string) => rules.items[id as ItemKey]?.label ?? id;
+export const total = week.fit.set.length;
+
+// 첫 화면에서 처음 보여 주는 방. 살림이 하나 남고, 제품 하나를 바꾸면 다 들어가는 방을 고른다.
+// 순위가 바뀌어 앞의 방이 그렇지 않게 되면 다음 방으로 넘어간다.
+const ROOMS = [{ slug: 'seoul-dongjak', deposit: 1000, monthly: 60 }, { slug: 'seoul-seongbuk', deposit: 1000, monthly: 40 }, { slug: 'seoul-gwanak', deposit: 1000, monthly: 40 }];
+const solvable = ({ slug, ...at }: (typeof ROOMS)[number]) => { const { view } = startOf(planner, region(slug), at); return view.left.length > 0 && !!view.swaps?.some((s) => s.changes.length === 1 && s.gets.length === view.left.length); };
+const { slug: HOME, ...HOME_AT } = ROOMS.find(solvable) ?? ROOMS.at(-1)!;
+export { HOME, HOME_AT };
+export const base: Pick = { ...basePick(planner), ...HOME_AT };
+
+// 놓아 본 방 ------------------------------------------------------------
+export type Still = Solved & { home: Home; items: Item[]; zones: Record<string, Rect[]>; m2: number };
+const seen = new Map<string, Still>();
+/** 바닥 m2㎡인 길쭉한 방에 살림을 놓은 모습 */
+export function still(m2: number, pick: Pick = base): Still {
+  const key = JSON.stringify([m2, pick.chosen]), have = seen.get(key);
+  if (have) return have;
+  const home = homeOf(1, 'long', m2 + rules.bathKitchenEntry_m2, planner.shares), all = itemsFor(pick, planner), s = solveHome(home, all), now = zonesHome(home, s.placed, all);
+  const zones = Object.fromEntries(s.placed.map((p) => [p.id, p.zones.length ? p.zones : now[p.id] ?? []]));
+  const got = { ...s, home, items: all, zones, m2 };
+  seen.set(key, got);
+  return got;
+}
+export const floorOf = (area: number) => Math.round((area - rules.bathKitchenEntry_m2) * 10) / 10;
+/** '7개가 다 들어가요', '소파를 빼면 6개가 들어가요' */
+export function fits(s: Still) {
+  const left = s.left.map(label), n = s.items.length;
+  return !left.length ? `살림 ${n}개가 다 들어가요` : `${josa(list(left), '을/를')} 빼면 ${n - left.length}개가 들어가요`;
+}
+
+/** 고른 조건을 담아 첫 화면을 여는 주소 */
+export const planHref = (slug: string, change: Partial<Pick> = {}) => `/#${encode({ slug, pick: { ...base, ...change }, at: null }, planner)}`;
+
+// 지역 ------------------------------------------------------------------
+export const DEPOSIT = rent.lows.deposit;
+export { FEW };
+export type Row = { monthly: number; count: number; median: number; small: number; low: number | null };
+export function rowsOf(slug: string): Row[] {
+  return rent.rents.flatMap((monthly, i) => {
+    const [count, median, small] = rent.cells[slug][`${DEPOSIT}-${monthly}`]?.[0] ?? [0, null, 0]; // 원룸
+    return count && median != null ? [{ monthly, count, median, small, low: rent.lows.cells[slug][i] }] : [];
+  });
+}
+export const share = (r: Row) => Math.round((r.small / r.count) * 100);
+/** main 계약이 가장 많은 월세, tight 좁은 방 비율이 가장 높은 월세, easy 여기서부터는 열 건에 한 건도 안 되는 월세 */
+export function storyOf(slug: string) {
+  const rows = rowsOf(slug), enough = rows.filter((r) => r.count >= FEW), by = (f: (r: Row) => number) => enough.reduce<Row | null>((a, r) => (!a || f(r) > f(a) ? r : a), null);
+  const main = by((r) => r.count), top = by((r) => r.small / r.count), tight = top?.small ? top : null;
+  const last = enough.findLastIndex((r) => r.small / r.count >= 0.1), easy = tight && last >= 0 ? enough[last + 1] ?? null : null;
+  const g = week.regions[slug], rank = g.sido === '서울' ? week.items.town.top.find((t) => t.name === g.name || t.name === g.gu) : undefined; // 질문이 서울 이야기다
+  return { rows, main, tight, easy, contracts: rows.reduce((s, r) => s + r.count, 0), town: rank ? { rank: rank.rank, name: rank.name, url: week.items.town.url, text: week.items.town.text } : null };
+}
+
+/** 지역 목록 페이지. 시도마다 지역 페이지가 있는 시군구 */
+export const regionIndex = planner.sidos.map(({ name: sido }) => {
+  const list = pageSlugs.filter((s) => week.regions[s].sido === sido).map((slug) => ({ slug, ...week.regions[slug] })).sort((x, y) => x.gu.localeCompare(y.gu, 'ko'));
+  return { sido, id: list[0]?.slug.split('-')[0] ?? '', list, sum: week.rent.sidos.find((x) => x.name === sido)! };
+}).filter((s) => s.list.length);
+
+// 품목과 제품 ------------------------------------------------------------
+export type Product = { info: ItemInfo; index: number; choice: Choice; floor: number; need: number; tooSmall: number };
+const swapOf = (key: ItemKey, id: string) => week.fit.swaps.find((s) => s.item === key && s.id === id);
+/** 크기를 알고 바닥에 놓는 제품만. 나머지는 페이지를 만들지 않는다. */
+export const products: Product[] = items.flatMap((info) => info.choices.flatMap((choice, index) => {
+  const s = choice.place && swapOf(info.key, choice.id);
+  return s ? [{ info, index, choice, floor: s.floor, need: s.need, tooSmall: s.tooSmall }] : [];
+}));
+export const productsOf = (key: ItemKey) => products.filter((p) => p.info.key === key);
+export const productPath = (p: Product) => `/item/${p.info.key}/${p.choice.slug}`;
+export const withProduct = (p: Product): Pick => ({ ...base, chosen: { ...base.chosen, [p.info.key]: p.index } });
+/** 가구 질문은 브랜드만 추천한다. 크기는 그 브랜드의 제품 하나로 그렸다. */
+export const BRAND_ONLY: ItemKey[] = ['wardrobe', 'desk', 'sofa'];
+export const nameOf = (p: Product) => (BRAND_ONLY.includes(p.info.key) ? `${p.choice.name} ${p.info.label}` : p.choice.name);
+
+/** 품목 페이지의 첫 문장. 다른 순위로 바꿨을 때 좁은 방이 줄어드는지 */
+export function itemStory(key: ItemKey) {
+  const all = productsOf(key), first = all[0], now = week.fit.tooSmall, name = first.info.label;
+  const best = all.reduce((a, b) => (b.tooSmall < a.tooSmall ? b : a)), worst = all.reduce((a, b) => (b.tooSmall > a.tooSmall ? b : a));
+  const text = best.tooSmall < first.tooSmall ? `${josa(name, '을/를')} ${best.choice.rank}위로 바꾸면 좁은 방이 ${now}건에서 ${best.tooSmall}건으로 줄어요`
+    : worst.tooSmall > first.tooSmall ? `${josa(name, '을/를')} ${worst.choice.rank}위로 바꾸면 좁은 방이 ${now}건에서 ${worst.tooSmall}건으로 늘어요`
+    : `크기를 아는 ${josa(name, '은/는')} 어느 것을 골라도 좁은 방이 ${now}건으로 같아요`;
+  return { all, first, best, text };
+}
+export const checksOf = (key: ItemKey) => planner.checks.filter((c) => c.needs.includes(key));
+
+/** 사이트맵과 빌드 점검에 쓰는 모든 주소 */
+export const paths = ['/', '/how', '/region', ...pageSlugs.map((s) => `/region/${s}`), ...items.map((i) => `/item/${i.key}`), ...products.map(productPath)];

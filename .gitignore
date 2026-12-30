@@ -1,0 +1,27 @@
+# 키
+.env
+.env.*
+!.env.example
+
+# GenRank 답변 원문은 공개 저장소에 올리지 않는다. 집계와 짧은 인용만 올린다.
+data/raw/
+
+node_modules/
+.next/
+out/
+coverage/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+
+# 이 컴퓨터에서만 쓰는 설정
+.claude/
+
+# 작업 메모. 이 컴퓨터에만 둔다
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+DESIGN.md
+docs/

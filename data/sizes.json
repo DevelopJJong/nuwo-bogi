@@ -1,0 +1,370 @@
+{
+ "unit": "mm",
+ "note": "w 가로, d 깊이, h 높이, open 문을 활짝 열었을 때의 깊이. id는 GenRank 항목 id라서 순위가 바뀌어도 크기는 따라간다.",
+ "products": [
+  {
+   "item": "bed",
+   "id": "ff67f0fc-60e6-4dc0-938d-ec658e906c2c",
+   "name": "쏠앤까사 루나 고무나무 원목 평상형",
+   "w": 1200,
+   "d": 2150,
+   "h": 1050,
+   "source": "https://www.solencasa.co.kr/product/%EB%A3%A8%EB%82%98-%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4-%EC%9B%90%EB%AA%A9-%ED%8F%89%EC%83%81%ED%98%95-%EC%B9%A8%EB%8C%80%ED%94%84%EB%A0%88%EC%9E%84-ss-q%C2%B7k/83/category/1/display/3/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "variant": "슈퍼싱글",
+   "note": "상세 그림의 사이즈 표. 퀸은 가로 1,600mm."
+  },
+  {
+   "item": "bed",
+   "id": "f9bebf9a-e655-44f0-b44c-07e68058090d",
+   "name": "지누스 스마트베이스 디럭스",
+   "w": 1100,
+   "d": 2030,
+   "h": 355,
+   "source": "https://www.zinus.co.kr/goods/goods_view.php?goodsNo=1000000192",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "variant": "슈퍼싱글",
+   "note": "상세 그림의 규격 표. 2cm까지 차이 날 수 있다고 적혀 있다."
+  },
+  {
+   "item": "fridge",
+   "id": "be93f93a-cb5b-4579-87ae-303196d172f5",
+   "name": "삼성 RT20FARL3S9",
+   "w": 555,
+   "d": 637,
+   "h": 1445,
+   "source": "https://www.samsung.com/sec/support/model/RT20FARL3S9/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26"
+  },
+  {
+   "item": "fridge",
+   "id": "74ca28f1-549e-4423-8788-bcb627318f44",
+   "name": "LG B182W13",
+   "w": 555,
+   "d": 585,
+   "h": 1400,
+   "source": "https://www.lge.co.kr/refrigerators/b182w13",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26"
+  },
+  {
+   "item": "fridge",
+   "id": "f26036c7-8ebd-41c0-b4e1-02c3d9ccb705",
+   "name": "미닉스 더 시프트",
+   "w": 360,
+   "d": 503.5,
+   "h": 585,
+   "source": "https://www.29cm.co.kr/products/3627787",
+   "sourceBy": "판매처",
+   "checked": "2026-12-26",
+   "note": "판매 페이지의 상품정보 고시. 김치냉장고다."
+  },
+  {
+   "item": "fridge",
+   "id": "83d5ecba-ecec-4955-a9e1-a01b088e6bcc",
+   "name": "LG B124W14",
+   "w": 475,
+   "d": 487,
+   "h": 1170,
+   "source": "https://www.lge.co.kr/refrigerators/b124w14",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26"
+  },
+  {
+   "item": "washer",
+   "id": "64a22f34-5b03-453b-9ec5-43cec40e7d23",
+   "name": "삼성 AI 세탁기 + 건조기 세트 (Bespoke AI 콤보)",
+   "w": 686,
+   "d": 875,
+   "h": 1110,
+   "source": "https://www.samsung.com/sec/support/model/WD90H25BHW/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "open": 1430,
+   "drawnAs": "삼성 비스포크 AI 콤보 WD90H25BHW",
+   "openSource": "https://www.samsung.com/sec/laundry-combo/combo-wd90h25ahs-d2c/WD90H25AHS/",
+   "note": "추천은 시리즈 이름까지다. 문을 연 깊이는 같은 크기인 WD90H25AHS 상세 그림의 값."
+  },
+  {
+   "item": "washer",
+   "id": "4ede51be-cac0-46ce-9767-3997c7afb2b9",
+   "name": "LG 트롬 오브제컬렉션 워시콤보",
+   "w": 700,
+   "d": 885,
+   "h": 990,
+   "source": "https://www.lge.co.kr/wash-combo/fc2521tx6c",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "open": 1450,
+   "drawnAs": "LG 트롬 AI 오브제컬렉션 워시콤보 FC2521TX6C",
+   "note": "추천은 시리즈 이름까지다."
+  },
+  {
+   "item": "washer",
+   "id": "8114584d-6f0d-4e06-9582-f32c31a68423",
+   "name": "LG 트롬 AI 오브제컬렉션 워시콤보 FC2521TX6C",
+   "w": 700,
+   "d": 885,
+   "h": 990,
+   "source": "https://www.lge.co.kr/wash-combo/fc2521tx6c",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "open": 1450
+  },
+  {
+   "item": "washer",
+   "id": "b045129c-7030-4750-80f0-f93724cb2545",
+   "name": "삼성 비스포크 AI 콤보 2026년형",
+   "w": 686,
+   "d": 875,
+   "h": 1110,
+   "source": "https://www.samsung.com/sec/support/model/WD90H25AHS/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "open": 1430,
+   "drawnAs": "삼성 비스포크 AI 콤보 WD90H25AHS"
+  },
+  {
+   "item": "washer",
+   "id": "48837ddf-0d64-4878-afe5-0409ce57dcc0",
+   "name": "삼성 비스포크 AI 콤보 WD90H25BHW",
+   "w": 686,
+   "d": 875,
+   "h": 1110,
+   "source": "https://www.samsung.com/sec/support/model/WD90H25BHW/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "open": 1430
+  },
+  {
+   "item": "tv",
+   "id": "0308fb78-2133-4b08-9ea2-1a58fead8f6c",
+   "name": "LG 스탠바이미 2",
+   "w": 623,
+   "d": 398,
+   "h": 1265,
+   "source": "https://www.lge.co.kr/stan-by-me/27lx6tpga",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "note": "스탠드 포함 크기."
+  },
+  {
+   "item": "tv",
+   "id": "2b16741f-fca7-40d1-8acd-5fb99ab59183",
+   "name": "LG 스탠바이미 2 Max 32형",
+   "w": 724,
+   "d": 420,
+   "h": 1308,
+   "source": "https://www.lge.co.kr/stan-by-me/32lx6bpga",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "note": "스탠드 포함 크기."
+  },
+  {
+   "item": "tv",
+   "id": "1ce6d5ce-9811-4581-a5a0-977d030aecb1",
+   "name": "삼성 무빙스타일 M7 43형",
+   "w": 965.5,
+   "d": 500,
+   "h": null,
+   "source": "https://www.samsung.com/sec/monitors/package-ls43fm703u-2be-d2c/LS43FM703U-2BE/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "note": "가로는 화면 폭, 깊이는 43형용 무빙스탠드 바닥판 지름. 높이는 조절돼서 적지 않았다."
+  },
+  {
+   "item": "tv",
+   "id": "eeef3cec-2d58-44b4-bff3-6531a6586178",
+   "name": "Samsung Smart Monitor M7",
+   "w": 965.5,
+   "d": 247.2,
+   "h": 629.3,
+   "source": "https://www.samsung.com/sec/support/model/LS43BM702UKXKR/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "onTop": true,
+   "drawnAs": "삼성 스마트모니터 M7 43형 (LS43BM702UKXKR)",
+   "note": "책상이나 장 위에 올려 쓰는 기본 스탠드라 바닥 자리를 차지하지 않는 것으로 본다."
+  },
+  {
+   "item": "desk",
+   "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
+   "name": "이케아",
+   "w": 1200,
+   "d": 600,
+   "h": 730,
+   "source": "https://www.ikea.com/kr/ko/p/lagkapten-adils-desk-white-s09416759/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "이케아 LAGKAPTEN / ADILS 책상"
+  },
+  {
+   "item": "desk",
+   "id": "9b02b756-14c2-4744-8426-e66ba94b896c",
+   "name": "두닷",
+   "w": 1200,
+   "d": 600,
+   "h": 740,
+   "source": "https://dodot.kr/product/%EC%BD%B0%ED%8A%B8%EB%A1%9C-%EC%97%90%EC%96%B4-%EB%8D%B0%EC%8A%A4%ED%81%AC-1200x600/496/category/161/display/1/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "두닷 콰트로 에어 데스크 1200x600"
+  },
+  {
+   "item": "desk",
+   "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
+   "name": "마켓비",
+   "w": 1200,
+   "d": 600,
+   "h": 750,
+   "source": "https://www.marketb.kr/product/detail.html?product_no=15875",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "마켓비 FELLINI 책상 12060"
+  },
+  {
+   "item": "wardrobe",
+   "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
+   "name": "이케아",
+   "w": 790,
+   "d": 550,
+   "h": 1760,
+   "source": "https://www.ikea.com/kr/ko/p/kleppstad-wardrobe-with-2-doors-white-10437237/",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "이케아 KLEPPSTAD 옷장(문 2개)"
+  },
+  {
+   "item": "wardrobe",
+   "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
+   "name": "마켓비",
+   "w": 794,
+   "d": 515,
+   "h": 1940,
+   "source": "https://www.marketb.kr/product/detail.html?product_no=40267",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "마켓비 미란스 2문 옷장 WA262R"
+  },
+  {
+   "item": "sofa",
+   "id": "0456c6e8-7b1f-461a-942e-9a6ad2890930",
+   "name": "에싸 (ESSA)",
+   "w": 1600,
+   "d": 780,
+   "h": 680,
+   "source": "https://www.essasofa.co.kr/goods/goods_view.php?goodsNo=1000009668",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "에싸 오슬로 2인 소파"
+  },
+  {
+   "item": "sofa",
+   "id": "ccdd6856-1694-4229-aaad-0bf115c84b36",
+   "name": "자코모",
+   "w": 1950,
+   "d": 900,
+   "h": 840,
+   "source": "https://www.jakomo.co.kr/goods/goods_view.php?goodsNo=1000972858",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "자코모 미니메이 2인 소파"
+  },
+  {
+   "item": "sofa",
+   "id": "f7023118-8849-4b76-877a-f7c0565e2d1d",
+   "name": "까사미아",
+   "w": 2130,
+   "d": 1080,
+   "h": 760,
+   "source": "https://www.guud.com/shop/goodsView?itemId=195635",
+   "sourceBy": "제조사",
+   "checked": "2026-12-26",
+   "drawnAs": "까사미아 뉴테라모 3인소파",
+   "note": "등받이를 올리면 높이 930mm. 2인용 일자 소파를 찾지 못해 3인용으로 그린다."
+  }
+ ],
+ "pending": [
+  {
+   "item": "bed",
+   "id": "197460f2-8435-4ec2-a85f-25e606c0df25",
+   "name": "지누스 (ZINUS) 스마트베이스",
+   "why": "답변에 모델 이름이 없다. 엘리트와 디럭스의 크기가 달라 하나로 정할 수 없다."
+  },
+  {
+   "item": "bed",
+   "id": "11dda3f1-e245-4e13-b143-f216e11787c0",
+   "name": "JETO 14인치 금속 프레임",
+   "why": "국내 공식 판매처를 찾지 못했다."
+  },
+  {
+   "item": "bed",
+   "id": "3a34e63d-73ef-4b88-8c5f-6165172e6339",
+   "name": "Zinus Alexia",
+   "why": "해외 판매처마다 크기가 다르다."
+  },
+  {
+   "item": "bed",
+   "id": "e1d61d49-c52a-48ed-96a5-c73f76de6a00",
+   "name": "Allewie 업홀스터리 침대",
+   "why": "국내 공식 판매처를 찾지 못했다."
+  },
+  {
+   "item": "fridge",
+   "id": "bd05ad0a-3f39-47dd-950d-1a68cd087a2a",
+   "name": "캐리어 클라윈드 KRDT168SEM1",
+   "why": "제조사 치수를 찾지 못했다. 색이 다른 같은 시리즈의 값은 쓰지 않았다."
+  },
+  {
+   "item": "tv",
+   "id": "ad056f0e-21b2-4a72-a823-6a3b5d385352",
+   "name": "Apolosign 32인치 4K 모델",
+   "why": "아직 찾아보지 않았다."
+  },
+  {
+   "item": "wardrobe",
+   "id": "9b02b756-14c2-4744-8426-e66ba94b896c",
+   "name": "두닷",
+   "why": "공식몰에 문 달린 옷장이 없다. 행거형 선반의 크기는 아직 확인하지 않았다."
+  },
+  {
+   "item": "desk",
+   "id": "bb04fd92-14e0-42a9-8f53-326fd4e98066",
+   "name": "먼데이하우스",
+   "why": "아직 확인하지 못했다."
+  },
+  {
+   "item": "wardrobe",
+   "id": "bb04fd92-14e0-42a9-8f53-326fd4e98066",
+   "name": "먼데이하우스",
+   "why": "아직 확인하지 못했다."
+  },
+  {
+   "item": "desk",
+   "id": "660ef683-25f3-496d-97d2-69edddb6b851",
+   "name": "일룸",
+   "why": "아직 확인하지 못했다."
+  },
+  {
+   "item": "wardrobe",
+   "id": "660ef683-25f3-496d-97d2-69edddb6b851",
+   "name": "일룸",
+   "why": "아직 확인하지 못했다."
+  },
+  {
+   "item": "sofa",
+   "id": "d9b77ad5-5a7c-442c-92a0-d1c12b6eab95",
+   "name": "한샘",
+   "why": "아직 찾아보지 않았다."
+  },
+  {
+   "item": "sofa",
+   "id": "8b1b8d00-c86f-4aef-8eca-1057735d1bcc",
+   "name": "잭슨카멜레온",
+   "why": "아직 찾아보지 않았다."
+  }
+ ]
+}

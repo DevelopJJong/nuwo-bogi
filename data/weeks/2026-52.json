@@ -1,0 +1,5999 @@
+{
+ "week": "2026-12-20",
+ "label": "2026-52",
+ "text": "2026년 52주차",
+ "built": "2026-12-30T05:47:17.689Z",
+ "source": {
+  "genrank": "GenRank.com",
+  "rent": "국토교통부 실거래가"
+ },
+ "items": {
+  "bed": {
+   "slug": "home-furniture-best-bed-mattress",
+   "text": "튼튼하고 삐걱거리지 않는 침대 프레임 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-furniture-best-bed-mattress",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "ff67f0fc-60e6-4dc0-938d-ec658e906c2c",
+     "slug": "쏠앤까사-루나-고무나무-원목-평상형",
+     "name": "쏠앤까사 루나 고무나무 원목 평상형",
+     "mentions": 3,
+     "ai": 2,
+     "score": 14.3
+    },
+    {
+     "rank": 2,
+     "id": "11dda3f1-e245-4e13-b143-f216e11787c0",
+     "slug": "jeto-14인치-금속-프레임",
+     "name": "JETO 14인치 금속 프레임",
+     "mentions": 3,
+     "ai": 1,
+     "score": 10.1
+    },
+    {
+     "rank": 3,
+     "id": "3a34e63d-73ef-4b88-8c5f-6165172e6339",
+     "slug": "zinus-alexia",
+     "name": "Zinus Alexia",
+     "mentions": 2,
+     "ai": 1,
+     "score": 9.5
+    },
+    {
+     "rank": 4,
+     "id": "e1d61d49-c52a-48ed-96a5-c73f76de6a00",
+     "slug": "allewie-업홀스터리-침대",
+     "name": "Allewie 업홀스터리 침대",
+     "mentions": 3,
+     "ai": 1,
+     "score": 8.7
+    },
+    {
+     "rank": 5,
+     "id": "f9bebf9a-e655-44f0-b44c-07e68058090d",
+     "slug": "지누스-스마트베이스-디럭스",
+     "name": "지누스 스마트베이스 디럭스",
+     "mentions": 3,
+     "ai": 2,
+     "score": 8.3
+    }
+   ]
+  },
+  "fridge": {
+   "slug": "home-appliances-major-best-refrigerator",
+   "text": "1인 가구용 소형 냉장고 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-major-best-refrigerator",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "be93f93a-cb5b-4579-87ae-303196d172f5",
+     "slug": "삼성-rt20farl3s9",
+     "name": "삼성 RT20FARL3S9",
+     "mentions": 9,
+     "ai": 3,
+     "score": 31.1
+    },
+    {
+     "rank": 2,
+     "id": "74ca28f1-549e-4423-8788-bcb627318f44",
+     "slug": "lg-b182w13",
+     "name": "LG B182W13",
+     "mentions": 7,
+     "ai": 3,
+     "score": 28.5
+    },
+    {
+     "rank": 3,
+     "id": "bd05ad0a-3f39-47dd-950d-1a68cd087a2a",
+     "slug": "캐리어-클라윈드-krdt168sem1",
+     "name": "캐리어 클라윈드 KRDT168SEM1",
+     "mentions": 6,
+     "ai": 2,
+     "score": 15.1
+    },
+    {
+     "rank": 4,
+     "id": "f26036c7-8ebd-41c0-b4e1-02c3d9ccb705",
+     "slug": "미닉스-더-시프트",
+     "name": "미닉스 더 시프트",
+     "mentions": 3,
+     "ai": 1,
+     "score": 15.1
+    },
+    {
+     "rank": 5,
+     "id": "83d5ecba-ecec-4955-a9e1-a01b088e6bcc",
+     "slug": "lg-b124w14",
+     "name": "LG B124W14",
+     "mentions": 4,
+     "ai": 3,
+     "score": 14.4
+    }
+   ]
+  },
+  "washer": {
+   "slug": "home-appliances-major-best-washing-machine",
+   "text": "세탁기 건조기 일체형 괜찮은 제품 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-major-best-washing-machine",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "64a22f34-5b03-453b-9ec5-43cec40e7d23",
+     "slug": "삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보",
+     "name": "삼성 AI 세탁기 + 건조기 세트 (Bespoke AI 콤보)",
+     "mentions": 8,
+     "ai": 4,
+     "score": 32.9
+    },
+    {
+     "rank": 2,
+     "id": "4ede51be-cac0-46ce-9767-3997c7afb2b9",
+     "slug": "lg-트롬-오브제컬렉션-워시콤보",
+     "name": "LG 트롬 오브제컬렉션 워시콤보",
+     "mentions": 9,
+     "ai": 4,
+     "score": 30
+    },
+    {
+     "rank": 3,
+     "id": "8114584d-6f0d-4e06-9582-f32c31a68423",
+     "slug": "lg-트롬-ai-오브제컬렉션-워시콤보-fc2521tx6c",
+     "name": "LG 트롬 AI 오브제컬렉션 워시콤보 FC2521TX6C",
+     "mentions": 4,
+     "ai": 2,
+     "score": 12.7
+    },
+    {
+     "rank": 4,
+     "id": "b045129c-7030-4750-80f0-f93724cb2545",
+     "slug": "삼성-비스포크-ai-콤보-2026년형",
+     "name": "삼성 비스포크 AI 콤보 2026년형",
+     "mentions": 2,
+     "ai": 1,
+     "score": 12.5
+    },
+    {
+     "rank": 5,
+     "id": "48837ddf-0d64-4878-afe5-0409ce57dcc0",
+     "slug": "삼성-비스포크-ai-콤보-wd90h25bhw",
+     "name": "삼성 비스포크 AI 콤보 WD90H25BHW",
+     "mentions": 3,
+     "ai": 2,
+     "score": 10.2
+    }
+   ]
+  },
+  "tv": {
+   "slug": "electronics-tvs-best-general-4",
+   "text": "이동식 TV나 스마트 모니터 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/electronics-tvs-best-general-4",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "0308fb78-2133-4b08-9ea2-1a58fead8f6c",
+     "slug": "lg-스탠바이미-2",
+     "name": "LG 스탠바이미 2",
+     "mentions": 12,
+     "ai": 4,
+     "score": 42
+    },
+    {
+     "rank": 2,
+     "id": "2b16741f-fca7-40d1-8acd-5fb99ab59183",
+     "slug": "lg-스탠바이미-2-max-32형",
+     "name": "LG 스탠바이미 2 Max 32형",
+     "mentions": 8,
+     "ai": 4,
+     "score": 28.2
+    },
+    {
+     "rank": 3,
+     "id": "1ce6d5ce-9811-4581-a5a0-977d030aecb1",
+     "slug": "삼성-무빙스타일-m7-43형",
+     "name": "삼성 무빙스타일 M7 43형",
+     "mentions": 3,
+     "ai": 1,
+     "score": 18.8
+    },
+    {
+     "rank": 4,
+     "id": "eeef3cec-2d58-44b4-bff3-6531a6586178",
+     "slug": "samsung-smart-monitor-m7",
+     "name": "Samsung Smart Monitor M7",
+     "mentions": 7,
+     "ai": 5,
+     "score": 18.5
+    },
+    {
+     "rank": 5,
+     "id": "ad056f0e-21b2-4a72-a823-6a3b5d385352",
+     "slug": "apolosign-32인치-4k-모델",
+     "name": "Apolosign 32인치 4K 모델",
+     "mentions": 3,
+     "ai": 1,
+     "score": 14.3
+    }
+   ]
+  },
+  "furniture": {
+   "slug": "furniture-brands-small-apartments-ko",
+   "text": "원룸이나 작은 집에 좋은 가구 브랜드는?",
+   "url": "https://www.genrank.com/ko-kr/q/furniture-brands-small-apartments-ko",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
+     "slug": "이케아",
+     "name": "이케아",
+     "mentions": 23,
+     "ai": 6,
+     "score": 86.2
+    },
+    {
+     "rank": 2,
+     "id": "9b02b756-14c2-4744-8426-e66ba94b896c",
+     "slug": "두닷",
+     "name": "두닷",
+     "mentions": 13,
+     "ai": 5,
+     "score": 45.2
+    },
+    {
+     "rank": 3,
+     "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
+     "slug": "마켓비",
+     "name": "마켓비",
+     "mentions": 16,
+     "ai": 6,
+     "score": 44
+    },
+    {
+     "rank": 4,
+     "id": "bb04fd92-14e0-42a9-8f53-326fd4e98066",
+     "slug": "먼데이하우스",
+     "name": "먼데이하우스",
+     "mentions": 14,
+     "ai": 5,
+     "score": 35.8
+    },
+    {
+     "rank": 5,
+     "id": "660ef683-25f3-496d-97d2-69edddb6b851",
+     "slug": "일룸",
+     "name": "일룸",
+     "mentions": 11,
+     "ai": 4,
+     "score": 32.1
+    }
+   ]
+  },
+  "hanger": {
+   "slug": "home-storage-best-shelving-hanger-2",
+   "text": "원룸에 쓰기 좋은 튼튼한 행거 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-storage-best-shelving-hanger-2",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "bff83084-71d0-4fcd-9fe5-a1d1f7ecd138",
+     "slug": "유니홈-28mm-튼튼한-이동식-행거",
+     "name": "유니홈 28mm 튼튼한 이동식 행거",
+     "mentions": 6,
+     "ai": 4,
+     "score": 26.7
+    },
+    {
+     "rank": 2,
+     "id": "4eb2f2d6-cb17-448c-9201-7dcf3d59652b",
+     "slug": "유니홈-30mm-2단-보강형",
+     "name": "유니홈 30mm 2단 보강형",
+     "mentions": 3,
+     "ai": 1,
+     "score": 11
+    },
+    {
+     "rank": 3,
+     "id": "aa7e96ff-fbbc-450e-aa8d-9760eb19d303",
+     "slug": "왕자-네오스페이스-베이직-2단",
+     "name": "왕자 네오스페이스 베이직 2단",
+     "mentions": 2,
+     "ai": 1,
+     "score": 10.5
+    },
+    {
+     "rank": 4,
+     "id": "ba5d5992-d22b-4d0c-948f-03030404030c",
+     "slug": "fodoss-접이식-행거",
+     "name": "FODOSS 접이식 행거",
+     "mentions": 3,
+     "ai": 2,
+     "score": 8.2
+    },
+    {
+     "rank": 5,
+     "id": "03ac196b-cf8f-474e-aacf-24d5de623bd6",
+     "slug": "bilimo-철제-2단-선반-이동식-행거",
+     "name": "BILIMO 철제 2단 선반 이동식 행거",
+     "mentions": 3,
+     "ai": 2,
+     "score": 8
+    }
+   ]
+  },
+  "sofa": {
+   "slug": "home-furniture-best-sofa",
+   "text": "패브릭 소파 좋은 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-furniture-best-sofa",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "0456c6e8-7b1f-461a-942e-9a6ad2890930",
+     "slug": "에싸-essa",
+     "name": "에싸 (ESSA)",
+     "mentions": 15,
+     "ai": 5,
+     "score": 57.3
+    },
+    {
+     "rank": 2,
+     "id": "ccdd6856-1694-4229-aaad-0bf115c84b36",
+     "slug": "자코모",
+     "name": "자코모",
+     "mentions": 11,
+     "ai": 3,
+     "score": 33.4
+    },
+    {
+     "rank": 3,
+     "id": "f7023118-8849-4b76-877a-f7c0565e2d1d",
+     "slug": "까사미아",
+     "name": "까사미아",
+     "mentions": 11,
+     "ai": 4,
+     "score": 27.4
+    },
+    {
+     "rank": 4,
+     "id": "d9b77ad5-5a7c-442c-92a0-d1c12b6eab95",
+     "slug": "한샘",
+     "name": "한샘",
+     "mentions": 8,
+     "ai": 4,
+     "score": 25.4
+    },
+    {
+     "rank": 5,
+     "id": "8b1b8d00-c86f-4aef-8eca-1057735d1bcc",
+     "slug": "잭슨카멜레온",
+     "name": "잭슨카멜레온",
+     "mentions": 8,
+     "ai": 3,
+     "score": 19.7
+    }
+   ]
+  },
+  "aircon": {
+   "slug": "home-appliances-major-transactional-air-conditioner",
+   "text": "원룸에 달기 좋은 가성비 벽걸이 에어컨 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-major-transactional-air-conditioner",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "3ded5b23-aa3a-48f6-82a8-d4df6d95fcb8",
+     "slug": "삼성-인버터-6평형-ar06d1150hz",
+     "name": "삼성 인버터 6평형 (AR06D1150HZ)",
+     "mentions": 12,
+     "ai": 4,
+     "score": 29.9
+    },
+    {
+     "rank": 2,
+     "id": "5814ec50-b7d7-4197-8bff-acb6fd5ce017",
+     "slug": "캐리어-인버터-벽걸이",
+     "name": "캐리어 인버터 벽걸이",
+     "mentions": 6,
+     "ai": 2,
+     "score": 26.3
+    },
+    {
+     "rank": 3,
+     "id": "1a3e0ac2-2507-4779-a4f4-d272e6622e12",
+     "slug": "lg전자-휘센-인버터-벽걸이-에어컨-sq06ez1wbs",
+     "name": "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)",
+     "mentions": 10,
+     "ai": 4,
+     "score": 23
+    },
+    {
+     "rank": 4,
+     "id": "1694902e-827d-42bd-9a2e-f1b8acec20ed",
+     "slug": "캐리어-darb-0061gawsd",
+     "name": "캐리어 DARB-0061GAWSD",
+     "mentions": 5,
+     "ai": 2,
+     "score": 19.7
+    },
+    {
+     "rank": 5,
+     "id": "5b4cef56-a49a-4dcc-bb09-7ffe9ee36525",
+     "slug": "lg-휘센-sq06fj1wfs",
+     "name": "LG 휘센 SQ06FJ1WFS",
+     "mentions": 3,
+     "ai": 2,
+     "score": 12.9
+    }
+   ]
+  },
+  "mattress": {
+   "slug": "affordable-mattresses-ko",
+   "text": "가성비 좋은 매트리스는?",
+   "url": "https://www.genrank.com/ko-kr/q/affordable-mattresses-ko",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "0875cc3e-72d8-4833-ba69-418e9e94186b",
+     "slug": "씰리-sealy",
+     "name": "씰리 (Sealy)",
+     "mentions": 3,
+     "ai": 2,
+     "score": 12.7
+    },
+    {
+     "rank": 2,
+     "id": "31331abc-c044-425c-83b6-b81f1f0f7319",
+     "slug": "qicco-무음-포켓스프링-바닥-매트리스",
+     "name": "Qicco 무음 포켓스프링 바닥 매트리스",
+     "mentions": 4,
+     "ai": 1,
+     "score": 12.6
+    },
+    {
+     "rank": 3,
+     "id": "2635ad40-009f-4dd8-a5a4-45aebf63487a",
+     "slug": "지누스-그린티-메모리폼-매트리스",
+     "name": "지누스 그린티 메모리폼 매트리스",
+     "mentions": 5,
+     "ai": 2,
+     "score": 11.8
+    },
+    {
+     "rank": 4,
+     "id": "060c0e29-c5a7-4a7a-bc70-b56d79cdf341",
+     "slug": "지누스-그린티-에어-하이브리드",
+     "name": "지누스 그린티 에어 하이브리드",
+     "mentions": 2,
+     "ai": 1,
+     "score": 11.1
+    },
+    {
+     "rank": 5,
+     "id": "c9c8a315-8efe-49d7-a934-54d9fcce9eb0",
+     "slug": "지누스",
+     "name": "지누스",
+     "mentions": 3,
+     "ai": 1,
+     "score": 10.5
+    }
+   ]
+  },
+  "topper": {
+   "slug": "home-mattresses-best-topper",
+   "text": "토퍼 매트리스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-mattresses-best-topper",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "817ad866-a9c9-42a9-b696-f3cd9f74a5ea",
+     "slug": "몽제-딥슬립-토퍼",
+     "name": "몽제 딥슬립 토퍼",
+     "mentions": 5,
+     "ai": 3,
+     "score": 16.5
+    },
+    {
+     "rank": 2,
+     "id": "2a1fce30-01c2-48c9-8228-6b17a908b19a",
+     "slug": "oyeah-토퍼",
+     "name": "OYEAH 토퍼",
+     "mentions": 5,
+     "ai": 2,
+     "score": 15.7
+    },
+    {
+     "rank": 3,
+     "id": "baea9eaf-949d-41e7-8bf6-644a607572e8",
+     "slug": "삼분의일-바닥-토퍼",
+     "name": "삼분의일 바닥 토퍼",
+     "mentions": 5,
+     "ai": 2,
+     "score": 15
+    },
+    {
+     "rank": 4,
+     "id": "69375ffc-7c65-4f09-a624-207b0e7b56ab",
+     "slug": "누잠-더블업-토퍼",
+     "name": "누잠 더블업 토퍼",
+     "mentions": 5,
+     "ai": 3,
+     "score": 13.4
+    },
+    {
+     "rank": 5,
+     "id": "4550e83f-a39d-403a-96e6-620e91eae705",
+     "slug": "지누스-그린티-메모리폼-토퍼-10cm",
+     "name": "지누스 그린티 메모리폼 토퍼 10cm",
+     "mentions": 2,
+     "ai": 1,
+     "score": 12.5
+    }
+   ]
+  },
+  "gap": {
+   "slug": "home-storage-best-gap-storage",
+   "text": "틈새 수납장 괜찮은 거 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-storage-best-gap-storage",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "45030f09-cc53-48d9-83af-efbfb4f656f8",
+     "slug": "코멧-이동식-틈새선반",
+     "name": "코멧 이동식 틈새선반",
+     "mentions": 3,
+     "ai": 1,
+     "score": 9
+    },
+    {
+     "rank": 2,
+     "id": "a29c7848-5175-4178-b3da-fc7e4c08390b",
+     "slug": "퍼니브라운",
+     "name": "퍼니브라운",
+     "mentions": 2,
+     "ai": 1,
+     "score": 7.1
+    },
+    {
+     "rank": 3,
+     "id": "8399f0d9-4c7d-42cd-9f0b-641aeaf31c0d",
+     "slug": "이동식-슬림-틈새-선반-3단",
+     "name": "이동식 슬림 틈새 선반 3단",
+     "mentions": 2,
+     "ai": 2,
+     "score": 6.7
+    },
+    {
+     "rank": 4,
+     "id": "a1d9ce8a-2071-4c64-80aa-62e7411f48e8",
+     "slug": "다하미가구-돌로미티-슬라이딩-틈새-수납장",
+     "name": "다하미가구 돌로미티 슬라이딩 틈새 수납장",
+     "mentions": 2,
+     "ai": 2,
+     "score": 6.4
+    },
+    {
+     "rank": 5,
+     "id": "8117e98f-143c-4be0-8cce-b31d164fa7ea",
+     "slug": "청년리빙-슬림-틈새-선반-이동식-트롤리-4단",
+     "name": "청년리빙 슬림 틈새 선반 이동식 트롤리 4단",
+     "mentions": 1,
+     "ai": 1,
+     "score": 6.3
+    }
+   ]
+  },
+  "chair": {
+   "slug": "home-furniture-best-office-chair",
+   "text": "허리에 좋은 사무용 의자 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-furniture-best-office-chair",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "a44072ef-9a6d-443f-ba56-ac77ef1182df",
+     "slug": "허먼밀러-에어론",
+     "name": "허먼밀러 에어론",
+     "mentions": 14,
+     "ai": 4,
+     "score": 44
+    },
+    {
+     "rank": 2,
+     "id": "cbbe3135-1a1e-4888-be9d-62173ad7a8de",
+     "slug": "시디즈-t50-2세대",
+     "name": "시디즈 T50 2세대",
+     "mentions": 5,
+     "ai": 2,
+     "score": 26.3
+    },
+    {
+     "rank": 3,
+     "id": "1a818df5-5160-4ed2-a074-ec94811769a2",
+     "slug": "sidiz-t50",
+     "name": "Sidiz T50",
+     "mentions": 8,
+     "ai": 3,
+     "score": 20.4
+    },
+    {
+     "rank": 4,
+     "id": "1485d8c9-e714-499d-8496-66c35732c906",
+     "slug": "sidiz-t80",
+     "name": "Sidiz T80",
+     "mentions": 8,
+     "ai": 3,
+     "score": 20.4
+    },
+    {
+     "rank": 5,
+     "id": "00331451-b3c6-4b7b-92ad-e7a2ad3426bf",
+     "slug": "시디즈-t20-탭플러스",
+     "name": "시디즈 T20 탭플러스",
+     "mentions": 6,
+     "ai": 2,
+     "score": 17.8
+    }
+   ]
+  },
+  "disposer": {
+   "slug": "home-appliances-small-best-food-disposer",
+   "text": "1인 가구용 음식물처리기 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-small-best-food-disposer",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "abd30b40-c4a5-4881-a80c-7654537f9946",
+     "slug": "미닉스-더-플렌더-pro",
+     "name": "미닉스 더 플렌더 PRO",
+     "mentions": 18,
+     "ai": 6,
+     "score": 71.8
+    },
+    {
+     "rank": 2,
+     "id": "4803e18b-b5f8-4a71-b158-393ce322de39",
+     "slug": "미닉스-더플렌더-mini",
+     "name": "미닉스 더플렌더 mini",
+     "mentions": 13,
+     "ai": 6,
+     "score": 52.1
+    },
+    {
+     "rank": 3,
+     "id": "8cb1a178-0157-40e5-bc72-6637f68adb53",
+     "slug": "쿠쿠-에코웨일-큐브-2l",
+     "name": "쿠쿠 에코웨일 큐브 2L",
+     "mentions": 6,
+     "ai": 4,
+     "score": 14
+    },
+    {
+     "rank": 4,
+     "id": "b1bddce6-d618-4c8f-89e0-7d7fcf49875e",
+     "slug": "아이닉-ifd01",
+     "name": "아이닉 iFD01",
+     "mentions": 4,
+     "ai": 2,
+     "score": 13
+    },
+    {
+     "rank": 5,
+     "id": "ecf44788-8d35-4706-80cc-552a83c5a924",
+     "slug": "루메나-더키친-fd20",
+     "name": "루메나 더키친 FD20",
+     "mentions": 4,
+     "ai": 2,
+     "score": 12.5
+    }
+   ]
+  },
+  "town": {
+   "slug": "realestate-best-general",
+   "text": "사회초년생이 자취하기 좋은 동네 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-best-general",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "d7f85af9-1fa6-4065-b23c-1e31b6670bb7",
+     "slug": "신림",
+     "name": "신림",
+     "mentions": 19,
+     "ai": 6,
+     "score": 71.6
+    },
+    {
+     "rank": 2,
+     "id": "efc284f9-1570-428e-b7d3-a47d864a9caf",
+     "slug": "봉천",
+     "name": "봉천",
+     "mentions": 17,
+     "ai": 6,
+     "score": 57.2
+    },
+    {
+     "rank": 3,
+     "id": "adaf3566-c7e1-4978-b948-2397c19174b7",
+     "slug": "관악구",
+     "name": "관악구",
+     "mentions": 12,
+     "ai": 5,
+     "score": 48.4
+    },
+    {
+     "rank": 4,
+     "id": "3511d165-2451-4b99-a165-05254ab90e06",
+     "slug": "노원구",
+     "name": "노원구",
+     "mentions": 10,
+     "ai": 4,
+     "score": 24.7
+    },
+    {
+     "rank": 5,
+     "id": "7793086e-d7d5-410e-a20f-8e690d4f00c5",
+     "slug": "강서구",
+     "name": "강서구",
+     "mentions": 8,
+     "ai": 4,
+     "score": 18.8
+    }
+   ]
+  },
+  "moving": {
+   "slug": "logistics-moving-transactional-small-moving",
+   "text": "원룸 이사 비용 저렴한 업체 어디야?",
+   "url": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+     "slug": "짐싸",
+     "name": "짐싸",
+     "mentions": 12,
+     "ai": 4,
+     "score": 50.4
+    },
+    {
+     "rank": 2,
+     "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+     "slug": "숨고",
+     "name": "숨고",
+     "mentions": 13,
+     "ai": 4,
+     "score": 47.9
+    },
+    {
+     "rank": 3,
+     "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+     "slug": "미소-kr",
+     "name": "미소.kr",
+     "mentions": 7,
+     "ai": 4,
+     "score": 21.5
+    },
+    {
+     "rank": 4,
+     "id": "61c0412b-7144-475c-bb79-bcd7bd18ab1a",
+     "slug": "센디",
+     "name": "센디",
+     "mentions": 5,
+     "ai": 3,
+     "score": 11.2
+    },
+    {
+     "rank": 5,
+     "id": "f4919cdc-a413-4d0d-a265-81649d514d3b",
+     "slug": "당근",
+     "name": "당근",
+     "mentions": 3,
+     "ai": 1,
+     "score": 7.2
+    }
+   ]
+  },
+  "rental": {
+   "slug": "realestate-agents-best-studio-rental",
+   "text": "사회초년생이 원룸 구할 때 이용하기 좋은 부동산 중개 서비스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-agents-best-studio-rental",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 23,
+   "top": [
+    {
+     "rank": 1,
+     "id": "c7878480-ea7a-4d45-ac62-ea0139be0e9d",
+     "slug": "네이버-부동산",
+     "name": "네이버 부동산",
+     "mentions": 23,
+     "ai": 6,
+     "score": 80.7
+    },
+    {
+     "rank": 2,
+     "id": "0e2e9adf-5588-48a2-a792-c48642c6d272",
+     "slug": "직방",
+     "name": "직방",
+     "mentions": 23,
+     "ai": 6,
+     "score": 73
+    },
+    {
+     "rank": 3,
+     "id": "b460452d-c3e5-4efa-a038-74f54a141829",
+     "slug": "다방",
+     "name": "다방",
+     "mentions": 23,
+     "ai": 6,
+     "score": 71.5
+    },
+    {
+     "rank": 4,
+     "id": "85dc3128-e06b-4911-b640-38639d2b3720",
+     "slug": "피터팬의-좋은-방-구하기",
+     "name": "피터팬의 좋은 방 구하기",
+     "mentions": 17,
+     "ai": 6,
+     "score": 38.6
+    },
+    {
+     "rank": 5,
+     "id": "94f1044e-1e1c-41ff-98aa-f984996286cd",
+     "slug": "hug-안심전세앱",
+     "name": "HUG 안심전세앱",
+     "mentions": 11,
+     "ai": 4,
+     "score": 27.7
+    }
+   ]
+  },
+  "jeonse": {
+   "slug": "realestate-agents-best-studio-rental-2",
+   "text": "전세 사기 걱정 덜 수 있는 부동산 중개 서비스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-agents-best-studio-rental-2",
+   "weeks": 4,
+   "asked": 24,
+   "answers": 24,
+   "top": [
+    {
+     "rank": 1,
+     "id": "7887a689-1d09-4e6a-963e-ef419b6c9818",
+     "slug": "경기-안심-부동산",
+     "name": "경기 안심 부동산",
+     "mentions": 21,
+     "ai": 6,
+     "score": 79.7
+    },
+    {
+     "rank": 2,
+     "id": "ef448622-ffc7-4cc0-bace-e94508520eb7",
+     "slug": "주택도시보증공사",
+     "name": "주택도시보증공사",
+     "mentions": 11,
+     "ai": 4,
+     "score": 31.9
+    },
+    {
+     "rank": 3,
+     "id": "c7878480-ea7a-4d45-ac62-ea0139be0e9d",
+     "slug": "네이버-부동산",
+     "name": "네이버 부동산",
+     "mentions": 11,
+     "ai": 5,
+     "score": 31.5
+    },
+    {
+     "rank": 4,
+     "id": "0e2e9adf-5588-48a2-a792-c48642c6d272",
+     "slug": "직방",
+     "name": "직방",
+     "mentions": 8,
+     "ai": 5,
+     "score": 22.7
+    },
+    {
+     "rank": 5,
+     "id": "1ee9e94a-4e88-45af-8551-d97d4d551177",
+     "slug": "한국주택금융공사",
+     "name": "한국주택금융공사",
+     "mentions": 8,
+     "ai": 4,
+     "score": 18.3
+    }
+   ]
+  }
+ },
+ "regions": {
+  "seoul-jongno": {
+   "name": "종로",
+   "gu": "종로구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-jongno",
+     "text": "종로 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-jongno",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "66732b6c-7298-45d3-8b06-2b7de528e0e8",
+       "slug": "서울커피-익선-seoul-jongno",
+       "name": "서울커피 익선",
+       "mentions": 5,
+       "ai": 2,
+       "score": 20.5
+      },
+      {
+       "rank": 2,
+       "id": "4537f950-b917-44f5-872f-6e246c16e399",
+       "slug": "티퍼런스-서울-seoul-jongno",
+       "name": "티퍼런스 서울",
+       "mentions": 3,
+       "ai": 1,
+       "score": 20.2
+      },
+      {
+       "rank": 3,
+       "id": "308c1c8b-ca9c-436c-a606-980e43cb7c84",
+       "slug": "카페-종로시장-seoul-jongno",
+       "name": "카페 종로시장",
+       "mentions": 4,
+       "ai": 2,
+       "score": 18.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-jongno"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-jongno",
+     "text": "종로 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-jongno",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "b696917b-258a-44af-a6c8-bf9e9df626f4",
+       "slug": "월하동-seoul-jongno",
+       "name": "월하동",
+       "mentions": 3,
+       "ai": 1,
+       "score": 26.3
+      },
+      {
+       "rank": 2,
+       "id": "a6b24ba7-13f5-4e3d-aebc-a5c63561f7df",
+       "slug": "오죽이네-seoul-jongno",
+       "name": "오죽이네",
+       "mentions": 8,
+       "ai": 3,
+       "score": 25.1
+      },
+      {
+       "rank": 3,
+       "id": "b814825b-5421-47a4-a544-faf5c7605230",
+       "slug": "방이옥-종로점-seoul-jongno",
+       "name": "방이옥 종로점",
+       "mentions": 3,
+       "ai": 1,
+       "score": 20.8
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-jongno"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-jongno",
+     "text": "종로 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-jongno",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "38259020-fc5e-42cd-a5bb-e489891fcf53",
+       "slug": "작심스터디카페-종각점-seoul-jongno",
+       "name": "작심스터디카페 종각점",
+       "mentions": 15,
+       "ai": 6,
+       "score": 57.3
+      },
+      {
+       "rank": 2,
+       "id": "93c9de4a-e2b1-4f8f-ab37-3b8e982ef422",
+       "slug": "종로스터디카페-피앤티스퀘어-seoul-jongno",
+       "name": "종로스터디카페 피앤티스퀘어",
+       "mentions": 16,
+       "ai": 6,
+       "score": 49.1
+      },
+      {
+       "rank": 3,
+       "id": "3efa60e9-e68c-49dd-bb1f-d6225659c9fd",
+       "slug": "셀스스터디룸-종로점-seoul-jongno",
+       "name": "셀스스터디룸 종로점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 29.4
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-jongno"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-jongno",
+     "text": "종로 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-jongno",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "faadbb17-40a0-4d13-9fa2-3758e2df87ec",
+       "slug": "어메이징휘트니스-종로점-seoul-jongno",
+       "name": "어메이징휘트니스 종로점",
+       "mentions": 16,
+       "ai": 5,
+       "score": 60.9
+      },
+      {
+       "rank": 2,
+       "id": "0c3c5850-9bbd-42cc-b9f7-cf78ea776281",
+       "slug": "자마이카-피트니스-종로점-seoul-jongno",
+       "name": "자마이카 피트니스 종로점",
+       "mentions": 13,
+       "ai": 6,
+       "score": 47.6
+      },
+      {
+       "rank": 3,
+       "id": "4754a548-9c3c-4510-868e-ed11e19b4837",
+       "slug": "스포애니-종각역점-seoul-jongno",
+       "name": "스포애니 종각역점",
+       "mentions": 12,
+       "ai": 5,
+       "score": 30.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-jongno"
+    }
+   }
+  },
+  "seoul-jung": {
+   "name": "을지로",
+   "gu": "중구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-jung",
+     "text": "을지로 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-jung",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "5b4e95c8-f285-4781-a0e8-d8a9af352c0e",
+       "slug": "커피한약방-seoul-jung",
+       "name": "커피한약방",
+       "mentions": 17,
+       "ai": 6,
+       "score": 64
+      },
+      {
+       "rank": 2,
+       "id": "887e0a44-f8c2-4f98-a756-84cc3c9a086e",
+       "slug": "호텔수선화-seoul-jung",
+       "name": "호텔수선화",
+       "mentions": 14,
+       "ai": 5,
+       "score": 38.7
+      },
+      {
+       "rank": 3,
+       "id": "bcbd0dab-2b08-428d-b38a-053c23fd83dc",
+       "slug": "적당-seoul-jung",
+       "name": "적당",
+       "mentions": 10,
+       "ai": 4,
+       "score": 25.3
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-jung"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-jung",
+     "text": "을지로 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-jung",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "3523da93-25d7-4e3d-964a-9c49d92ac2c9",
+       "slug": "우래옥-seoul-jung",
+       "name": "우래옥",
+       "mentions": 7,
+       "ai": 4,
+       "score": 30.6
+      },
+      {
+       "rank": 2,
+       "id": "6352181e-9d41-45d2-9cf9-2026202cb5ce",
+       "slug": "대동옥-을지로본점-seoul-jung",
+       "name": "대동옥 을지로본점",
+       "mentions": 3,
+       "ai": 2,
+       "score": 19.5
+      },
+      {
+       "rank": 3,
+       "id": "e81ff478-6729-4f79-9d99-d040e1b87cce",
+       "slug": "김숙성-을지로역점-seoul-jung",
+       "name": "김숙성 을지로역점",
+       "mentions": 4,
+       "ai": 2,
+       "score": 17.3
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-jung"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-jung",
+     "text": "을지로 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-jung",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "fee7098d-4f93-497e-aea9-133486718efe",
+       "slug": "헬스보이짐앤필라걸-을지로점-seoul-jung",
+       "name": "헬스보이짐앤필라걸 을지로점",
+       "mentions": 18,
+       "ai": 5,
+       "score": 57.7
+      },
+      {
+       "rank": 2,
+       "id": "4d31e347-7fc7-442a-8020-13368466b413",
+       "slug": "펄스핏-피트니스-을지로점-seoul-jung",
+       "name": "펄스핏 피트니스 (을지로점)",
+       "mentions": 17,
+       "ai": 6,
+       "score": 46.9
+      },
+      {
+       "rank": 3,
+       "id": "478c83d3-a76b-4c70-9023-a6dbc9adb046",
+       "slug": "스포짐-을지로점-seoul-jung",
+       "name": "스포짐 을지로점",
+       "mentions": 14,
+       "ai": 6,
+       "score": 45
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-jung"
+    }
+   }
+  },
+  "seoul-yongsan": {
+   "name": "용산",
+   "gu": "용산구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-yongsan",
+     "text": "용산 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-yongsan",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "5f4410b8-01cb-41b4-9be7-462a41cab9b6",
+       "slug": "도토리-용산점-seoul-yongsan",
+       "name": "도토리 용산점",
+       "mentions": 13,
+       "ai": 5,
+       "score": 38
+      },
+      {
+       "rank": 2,
+       "id": "394e54ee-ab32-4f3b-933e-76ee4efc06a0",
+       "slug": "카페슈스-용산점-seoul-yongsan",
+       "name": "카페슈스 용산점",
+       "mentions": 10,
+       "ai": 3,
+       "score": 30.5
+      },
+      {
+       "rank": 3,
+       "id": "524c415a-ad78-485d-8406-234dd361fb07",
+       "slug": "하이브-플레이그라운드-seoul-yongsan",
+       "name": "하이브 플레이그라운드",
+       "mentions": 10,
+       "ai": 4,
+       "score": 30.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-yongsan"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-yongsan",
+     "text": "용산 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-yongsan",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "fde044be-7d70-4dfd-b4e0-a46a9b836300",
+       "slug": "몽탄-seoul-yongsan",
+       "name": "몽탄",
+       "mentions": 9,
+       "ai": 4,
+       "score": 36.4
+      },
+      {
+       "rank": 2,
+       "id": "bd7b1a07-3d82-48b0-8c35-12a1999e264b",
+       "slug": "능동미나리-seoul-yongsan",
+       "name": "능동미나리",
+       "mentions": 6,
+       "ai": 4,
+       "score": 26.8
+      },
+      {
+       "rank": 3,
+       "id": "6eaef946-b9c0-47a9-82a7-d4d3f7a25dbe",
+       "slug": "일미집-seoul-yongsan",
+       "name": "일미집",
+       "mentions": 2,
+       "ai": 1,
+       "score": 22
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-yongsan"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-yongsan",
+     "text": "용산 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-yongsan",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "c983f279-8095-4325-ba10-05114687b7e4",
+       "slug": "르하임스터디카페-숙대점-seoul-yongsan",
+       "name": "르하임스터디카페 숙대점",
+       "mentions": 13,
+       "ai": 5,
+       "score": 55.6
+      },
+      {
+       "rank": 2,
+       "id": "aceac05f-e698-43b2-86da-004b53e8e37c",
+       "slug": "리얼스터디카페-용산역점-seoul-yongsan",
+       "name": "리얼스터디카페 용산역점",
+       "mentions": 14,
+       "ai": 4,
+       "score": 43.5
+      },
+      {
+       "rank": 3,
+       "id": "9c5db97c-0427-4eb0-838a-fff53263d885",
+       "slug": "원효로-청소년공부방-seoul-yongsan",
+       "name": "원효로 청소년공부방",
+       "mentions": 10,
+       "ai": 3,
+       "score": 27
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-yongsan"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-yongsan",
+     "text": "용산 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-yongsan",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "3ae975d3-6f1d-4241-a505-71c72c796536",
+       "slug": "센트럴짐-헬스-pt-용산점-seoul-yongsan",
+       "name": "센트럴짐 헬스&PT 용산점",
+       "mentions": 15,
+       "ai": 5,
+       "score": 61.7
+      },
+      {
+       "rank": 2,
+       "id": "d03da258-4126-43b8-bb4e-24b35ea28315",
+       "slug": "mctgym용산-seoul-yongsan",
+       "name": "MCTGYM용산",
+       "mentions": 11,
+       "ai": 4,
+       "score": 31.9
+      },
+      {
+       "rank": 3,
+       "id": "1f286273-38bc-443a-ab68-0aee58d8549c",
+       "slug": "헬스장-만리체육관-seoul-yongsan",
+       "name": "헬스장 만리체육관",
+       "mentions": 7,
+       "ai": 2,
+       "score": 28.4
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-yongsan"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-yongsan",
+     "text": "용산 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-yongsan",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "f1159299-6e22-4308-b49a-e7b83371f6c9",
+       "slug": "조은-공인중개사-사무소-seoul-yongsan",
+       "name": "조은 공인중개사 사무소",
+       "mentions": 3,
+       "ai": 1,
+       "score": 17.5
+      },
+      {
+       "rank": 2,
+       "id": "dd3a1be6-9f09-4f52-b9e4-96313201320c",
+       "slug": "골든태양부동산공인중개사사무소-seoul-yongsan",
+       "name": "골든태양부동산공인중개사사무소",
+       "mentions": 2,
+       "ai": 1,
+       "score": 13.4
+      },
+      {
+       "rank": 3,
+       "id": "743456ae-252a-4b77-90b7-723cb938a6a0",
+       "slug": "용산부동산카페공인중개사사무소-seoul-yongsan",
+       "name": "용산부동산카페공인중개사사무소",
+       "mentions": 4,
+       "ai": 2,
+       "score": 12.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-yongsan"
+    }
+   }
+  },
+  "seoul-seongdong": {
+   "name": "성수",
+   "gu": "성동구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-seongdong",
+     "text": "성수 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-seongdong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "9aa11f2c-e847-4978-afe4-29caa3cf8650",
+       "slug": "daelim-changgo-대림창고-seoul-seongdong",
+       "name": "Daelim Changgo (대림창고)",
+       "mentions": 13,
+       "ai": 4,
+       "score": 35.7
+      },
+      {
+       "rank": 2,
+       "id": "294ce034-8b14-44e8-a002-3ace4b88fbec",
+       "slug": "어니언-성수-seoul-seongdong",
+       "name": "어니언 성수",
+       "mentions": 12,
+       "ai": 4,
+       "score": 31.9
+      },
+      {
+       "rank": 3,
+       "id": "22f281b6-d271-49c6-8e26-ca9032f4cffc",
+       "slug": "브루크-성수-seoul-seongdong",
+       "name": "브루크 성수",
+       "mentions": 8,
+       "ai": 4,
+       "score": 24
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-seongdong"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-seongdong",
+     "text": "성수 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-seongdong",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "b9c565bc-0113-4772-9b9a-deb988b2b264",
+       "slug": "난포-seoul-seongdong",
+       "name": "난포",
+       "mentions": 6,
+       "ai": 3,
+       "score": 37.3
+      },
+      {
+       "rank": 2,
+       "id": "e4b5aff7-89ad-4f78-979b-1aaeb16e3d76",
+       "slug": "소문난성수감자탕-seoul-seongdong",
+       "name": "소문난성수감자탕",
+       "mentions": 8,
+       "ai": 4,
+       "score": 32.5
+      },
+      {
+       "rank": 3,
+       "id": "294e4f23-3a02-4100-bb96-5e958ae4d9ec",
+       "slug": "능동미나리-성수점-seoul-seongdong",
+       "name": "능동미나리 성수점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 24.5
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-seongdong"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-seongdong",
+     "text": "성수 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-seongdong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "1d37f119-4fc4-40b5-b26c-5ef2829c9bdd",
+       "slug": "리얼스터디카페-성수점-seoul-seongdong",
+       "name": "리얼스터디카페 성수점",
+       "mentions": 16,
+       "ai": 5,
+       "score": 61.7
+      },
+      {
+       "rank": 2,
+       "id": "266e495e-d3f8-4fb2-b8e8-88a898b1c51c",
+       "slug": "위넌스터디카페-뚝섬역점-seoul-seongdong",
+       "name": "위넌스터디카페 뚝섬역점",
+       "mentions": 11,
+       "ai": 5,
+       "score": 29.6
+      },
+      {
+       "rank": 3,
+       "id": "a7f65348-6978-4e57-b838-59c9fbb259c5",
+       "slug": "페블스터디카페-seoul-seongdong",
+       "name": "페블스터디카페",
+       "mentions": 8,
+       "ai": 3,
+       "score": 29.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-seongdong"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-seongdong",
+     "text": "성수 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-seongdong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "1d254014-8473-47df-800c-05fe4df026c5",
+       "slug": "빌드업피트니스-pt-성수역점-seoul-seongdong",
+       "name": "빌드업피트니스 PT 성수역점",
+       "mentions": 20,
+       "ai": 6,
+       "score": 75.7
+      },
+      {
+       "rank": 2,
+       "id": "961afd21-85ae-49a4-a91f-a211b5d914a9",
+       "slug": "휘트니스피플-우먼-성수점-seoul-seongdong",
+       "name": "휘트니스피플 우먼 성수점",
+       "mentions": 17,
+       "ai": 5,
+       "score": 61.2
+      },
+      {
+       "rank": 3,
+       "id": "a8824ef1-be50-49a5-8aea-8312f89b04ca",
+       "slug": "빅브로짐-성수점-seoul-seongdong",
+       "name": "빅브로짐 성수점",
+       "mentions": 17,
+       "ai": 6,
+       "score": 51.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-seongdong"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-seongdong",
+     "text": "성수 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-seongdong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "bdcf8bbb-1e02-487e-af65-eff8b1f2e854",
+       "slug": "썬리얼티-부동산중개법인-seoul-seongdong",
+       "name": "썬리얼티 부동산중개법인",
+       "mentions": 5,
+       "ai": 2,
+       "score": 34.9
+      },
+      {
+       "rank": 2,
+       "id": "1cfefc6c-d720-4678-a979-8ffde9f2d48e",
+       "slug": "신한부동산공인중개사사무소-seoul-seongdong",
+       "name": "신한부동산공인중개사사무소",
+       "mentions": 6,
+       "ai": 2,
+       "score": 30.7
+      },
+      {
+       "rank": 3,
+       "id": "5b944633-2ede-4e8e-b108-9fd5cc0e7a09",
+       "slug": "예스부동산중개법인-seoul-seongdong",
+       "name": "예스부동산중개법인",
+       "mentions": 3,
+       "ai": 1,
+       "score": 17.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-seongdong"
+    }
+   }
+  },
+  "seoul-gwangjin": {
+   "name": "건대",
+   "gu": "광진구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-gwangjin",
+     "text": "건대 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-gwangjin",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "ca020b48-4607-4d22-8e0c-934c6035f925",
+       "slug": "카페-아르무아-seoul-gwangjin",
+       "name": "카페 아르무아",
+       "mentions": 11,
+       "ai": 4,
+       "score": 30
+      },
+      {
+       "rank": 2,
+       "id": "ce7a9ac3-2b17-4063-b2ff-ac34cc0bb3a7",
+       "slug": "도우터-건대점-seoul-gwangjin",
+       "name": "도우터 건대점",
+       "mentions": 14,
+       "ai": 4,
+       "score": 28.8
+      },
+      {
+       "rank": 3,
+       "id": "4b651235-f48c-44c0-8189-9bb9d8c0d8fe",
+       "slug": "오캄-seoul-gwangjin",
+       "name": "오캄",
+       "mentions": 8,
+       "ai": 3,
+       "score": 26.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-gwangjin"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-gwangjin",
+     "text": "건대 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-gwangjin",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "b0e151c7-a491-41d7-803e-43603ddc82d2",
+       "slug": "탄토탄토-seoul-gwangjin",
+       "name": "탄토탄토",
+       "mentions": 11,
+       "ai": 4,
+       "score": 49.7
+      },
+      {
+       "rank": 2,
+       "id": "eaa6e635-ae2f-409b-90b8-7e4cca269ed1",
+       "slug": "성수완당-seoul-gwangjin",
+       "name": "성수완당",
+       "mentions": 9,
+       "ai": 4,
+       "score": 36.1
+      },
+      {
+       "rank": 3,
+       "id": "b256adad-de16-494a-8521-e85932dceaaf",
+       "slug": "건대아찌떡볶이-seoul-gwangjin",
+       "name": "건대아찌떡볶이",
+       "mentions": 6,
+       "ai": 3,
+       "score": 34.1
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-gwangjin"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-gwangjin",
+     "text": "건대 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-gwangjin",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "b1d10123-8f26-466c-9e42-f997e8ad0ee3",
+       "slug": "작심스터디카페-건대입구역점-seoul-gwangjin",
+       "name": "작심스터디카페 건대입구역점",
+       "mentions": 19,
+       "ai": 5,
+       "score": 78.8
+      },
+      {
+       "rank": 2,
+       "id": "9d593783-7d95-4fe7-bfb3-ed8abac70ac8",
+       "slug": "숨스터디카페-건대점-seoul-gwangjin",
+       "name": "숨스터디카페 건대점",
+       "mentions": 15,
+       "ai": 5,
+       "score": 35.4
+      },
+      {
+       "rank": 3,
+       "id": "4dc2a5f2-9cd5-4b3b-86d6-8376faa4b93c",
+       "slug": "더모어-스터디카페-건대자양역점-seoul-gwangjin",
+       "name": "더모어 스터디카페 건대자양역점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 35
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-gwangjin"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-gwangjin",
+     "text": "건대 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-gwangjin",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "3bc6c7fe-75b7-4a91-aba4-8ddcbf04d89e",
+       "slug": "어게인짐-건대입구역점-seoul-gwangjin",
+       "name": "어게인짐 건대입구역점",
+       "mentions": 23,
+       "ai": 6,
+       "score": 78.7
+      },
+      {
+       "rank": 2,
+       "id": "d3a60d22-e5f4-4920-b0d3-d3bf575e0362",
+       "slug": "헬스보이짐-건대스타시티몰점-seoul-gwangjin",
+       "name": "헬스보이짐 건대스타시티몰점",
+       "mentions": 19,
+       "ai": 6,
+       "score": 59.6
+      },
+      {
+       "rank": 3,
+       "id": "b859600d-639c-4066-9f6c-da84db1733e1",
+       "slug": "휘트니스피플-우먼-건대점-seoul-gwangjin",
+       "name": "휘트니스피플 우먼 건대점",
+       "mentions": 18,
+       "ai": 6,
+       "score": 58.9
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-gwangjin"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-gwangjin",
+     "text": "건대 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-gwangjin",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "9c5402dc-951d-47bf-a058-3f75b02716f0",
+       "slug": "건대부동산공인중개사사무소-seoul-gwangjin",
+       "name": "건대부동산공인중개사사무소",
+       "mentions": 15,
+       "ai": 6,
+       "score": 65.1
+      },
+      {
+       "rank": 2,
+       "id": "7b897cbb-487e-4485-adff-0d136d722e8d",
+       "slug": "집토스-건대점-seoul-gwangjin",
+       "name": "집토스 건대점",
+       "mentions": 7,
+       "ai": 4,
+       "score": 24
+      },
+      {
+       "rank": 3,
+       "id": "7ed60012-bef5-44bc-817d-7817d9a48017",
+       "slug": "건대부동산-seoul-gwangjin",
+       "name": "건대부동산",
+       "mentions": 6,
+       "ai": 2,
+       "score": 16.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-gwangjin"
+    }
+   }
+  },
+  "seoul-dongdaemun": {
+   "name": "청량리",
+   "gu": "동대문구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-dongdaemun",
+     "text": "청량리 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-dongdaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "d85f2785-ea38-482d-bc1c-8f43bc88735e",
+       "slug": "커피한약방-청량리점-seoul-dongdaemun",
+       "name": "커피한약방 청량리점",
+       "mentions": 13,
+       "ai": 4,
+       "score": 57.6
+      },
+      {
+       "rank": 2,
+       "id": "63ab62bd-d534-4164-a09b-3b45823c5926",
+       "slug": "카페청량-seoul-dongdaemun",
+       "name": "카페청량",
+       "mentions": 15,
+       "ai": 5,
+       "score": 53.7
+      },
+      {
+       "rank": 3,
+       "id": "4e29ebd1-200e-4fac-8e06-b75559b3f765",
+       "slug": "폴-바셋-청량리점-seoul-dongdaemun",
+       "name": "폴 바셋 청량리점",
+       "mentions": 8,
+       "ai": 3,
+       "score": 27.7
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-dongdaemun"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-dongdaemun",
+     "text": "청량리 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-dongdaemun",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "0194f462-6487-4383-9886-37d42d009e32",
+       "slug": "혜성칼국수-seoul-dongdaemun",
+       "name": "혜성칼국수",
+       "mentions": 12,
+       "ai": 5,
+       "score": 53.4
+      },
+      {
+       "rank": 2,
+       "id": "c7efb76a-0b9e-4906-826f-66056ff6d0c1",
+       "slug": "다퍼줘-seoul-dongdaemun",
+       "name": "다퍼줘",
+       "mentions": 4,
+       "ai": 2,
+       "score": 27
+      },
+      {
+       "rank": 3,
+       "id": "786bc552-bc6b-4601-9a88-cdc45921920e",
+       "slug": "광주식당-seoul-dongdaemun",
+       "name": "광주식당",
+       "mentions": 7,
+       "ai": 3,
+       "score": 23
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-dongdaemun"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-dongdaemun",
+     "text": "청량리 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-dongdaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "66f8076f-f38d-4c0f-89c8-dde31e011708",
+       "slug": "서당-스터디카페-seoul-dongdaemun",
+       "name": "서당 스터디카페",
+       "mentions": 11,
+       "ai": 4,
+       "score": 48.2
+      },
+      {
+       "rank": 2,
+       "id": "6171cdde-4926-4224-b98f-bb9cf6fcd806",
+       "slug": "사유스터디라운지-seoul-dongdaemun",
+       "name": "사유스터디라운지",
+       "mentions": 10,
+       "ai": 4,
+       "score": 43.4
+      },
+      {
+       "rank": 3,
+       "id": "fc95dd9c-7971-4b94-b5f8-6648e83dda0f",
+       "slug": "온다스터디카페-seoul-dongdaemun",
+       "name": "온다스터디카페",
+       "mentions": 9,
+       "ai": 3,
+       "score": 35.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-dongdaemun"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-dongdaemun",
+     "text": "청량리 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-dongdaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "f163a768-80b7-465a-b676-06e344f4dbc1",
+       "slug": "vm휘트니스-청량리역점-seoul-dongdaemun",
+       "name": "VM휘트니스 청량리역점",
+       "mentions": 15,
+       "ai": 4,
+       "score": 57.6
+      },
+      {
+       "rank": 2,
+       "id": "935d40fa-8f84-4956-9803-818973f6195e",
+       "slug": "트렌디우먼휘트니스-청량리역점-seoul-dongdaemun",
+       "name": "트렌디우먼휘트니스 청량리역점",
+       "mentions": 18,
+       "ai": 5,
+       "score": 56.2
+      },
+      {
+       "rank": 3,
+       "id": "5daf0123-4f38-41b8-ab8b-f729aa9b6ea7",
+       "slug": "엘투휘트니스-청량리점-seoul-dongdaemun",
+       "name": "엘투휘트니스 청량리점",
+       "mentions": 16,
+       "ai": 5,
+       "score": 56.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-dongdaemun"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-dongdaemun",
+     "text": "청량리 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-dongdaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "f76e3d37-ffbd-42eb-8147-baf368122961",
+       "slug": "삼미공인중개사사무소-seoul-dongdaemun",
+       "name": "삼미공인중개사사무소",
+       "mentions": 13,
+       "ai": 5,
+       "score": 55.5
+      },
+      {
+       "rank": 2,
+       "id": "a9b92f06-d046-46aa-b56f-615d9b3eeeea",
+       "slug": "청량리-사구이사-부동산-seoul-dongdaemun",
+       "name": "청량리 사구이사 부동산",
+       "mentions": 7,
+       "ai": 3,
+       "score": 29.9
+      },
+      {
+       "rank": 3,
+       "id": "111217e7-f5c2-46aa-8c7f-363177cfd68f",
+       "slug": "다-드림-dream-공인중개사-사무소-seoul-dongdaemun",
+       "name": "다 드림(dream) 공인중개사 사무소",
+       "mentions": 3,
+       "ai": 1,
+       "score": 16.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-dongdaemun"
+    }
+   }
+  },
+  "seoul-jungnang": {
+   "name": "중랑",
+   "gu": "중랑구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-jungnang",
+     "text": "중랑 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-jungnang",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "7c43afbf-c364-4293-ad3d-9511ba485438",
+       "slug": "시즌모먼트-seoul-jungnang",
+       "name": "시즌모먼트",
+       "mentions": 14,
+       "ai": 5,
+       "score": 41.7
+      },
+      {
+       "rank": 2,
+       "id": "0e5bd75f-e4ff-49f0-92b4-1dfe75056f5d",
+       "slug": "허밍버드-seoul-jungnang",
+       "name": "허밍버드",
+       "mentions": 8,
+       "ai": 4,
+       "score": 26.5
+      },
+      {
+       "rank": 3,
+       "id": "20a51bf9-b92e-4a08-8574-dbd5d69b1e69",
+       "slug": "컴플리트커피-seoul-jungnang",
+       "name": "컴플리트커피",
+       "mentions": 3,
+       "ai": 1,
+       "score": 22.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-jungnang"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-jungnang",
+     "text": "중랑 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-jungnang",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "0a45cc1b-003c-4dda-ae9e-778906d75592",
+       "slug": "용마해장국-seoul-jungnang",
+       "name": "용마해장국",
+       "mentions": 7,
+       "ai": 4,
+       "score": 28.5
+      },
+      {
+       "rank": 2,
+       "id": "967aceca-5b21-4041-9b82-c8ca30f3c9bc",
+       "slug": "한국횟집-seoul-jungnang",
+       "name": "한국횟집",
+       "mentions": 7,
+       "ai": 3,
+       "score": 24.3
+      },
+      {
+       "rank": 3,
+       "id": "0c565e25-6f0f-4b62-a6e8-be35462594ac",
+       "slug": "용호횟집-seoul-jungnang",
+       "name": "용호횟집",
+       "mentions": 4,
+       "ai": 2,
+       "score": 18.4
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-jungnang"
+    }
+   }
+  },
+  "seoul-seongbuk": {
+   "name": "성북",
+   "gu": "성북구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-seongbuk",
+     "text": "성북 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-seongbuk",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "64aedbfc-8542-4235-8628-951fc7fa3aac",
+       "slug": "수연산방-seoul-seongbuk",
+       "name": "수연산방",
+       "mentions": 12,
+       "ai": 5,
+       "score": 37.1
+      },
+      {
+       "rank": 2,
+       "id": "707f07ff-b695-40a6-96a8-726a350c0c4a",
+       "slug": "해로커피-seoul-seongbuk",
+       "name": "해로커피",
+       "mentions": 11,
+       "ai": 6,
+       "score": 32.9
+      },
+      {
+       "rank": 3,
+       "id": "05ceabcc-5ce4-4217-8383-5f01c9a7169a",
+       "slug": "죠셉의-커피나무-seoul-seongbuk",
+       "name": "죠셉의 커피나무",
+       "mentions": 8,
+       "ai": 5,
+       "score": 25.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-seongbuk"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-seongbuk",
+     "text": "성북 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-seongbuk",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "7832f4e1-cd75-4ea1-a2cc-7d32ab114059",
+       "slug": "쌍다리돼지불백-본점-seoul-seongbuk",
+       "name": "쌍다리돼지불백 본점",
+       "mentions": 8,
+       "ai": 4,
+       "score": 41
+      },
+      {
+       "rank": 2,
+       "id": "0c11101c-454b-4e62-96b1-5410baeb9e73",
+       "slug": "성북동누룽지백숙-seoul-seongbuk",
+       "name": "성북동누룽지백숙",
+       "mentions": 7,
+       "ai": 4,
+       "score": 34.4
+      },
+      {
+       "rank": 3,
+       "id": "fa700483-cbc2-4de4-8b0f-52856c110931",
+       "slug": "성북동면옥집-seoul-seongbuk",
+       "name": "성북동면옥집",
+       "mentions": 6,
+       "ai": 4,
+       "score": 27.6
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-seongbuk"
+    }
+   }
+  },
+  "seoul-gangbuk": {
+   "name": "수유",
+   "gu": "강북구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-gangbuk",
+     "text": "수유 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangbuk",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "7aec2e50-d540-41ca-a68d-454126180a77",
+       "slug": "티틸-cafe-seoul-gangbuk",
+       "name": "티틸 CAFE",
+       "mentions": 14,
+       "ai": 5,
+       "score": 53.7
+      },
+      {
+       "rank": 2,
+       "id": "b4e8ffcd-5d12-48d3-a8b2-a29792fb1a87",
+       "slug": "수유리조트-seoul-gangbuk",
+       "name": "수유리조트",
+       "mentions": 10,
+       "ai": 4,
+       "score": 27.5
+      },
+      {
+       "rank": 3,
+       "id": "7931c7a3-8985-44f8-a9b1-eb0c9e0fcd5c",
+       "slug": "마메-수유-seoul-gangbuk",
+       "name": "마메 수유",
+       "mentions": 5,
+       "ai": 2,
+       "score": 25.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-gangbuk"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-gangbuk",
+     "text": "수유 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-gangbuk",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "3fef20da-5120-43ff-bfe0-d768919d3a67",
+       "slug": "수유손칼국수-seoul-gangbuk",
+       "name": "수유손칼국수",
+       "mentions": 8,
+       "ai": 4,
+       "score": 37
+      },
+      {
+       "rank": 2,
+       "id": "7b2649fb-0458-4965-b16a-4ae8acfb9a5e",
+       "slug": "엘림들깨수제비칼국수-seoul-gangbuk",
+       "name": "엘림들깨수제비칼국수",
+       "mentions": 8,
+       "ai": 3,
+       "score": 24.6
+      },
+      {
+       "rank": 3,
+       "id": "4b480056-caf4-4d49-afdf-fb29acde6002",
+       "slug": "조연탄-seoul-gangbuk",
+       "name": "조연탄",
+       "mentions": 6,
+       "ai": 3,
+       "score": 17
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-gangbuk"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-gangbuk",
+     "text": "수유 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-gangbuk",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "25ad2cfc-4c65-4d68-8ddd-24662e7a2cad",
+       "slug": "온리스터디카페-수유역점-seoul-gangbuk",
+       "name": "온리스터디카페 수유역점",
+       "mentions": 16,
+       "ai": 5,
+       "score": 56.5
+      },
+      {
+       "rank": 2,
+       "id": "9428671b-afbb-4e9c-ac91-521dfd7687ad",
+       "slug": "리게인스터디카페-수유점-seoul-gangbuk",
+       "name": "리게인스터디카페 수유점",
+       "mentions": 16,
+       "ai": 6,
+       "score": 51
+      },
+      {
+       "rank": 3,
+       "id": "e2d8d550-4593-43b8-bbba-7d0c35986a2d",
+       "slug": "디딤스터디카페-워크라운지-수유점-seoul-gangbuk",
+       "name": "디딤스터디카페 워크라운지 수유점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 36.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-gangbuk"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-gangbuk",
+     "text": "수유 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-gangbuk",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "281412a7-2197-409b-838e-117f789a4822",
+       "slug": "에이블짐-수유점-seoul-gangbuk",
+       "name": "에이블짐 수유점",
+       "mentions": 20,
+       "ai": 6,
+       "score": 64.4
+      },
+      {
+       "rank": 2,
+       "id": "9560294b-fc16-4d7c-9321-f525fd0c38d7",
+       "slug": "휘트니스피플-우먼-수유역점-seoul-gangbuk",
+       "name": "휘트니스피플 우먼 수유역점",
+       "mentions": 18,
+       "ai": 6,
+       "score": 61
+      },
+      {
+       "rank": 3,
+       "id": "d71964be-fdc8-48ac-866f-58e29a0073fc",
+       "slug": "하이엔드짐-수유점-seoul-gangbuk",
+       "name": "하이엔드짐 수유점",
+       "mentions": 12,
+       "ai": 5,
+       "score": 41.7
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-gangbuk"
+    }
+   }
+  },
+  "seoul-dobong": {
+   "name": "도봉",
+   "gu": "도봉구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-dobong",
+     "text": "도봉 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-dobong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "18562b92-5362-4d0e-90a0-328d74bfc012",
+       "slug": "쌍문동커피-seoul-dobong",
+       "name": "쌍문동커피",
+       "mentions": 12,
+       "ai": 4,
+       "score": 40
+      },
+      {
+       "rank": 2,
+       "id": "702ee8f9-5112-48db-828d-f72eaf3332a7",
+       "slug": "우이사계-seoul-dobong",
+       "name": "우이사계",
+       "mentions": 11,
+       "ai": 4,
+       "score": 35.8
+      },
+      {
+       "rank": 3,
+       "id": "b85912bd-8f84-4547-9dc9-072b68783c16",
+       "slug": "산과산사이-커피로드-seoul-dobong",
+       "name": "산과산사이 커피로드",
+       "mentions": 11,
+       "ai": 5,
+       "score": 30.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-dobong"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-dobong",
+     "text": "도봉 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-dobong",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "efbacc91-5c55-49fe-bd86-6d1ebe7ec6ed",
+       "slug": "무수옥-seoul-dobong",
+       "name": "무수옥",
+       "mentions": 7,
+       "ai": 5,
+       "score": 25.1
+      },
+      {
+       "rank": 2,
+       "id": "c70339f1-f8be-493a-bf9e-4f9464126148",
+       "slug": "홍게너라면-서울점-seoul-dobong",
+       "name": "홍게너라면 서울점",
+       "mentions": 2,
+       "ai": 1,
+       "score": 22
+      },
+      {
+       "rank": 3,
+       "id": "593510f3-c889-481d-8b94-851a3fcf45eb",
+       "slug": "면장우동-seoul-dobong",
+       "name": "면장우동",
+       "mentions": 5,
+       "ai": 2,
+       "score": 15.1
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-dobong"
+    }
+   }
+  },
+  "seoul-nowon": {
+   "name": "노원",
+   "gu": "노원구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-nowon",
+     "text": "노원 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-nowon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "5c0928ab-8d00-4cf1-882f-c36392d0d0c8",
+       "slug": "감각-seoul-nowon",
+       "name": "감각",
+       "mentions": 6,
+       "ai": 4,
+       "score": 28.4
+      },
+      {
+       "rank": 2,
+       "id": "4cdffba5-4342-4ff7-86db-64a80352f895",
+       "slug": "물레-노원-카페-seoul-nowon",
+       "name": "물레 (노원 카페)",
+       "mentions": 8,
+       "ai": 3,
+       "score": 26.4
+      },
+      {
+       "rank": 3,
+       "id": "dcf08290-6779-4d43-9d10-0825dd4e84da",
+       "slug": "헤미스-seoul-nowon",
+       "name": "헤미스",
+       "mentions": 4,
+       "ai": 2,
+       "score": 24.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-nowon"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-nowon",
+     "text": "노원 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-nowon",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "cb57b167-6061-4637-9787-38d94f44c117",
+       "slug": "감동식당-seoul-nowon",
+       "name": "감동식당",
+       "mentions": 6,
+       "ai": 3,
+       "score": 27.5
+      },
+      {
+       "rank": 2,
+       "id": "4bb9065c-35b5-4794-86b3-15be088fa2a5",
+       "slug": "동래정-노원점-seoul-nowon",
+       "name": "동래정 (노원점)",
+       "mentions": 5,
+       "ai": 3,
+       "score": 15.5
+      },
+      {
+       "rank": 3,
+       "id": "7155bf44-5bc8-4792-84ee-cf699e79ee85",
+       "slug": "제일콩집-seoul-nowon",
+       "name": "제일콩집",
+       "mentions": 4,
+       "ai": 3,
+       "score": 13.8
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-nowon"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-nowon",
+     "text": "노원 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-nowon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "398e1463-f69d-4830-86cd-ac12140c2d02",
+       "slug": "포레-3호점-seoul-nowon",
+       "name": "포레 3호점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 51.9
+      },
+      {
+       "rank": 2,
+       "id": "2c110248-ed12-4892-8d12-2a370ae0c177",
+       "slug": "청담스터디카페-노원역점-seoul-nowon",
+       "name": "청담스터디카페 노원역점",
+       "mentions": 9,
+       "ai": 3,
+       "score": 40
+      },
+      {
+       "rank": 3,
+       "id": "b3a90220-d69b-416d-bff3-6666fbeb09ea",
+       "slug": "노원역스터디룸-스터디카페-더골스터디-seoul-nowon",
+       "name": "노원역스터디룸 스터디카페 더골스터디",
+       "mentions": 13,
+       "ai": 5,
+       "score": 32.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-nowon"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-nowon",
+     "text": "노원 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-nowon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "6b814a75-4eae-4308-bb73-5328bc360d6e",
+       "slug": "에이블짐-노원본점-seoul-nowon",
+       "name": "에이블짐 노원본점",
+       "mentions": 18,
+       "ai": 6,
+       "score": 71.4
+      },
+      {
+       "rank": 2,
+       "id": "71a5f4ea-5ce5-4ca5-9fb2-50fe89f36f4c",
+       "slug": "휘트니스피플-우먼-노원역점-seoul-nowon",
+       "name": "휘트니스피플 우먼 노원역점",
+       "mentions": 14,
+       "ai": 6,
+       "score": 50
+      },
+      {
+       "rank": 3,
+       "id": "c4b8b46c-a879-418b-8f34-7e66c0166686",
+       "slug": "에이블짐-노원역점-seoul-nowon",
+       "name": "에이블짐 노원역점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 27.7
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-nowon"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-nowon",
+     "text": "노원 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-nowon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "37ba1707-04fe-48f9-88cb-29f7b239ed18",
+       "slug": "청소헤븐-seoul-nowon",
+       "name": "청소헤븐",
+       "mentions": 6,
+       "ai": 2,
+       "score": 32.4
+      },
+      {
+       "rank": 2,
+       "id": "2cca06a8-9299-46f4-999b-42c4d9d6324e",
+       "slug": "온다클린-seoul-nowon",
+       "name": "온다클린",
+       "mentions": 8,
+       "ai": 2,
+       "score": 19.6
+      },
+      {
+       "rank": 3,
+       "id": "5d85cf56-a9b4-4f98-9793-ccbef72dede3",
+       "slug": "제이엘하우스-seoul-nowon",
+       "name": "제이엘하우스",
+       "mentions": 6,
+       "ai": 4,
+       "score": 19.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-nowon"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-nowon",
+     "text": "노원 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-nowon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "2b803aad-4153-4814-8823-dfdf5d3da839",
+       "slug": "경성공인중개사사무소-seoul-nowon",
+       "name": "경성공인중개사사무소",
+       "mentions": 5,
+       "ai": 4,
+       "score": 21.6
+      },
+      {
+       "rank": 2,
+       "id": "46b424cb-0097-4519-b0c2-7a11ed1de7fe",
+       "slug": "럭키공인중개사사무소-seoul-nowon",
+       "name": "럭키공인중개사사무소",
+       "mentions": 3,
+       "ai": 2,
+       "score": 16.2
+      },
+      {
+       "rank": 3,
+       "id": "8b703d60-0208-41f8-a1ea-508749a635db",
+       "slug": "서울원공인중개사사무소-seoul-nowon",
+       "name": "서울원공인중개사사무소",
+       "mentions": 4,
+       "ai": 1,
+       "score": 13
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-nowon"
+    }
+   }
+  },
+  "seoul-eunpyeong": {
+   "name": "은평",
+   "gu": "은평구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-eunpyeong",
+     "text": "은평 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-eunpyeong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "440404d7-5d2a-4221-b4c5-e7135d432225",
+       "slug": "1인1잔-seoul-eunpyeong",
+       "name": "1인1잔",
+       "mentions": 17,
+       "ai": 6,
+       "score": 58
+      },
+      {
+       "rank": 2,
+       "id": "b4c92d75-8df5-4768-bd21-7bad214e898f",
+       "slug": "스페이스헬레나-seoul-eunpyeong",
+       "name": "스페이스헬레나",
+       "mentions": 9,
+       "ai": 5,
+       "score": 24.9
+      },
+      {
+       "rank": 3,
+       "id": "f7b6695b-60ec-40a5-8ff6-4beb9a89e695",
+       "slug": "ym커피프로젝트-seoul-eunpyeong",
+       "name": "YM커피프로젝트",
+       "mentions": 12,
+       "ai": 5,
+       "score": 24.4
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-eunpyeong"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-eunpyeong",
+     "text": "은평 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-eunpyeong",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "195f5621-dc22-4341-a839-8ee9bc339f19",
+       "slug": "육쯥-녹번점-seoul-eunpyeong",
+       "name": "육쯥 녹번점",
+       "mentions": 3,
+       "ai": 1,
+       "score": 33
+      },
+      {
+       "rank": 2,
+       "id": "712c9786-7eb2-4e04-82a2-1f3bdc65edfb",
+       "slug": "은평쭈꾸미-seoul-eunpyeong",
+       "name": "은평쭈꾸미",
+       "mentions": 3,
+       "ai": 1,
+       "score": 22.8
+      },
+      {
+       "rank": 3,
+       "id": "055f6bca-dddb-404e-8e4a-9ef1434a5f1e",
+       "slug": "뭉텅-은평본점-seoul-eunpyeong",
+       "name": "뭉텅 은평본점",
+       "mentions": 5,
+       "ai": 2,
+       "score": 16.6
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-eunpyeong"
+    }
+   }
+  },
+  "seoul-seodaemun": {
+   "name": "신촌",
+   "gu": "서대문구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-seodaemun",
+     "text": "신촌 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-seodaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "3c1b564a-6bd1-4d1f-880c-e4ceed028b6f",
+       "slug": "파이홀-seoul-seodaemun",
+       "name": "파이홀",
+       "mentions": 14,
+       "ai": 6,
+       "score": 46
+      },
+      {
+       "rank": 2,
+       "id": "daf6da36-3f27-4a28-9d22-bb0fa0cbda19",
+       "slug": "클로리스-신촌본점-seoul-seodaemun",
+       "name": "클로리스 신촌본점",
+       "mentions": 10,
+       "ai": 4,
+       "score": 31.2
+      },
+      {
+       "rank": 3,
+       "id": "9c4b331e-bf15-4da0-9c41-617b705de179",
+       "slug": "가에서울-seoul-seodaemun",
+       "name": "가에서울",
+       "mentions": 3,
+       "ai": 1,
+       "score": 24.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-seodaemun"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-seodaemun",
+     "text": "신촌 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-seodaemun",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "10903d0a-7a8d-4948-abed-633d71daa4b5",
+       "slug": "담산-신촌본점-seoul-seodaemun",
+       "name": "담산 신촌본점",
+       "mentions": 5,
+       "ai": 3,
+       "score": 23.5
+      },
+      {
+       "rank": 2,
+       "id": "e0e9655b-93e7-40e6-9ace-80f9b678c0f4",
+       "slug": "미분당-신촌본점-seoul-seodaemun",
+       "name": "미분당 신촌본점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 21.8
+      },
+      {
+       "rank": 3,
+       "id": "c55ebf28-70e9-4aef-859a-d496bc6103e7",
+       "slug": "고삼이-seoul-seodaemun",
+       "name": "고삼이",
+       "mentions": 6,
+       "ai": 3,
+       "score": 21.6
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-seodaemun"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-seodaemun",
+     "text": "신촌 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-seodaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "5145d8d6-3644-438d-b088-90f68d8ac3a9",
+       "slug": "작심스터디카페-신촌숲길점-seoul-seodaemun",
+       "name": "작심스터디카페 신촌숲길점",
+       "mentions": 10,
+       "ai": 4,
+       "score": 41.5
+      },
+      {
+       "rank": 2,
+       "id": "9611dac7-5cf5-44c3-89d0-c9ae69740e4b",
+       "slug": "페즈-라이브러리-스터디카페-seoul-seodaemun",
+       "name": "페즈 라이브러리 스터디카페",
+       "mentions": 6,
+       "ai": 3,
+       "score": 32.2
+      },
+      {
+       "rank": 3,
+       "id": "d0109484-bb1a-4634-a15f-0fa4ac6e36a3",
+       "slug": "신촌-미플-seoul-seodaemun",
+       "name": "신촌 미플",
+       "mentions": 11,
+       "ai": 4,
+       "score": 28.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-seodaemun"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-seodaemun",
+     "text": "신촌 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-seodaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "70ec17cc-8c04-4129-b80f-44ccb331f820",
+       "slug": "에이블짐-신촌점-seoul-seodaemun",
+       "name": "에이블짐 신촌점",
+       "mentions": 20,
+       "ai": 6,
+       "score": 77.5
+      },
+      {
+       "rank": 2,
+       "id": "453b5952-f3dc-4072-9d7c-39af1314c332",
+       "slug": "피아트짐-신촌점-seoul-seodaemun",
+       "name": "피아트짐 신촌점",
+       "mentions": 17,
+       "ai": 5,
+       "score": 51.5
+      },
+      {
+       "rank": 3,
+       "id": "2cef8017-2f47-45ce-99ff-c36d15970836",
+       "slug": "헬스보이짐-프리미엄-신촌점-seoul-seodaemun",
+       "name": "헬스보이짐 프리미엄 신촌점",
+       "mentions": 19,
+       "ai": 5,
+       "score": 49.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-seodaemun"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-seodaemun",
+     "text": "신촌 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-seodaemun",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "d2d76aca-5179-4035-9528-7c452d4ccb58",
+       "slug": "신촌-날개-공인중개사사무소-seoul-seodaemun",
+       "name": "신촌 날개 공인중개사사무소",
+       "mentions": 9,
+       "ai": 4,
+       "score": 24.8
+      },
+      {
+       "rank": 2,
+       "id": "1decd0a7-52d0-4b09-b34d-d7969a2d8e76",
+       "slug": "신촌-프라임-공인중개사사무소-seoul-seodaemun",
+       "name": "신촌 프라임 공인중개사사무소",
+       "mentions": 9,
+       "ai": 3,
+       "score": 20.8
+      },
+      {
+       "rank": 3,
+       "id": "abf84513-554a-48ce-8b57-19ead34aee3c",
+       "slug": "신촌우리공인중개사사무소-seoul-seodaemun",
+       "name": "신촌우리공인중개사사무소",
+       "mentions": 7,
+       "ai": 3,
+       "score": 19.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-seodaemun"
+    }
+   }
+  },
+  "seoul-mapo": {
+   "name": "마포",
+   "gu": "마포구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-mapo",
+     "text": "마포 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-mapo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "92c92e56-e86f-42a9-9783-d9554d84a5a2",
+       "slug": "프릳츠-도화점-seoul-mapo",
+       "name": "프릳츠 도화점",
+       "mentions": 18,
+       "ai": 5,
+       "score": 62.9
+      },
+      {
+       "rank": 2,
+       "id": "77d70f5b-7008-4a87-8d5d-ac9fccfe5939",
+       "slug": "채그로-seoul-mapo",
+       "name": "채그로",
+       "mentions": 7,
+       "ai": 4,
+       "score": 21.3
+      },
+      {
+       "rank": 3,
+       "id": "cbbfe451-211d-49e8-87f2-21679a644417",
+       "slug": "환대커피워크-seoul-mapo",
+       "name": "환대커피워크",
+       "mentions": 3,
+       "ai": 1,
+       "score": 19.4
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-mapo"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-mapo",
+     "text": "마포 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-mapo",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "68272272-365e-42e7-a62a-45d26cc53965",
+       "slug": "월화식당-마포본점-seoul-mapo",
+       "name": "월화식당 마포본점",
+       "mentions": 4,
+       "ai": 2,
+       "score": 34.8
+      },
+      {
+       "rank": 2,
+       "id": "faf243bf-5cc9-4817-a72a-682b2256a78a",
+       "slug": "진대감-마포점-seoul-mapo",
+       "name": "진대감 마포점",
+       "mentions": 3,
+       "ai": 1,
+       "score": 22.3
+      },
+      {
+       "rank": 3,
+       "id": "da6288a5-940d-401f-8819-99147834d2b3",
+       "slug": "마포옥-seoul-mapo",
+       "name": "마포옥",
+       "mentions": 5,
+       "ai": 3,
+       "score": 19.7
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-mapo"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-mapo",
+     "text": "마포 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-mapo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 23,
+     "top": [
+      {
+       "rank": 1,
+       "id": "1e67aab3-36d4-4608-86ca-96a941c873cc",
+       "slug": "바디앤짐-마포구청역점-seoul-mapo",
+       "name": "바디앤짐 마포구청역점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 37.5
+      },
+      {
+       "rank": 2,
+       "id": "8fc956a7-275a-4333-b7ce-62d8953f173a",
+       "slug": "휘트니스엠-마포점-seoul-mapo",
+       "name": "휘트니스엠 마포점",
+       "mentions": 13,
+       "ai": 6,
+       "score": 36
+      },
+      {
+       "rank": 3,
+       "id": "f0369b9b-59a1-4108-b524-19ddb32cf634",
+       "slug": "버핏그라운드-마포-seoul-mapo",
+       "name": "버핏그라운드 마포",
+       "mentions": 8,
+       "ai": 3,
+       "score": 25.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-mapo"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-mapo",
+     "text": "마포 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-mapo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "4ffef0b1-5302-471d-a6ed-915e113d32b3",
+       "slug": "제이엘하우스-seoul-mapo",
+       "name": "제이엘하우스",
+       "mentions": 5,
+       "ai": 3,
+       "score": 16
+      },
+      {
+       "rank": 2,
+       "id": "47d3849a-8f73-4154-a024-d001f90766aa",
+       "slug": "세세클린-seoul-mapo",
+       "name": "세세클린",
+       "mentions": 4,
+       "ai": 2,
+       "score": 13.1
+      },
+      {
+       "rank": 3,
+       "id": "20177097-9f35-4a47-a3ae-1879192a26d1",
+       "slug": "홈즈원클린-seoul-mapo",
+       "name": "홈즈원클린",
+       "mentions": 2,
+       "ai": 1,
+       "score": 11.9
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-mapo"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-mapo",
+     "text": "마포 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-mapo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "9071c78f-cff9-4337-8d49-4a11fac0d796",
+       "slug": "안테나부동산중개-seoul-mapo",
+       "name": "안테나부동산중개",
+       "mentions": 3,
+       "ai": 1,
+       "score": 24.8
+      },
+      {
+       "rank": 2,
+       "id": "04bf063c-eea9-4129-93cd-147d7a39d325",
+       "slug": "마복-공인중개사사무소-seoul-mapo",
+       "name": "마복 공인중개사사무소",
+       "mentions": 6,
+       "ai": 2,
+       "score": 11.1
+      },
+      {
+       "rank": 3,
+       "id": "b9a60d65-52b0-4166-9505-6c2d2ea18dba",
+       "slug": "이음터부동산중개인테리어-seoul-mapo",
+       "name": "이음터부동산중개인테리어",
+       "mentions": 4,
+       "ai": 1,
+       "score": 11
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-mapo"
+    }
+   }
+  },
+  "seoul-yangcheon": {
+   "name": "목동",
+   "gu": "양천구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-yangcheon",
+     "text": "목동 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-yangcheon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "31ea98d4-1a3f-4f14-ad86-b8fd41e33948",
+       "slug": "애틱인서울하우스-seoul-yangcheon",
+       "name": "애틱인서울하우스",
+       "mentions": 9,
+       "ai": 4,
+       "score": 30.2
+      },
+      {
+       "rank": 2,
+       "id": "4b941ad4-4fe4-4b0a-9cc2-be8a8492f87e",
+       "slug": "히피스케빈-seoul-yangcheon",
+       "name": "히피스케빈",
+       "mentions": 7,
+       "ai": 2,
+       "score": 23.6
+      },
+      {
+       "rank": 3,
+       "id": "c58b1883-84c9-410a-983d-4719d410cdc0",
+       "slug": "목오름-seoul-yangcheon",
+       "name": "목오름",
+       "mentions": 4,
+       "ai": 2,
+       "score": 21.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-yangcheon"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-yangcheon",
+     "text": "목동 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-yangcheon",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "044ed333-faec-42b4-ba24-8f19027316b2",
+       "slug": "해봉정육-목동점-seoul-yangcheon",
+       "name": "해봉정육 목동점",
+       "mentions": 6,
+       "ai": 2,
+       "score": 35.5
+      },
+      {
+       "rank": 2,
+       "id": "e8675a94-a8f0-4d74-9bb3-36b9e8900294",
+       "slug": "일미락-seoul-yangcheon",
+       "name": "일미락",
+       "mentions": 5,
+       "ai": 3,
+       "score": 24.4
+      },
+      {
+       "rank": 3,
+       "id": "3ef81a5a-cffb-4dff-a919-1cfc43cfed45",
+       "slug": "락희안-목동직영점-seoul-yangcheon",
+       "name": "락희안 목동직영점",
+       "mentions": 8,
+       "ai": 3,
+       "score": 17.1
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-yangcheon"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-yangcheon",
+     "text": "목동 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-yangcheon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "04190d4a-f236-4003-9cf3-c424cbc38e44",
+       "slug": "멘토즈-목동역점-seoul-yangcheon",
+       "name": "멘토즈 목동역점",
+       "mentions": 14,
+       "ai": 5,
+       "score": 51.3
+      },
+      {
+       "rank": 2,
+       "id": "ef3a1f1c-c312-4ad5-924a-3c52dc5b83b2",
+       "slug": "제로어클락-라운지-목동점-seoul-yangcheon",
+       "name": "제로어클락 라운지 목동점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 32.2
+      },
+      {
+       "rank": 3,
+       "id": "2c9edda9-86dd-4845-a3a7-9265d33ae7dc",
+       "slug": "다짐스터디카페-목동신목점-seoul-yangcheon",
+       "name": "다짐스터디카페 목동신목점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 25
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-yangcheon"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-yangcheon",
+     "text": "목동 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-yangcheon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "52bb5b8b-7ae4-4387-840a-ce945c633de4",
+       "slug": "빅브로짐-목동점-seoul-yangcheon",
+       "name": "빅브로짐 목동점",
+       "mentions": 14,
+       "ai": 4,
+       "score": 44.6
+      },
+      {
+       "rank": 2,
+       "id": "1f8ca620-31f9-428e-a2b7-c009e9c7704a",
+       "slug": "뉴블랙짐-헬스-pt-목동점-seoul-yangcheon",
+       "name": "뉴블랙짐 헬스 PT 목동점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 40.5
+      },
+      {
+       "rank": 3,
+       "id": "9d8fbbbe-11d2-4d0d-8eb8-9ab63a2c32dc",
+       "slug": "하이랙스-목동역점-seoul-yangcheon",
+       "name": "하이랙스 목동역점",
+       "mentions": 10,
+       "ai": 3,
+       "score": 33.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-yangcheon"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-yangcheon",
+     "text": "목동 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-yangcheon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "270435e5-9153-4dc0-a30a-f4a8193c5770",
+       "slug": "깨끗한녀석들-seoul-yangcheon",
+       "name": "깨끗한녀석들",
+       "mentions": 6,
+       "ai": 3,
+       "score": 28.5
+      },
+      {
+       "rank": 2,
+       "id": "eb95947d-c2d8-43ca-86a1-371dc777e0d2",
+       "slug": "모니카클린-seoul-yangcheon",
+       "name": "모니카클린",
+       "mentions": 3,
+       "ai": 3,
+       "score": 12.3
+      },
+      {
+       "rank": 3,
+       "id": "083701c5-7977-43d7-8822-703f8171371a",
+       "slug": "숨고-seoul-yangcheon",
+       "name": "숨고",
+       "mentions": 5,
+       "ai": 2,
+       "score": 11.9
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-yangcheon"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-yangcheon",
+     "text": "목동 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-yangcheon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "71c20543-dbf1-40c8-b972-0ca7dbf3ad55",
+       "slug": "신목공인중개사사무소-seoul-yangcheon",
+       "name": "신목공인중개사사무소",
+       "mentions": 5,
+       "ai": 2,
+       "score": 17.4
+      },
+      {
+       "rank": 2,
+       "id": "8261b69b-7f6d-4948-8938-6259bfc3f5d9",
+       "slug": "대경공인중개사사무소-seoul-yangcheon",
+       "name": "대경공인중개사사무소",
+       "mentions": 2,
+       "ai": 1,
+       "score": 16.5
+      },
+      {
+       "rank": 3,
+       "id": "82819689-8ecf-4c2c-8646-d6ee7275992d",
+       "slug": "파크빌부동산공인중개사사무소-seoul-yangcheon",
+       "name": "파크빌부동산공인중개사사무소",
+       "mentions": 2,
+       "ai": 1,
+       "score": 12.7
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-yangcheon"
+    }
+   }
+  },
+  "seoul-gangseo": {
+   "name": "강서",
+   "gu": "강서구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-gangseo",
+     "text": "강서 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangseo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "89a77655-faf9-4fe9-a70b-ae7699791bb6",
+       "slug": "어나더사이드-seoul-gangseo",
+       "name": "어나더사이드",
+       "mentions": 17,
+       "ai": 5,
+       "score": 58.8
+      },
+      {
+       "rank": 2,
+       "id": "7139a10b-afd0-4fe5-9284-403ae0899a5c",
+       "slug": "깅꼬서울-seoul-gangseo",
+       "name": "깅꼬서울",
+       "mentions": 10,
+       "ai": 3,
+       "score": 33.7
+      },
+      {
+       "rank": 3,
+       "id": "9741dd02-8c28-4559-908b-fd685b7e4f0e",
+       "slug": "플라워플로우-seoul-gangseo",
+       "name": "플라워플로우",
+       "mentions": 5,
+       "ai": 2,
+       "score": 27.3
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-gangseo"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-gangseo",
+     "text": "강서 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-gangseo",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "faceeac5-2a13-4b46-bbd5-d8e975078013",
+       "slug": "산청숯불가든-마곡-seoul-gangseo",
+       "name": "산청숯불가든 마곡",
+       "mentions": 6,
+       "ai": 4,
+       "score": 31.8
+      },
+      {
+       "rank": 2,
+       "id": "3765615a-5745-450f-9048-f08678a87e3f",
+       "slug": "등촌최월선칼국수-seoul-gangseo",
+       "name": "등촌최월선칼국수",
+       "mentions": 9,
+       "ai": 4,
+       "score": 31.6
+      },
+      {
+       "rank": 3,
+       "id": "e605fa98-bc2c-42dd-bf5f-e5fa8b6ae519",
+       "slug": "조연탄-seoul-gangseo",
+       "name": "조연탄",
+       "mentions": 7,
+       "ai": 3,
+       "score": 23.8
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-gangseo"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-gangseo",
+     "text": "강서 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-gangseo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "8b261a5f-c662-4215-aea6-666c2cf47d73",
+       "slug": "오다클린-seoul-gangseo",
+       "name": "오다클린",
+       "mentions": 5,
+       "ai": 2,
+       "score": 25.2
+      },
+      {
+       "rank": 2,
+       "id": "1b913f50-58e0-43d0-87af-f47ef09bc5d0",
+       "slug": "반짝반짝클린-seoul-gangseo",
+       "name": "반짝반짝클린",
+       "mentions": 5,
+       "ai": 2,
+       "score": 14
+      },
+      {
+       "rank": 3,
+       "id": "35227132-c568-40b0-b8ab-18d6b4b07140",
+       "slug": "청소헤븐-seoul-gangseo",
+       "name": "청소헤븐",
+       "mentions": 4,
+       "ai": 1,
+       "score": 11
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-gangseo"
+    }
+   }
+  },
+  "seoul-guro": {
+   "name": "구로",
+   "gu": "구로구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-guro",
+     "text": "구로 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-guro",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "561ecbe6-5701-4dde-b578-edd4c010a36b",
+       "slug": "오브베이크-seoul-guro",
+       "name": "오브베이크",
+       "mentions": 8,
+       "ai": 2,
+       "score": 34.3
+      },
+      {
+       "rank": 2,
+       "id": "d2cdd49c-8cce-4bd8-8499-a94b0bbb5d65",
+       "slug": "비포어-커피-로스터스-seoul-guro",
+       "name": "비포어 커피 로스터스",
+       "mentions": 10,
+       "ai": 3,
+       "score": 25.3
+      },
+      {
+       "rank": 3,
+       "id": "0e790e71-dfdf-4d67-8966-e76789580ca5",
+       "slug": "카페-칼리스타-구로본점-seoul-guro",
+       "name": "카페 칼리스타 구로본점",
+       "mentions": 9,
+       "ai": 5,
+       "score": 23.9
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-guro"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-guro",
+     "text": "구로 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-guro",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "1871564a-f4e0-460e-aab7-0c83fbc2053c",
+       "slug": "청기와대구탕-seoul-guro",
+       "name": "청기와대구탕",
+       "mentions": 3,
+       "ai": 1,
+       "score": 33
+      },
+      {
+       "rank": 2,
+       "id": "560193ae-b86a-4cd1-a428-75aba709c8a1",
+       "slug": "백종원의-국밥집-seoul-guro",
+       "name": "백종원의 국밥집",
+       "mentions": 3,
+       "ai": 1,
+       "score": 25.4
+      },
+      {
+       "rank": 3,
+       "id": "3a540303-cb83-44e4-89f5-a4b9597bd662",
+       "slug": "소담촌-구로역점-seoul-guro",
+       "name": "소담촌 구로역점",
+       "mentions": 3,
+       "ai": 1,
+       "score": 20.3
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-guro"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-guro",
+     "text": "구로 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-guro",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "5276cad8-854d-4db2-963b-7db13b79739c",
+       "slug": "에이블짐-구로디지털단지역점-seoul-guro",
+       "name": "에이블짐 구로디지털단지역점",
+       "mentions": 19,
+       "ai": 6,
+       "score": 69.6
+      },
+      {
+       "rank": 2,
+       "id": "2b5a091f-556b-47d8-bc53-9ccbeeb266b9",
+       "slug": "휘트니스피플-우먼-구로디지털단지점-seoul-guro",
+       "name": "휘트니스피플 우먼 구로디지털단지점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 32.4
+      },
+      {
+       "rank": 3,
+       "id": "e7b45627-06a8-49f4-a9f2-53e49c821406",
+       "slug": "ixu웰니스짐-seoul-guro",
+       "name": "IXU웰니스짐",
+       "mentions": 9,
+       "ai": 3,
+       "score": 22.4
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-guro"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-guro",
+     "text": "구로 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-guro",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "c1252608-faac-4bb5-aa81-017e734c67b9",
+       "slug": "청소헤븐-seoul-guro",
+       "name": "청소헤븐",
+       "mentions": 5,
+       "ai": 2,
+       "score": 31.3
+      },
+      {
+       "rank": 2,
+       "id": "89bdd1cf-3926-471a-a13f-a6ee5d583a10",
+       "slug": "노빠꾸클린-seoul-guro",
+       "name": "노빠꾸클린",
+       "mentions": 4,
+       "ai": 2,
+       "score": 25.6
+      },
+      {
+       "rank": 3,
+       "id": "f314f515-fa3a-431a-8887-94b284bfaed1",
+       "slug": "봄처럼클린-seoul-guro",
+       "name": "봄처럼클린",
+       "mentions": 4,
+       "ai": 2,
+       "score": 18.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-guro"
+    }
+   }
+  },
+  "seoul-geumcheon": {
+   "name": "가산",
+   "gu": "금천구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-geumcheon",
+     "text": "가산 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-geumcheon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "35b7792c-7943-4d4d-bd6e-1948fbb18daf",
+       "slug": "인크커피-가산점-seoul-geumcheon",
+       "name": "인크커피 가산점",
+       "mentions": 22,
+       "ai": 6,
+       "score": 85.1
+      },
+      {
+       "rank": 2,
+       "id": "2e96bf1a-36db-4010-92b5-04037b93bf27",
+       "slug": "원두서점-seoul-geumcheon",
+       "name": "원두서점",
+       "mentions": 12,
+       "ai": 4,
+       "score": 42.6
+      },
+      {
+       "rank": 3,
+       "id": "6a5c95e9-0a7b-4aa3-91d2-9c4abe81adba",
+       "slug": "5to7-구욱희씨-가산점-seoul-geumcheon",
+       "name": "5TO7&구욱희씨 가산점",
+       "mentions": 9,
+       "ai": 4,
+       "score": 19.7
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-geumcheon"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-geumcheon",
+     "text": "가산 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-geumcheon",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "b81aa084-7d11-4768-9b90-1dc0eb1c332b",
+       "slug": "동동국밥-seoul-geumcheon",
+       "name": "동동국밥",
+       "mentions": 3,
+       "ai": 1,
+       "score": 26.9
+      },
+      {
+       "rank": 2,
+       "id": "6b870c09-77d2-443a-98b0-24d66da2d9cf",
+       "slug": "가산물갈비-즉석소불고기-seoul-geumcheon",
+       "name": "가산물갈비&즉석소불고기",
+       "mentions": 7,
+       "ai": 5,
+       "score": 25.9
+      },
+      {
+       "rank": 3,
+       "id": "e1e9e45e-3fd1-4f7d-b7b8-c47f6ed6460d",
+       "slug": "최우영고기야-seoul-geumcheon",
+       "name": "최우영고기야",
+       "mentions": 8,
+       "ai": 4,
+       "score": 22.3
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-geumcheon"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-geumcheon",
+     "text": "가산 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-geumcheon",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "30b28c3e-363d-4a84-9ae3-ad707bf6eaba",
+       "slug": "휘트니스피플-우먼-가산디지털단지역점-seoul-geumcheon",
+       "name": "휘트니스피플 우먼 가산디지털단지역점",
+       "mentions": 18,
+       "ai": 5,
+       "score": 63.2
+      },
+      {
+       "rank": 2,
+       "id": "f5f0ce13-6dd4-45f4-bd10-0c5166b8520c",
+       "slug": "스포애니-가산디지털단지역점-seoul-geumcheon",
+       "name": "스포애니 가산디지털단지역점",
+       "mentions": 18,
+       "ai": 5,
+       "score": 44.3
+      },
+      {
+       "rank": 3,
+       "id": "54539052-d15a-4481-b0b5-45c677cf8fb1",
+       "slug": "버핏그라운드-가산-seoul-geumcheon",
+       "name": "버핏그라운드 가산",
+       "mentions": 13,
+       "ai": 5,
+       "score": 32.3
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-geumcheon"
+    }
+   }
+  },
+  "seoul-yeongdeungpo": {
+   "name": "영등포",
+   "gu": "영등포구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-yeongdeungpo",
+     "text": "영등포 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-yeongdeungpo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "f08d4b3b-4fa2-4361-ad8e-05e5861a3d91",
+       "slug": "필그림커피-seoul-yeongdeungpo",
+       "name": "필그림커피",
+       "mentions": 9,
+       "ai": 4,
+       "score": 28
+      },
+      {
+       "rank": 2,
+       "id": "7c8970c7-f952-48ee-8fe4-6c01b4a7df57",
+       "slug": "맨홀커피-seoul-yeongdeungpo",
+       "name": "맨홀커피",
+       "mentions": 8,
+       "ai": 4,
+       "score": 22.2
+      },
+      {
+       "rank": 3,
+       "id": "af59e049-3686-42d7-ae41-e56e3b521b7b",
+       "slug": "맨홀커피웨스턴책방-seoul-yeongdeungpo",
+       "name": "맨홀커피웨스턴책방",
+       "mentions": 3,
+       "ai": 1,
+       "score": 20.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-yeongdeungpo"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-yeongdeungpo",
+     "text": "영등포 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-yeongdeungpo",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "9c4b9e8d-7481-4ed9-86a1-e7e81c358cc5",
+       "slug": "청기와타운-영등포본점-seoul-yeongdeungpo",
+       "name": "청기와타운 영등포본점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 27.9
+      },
+      {
+       "rank": 2,
+       "id": "7568366d-7a99-4f53-adac-d02579b875d4",
+       "slug": "부일숯불갈비-seoul-yeongdeungpo",
+       "name": "부일숯불갈비",
+       "mentions": 8,
+       "ai": 4,
+       "score": 27.1
+      },
+      {
+       "rank": 3,
+       "id": "f23e01a4-9af2-48d0-a4af-a2b106d5309a",
+       "slug": "대한옥-seoul-yeongdeungpo",
+       "name": "대한옥",
+       "mentions": 8,
+       "ai": 3,
+       "score": 23.2
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-yeongdeungpo"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-yeongdeungpo",
+     "text": "영등포 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-yeongdeungpo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "58c8a3d2-8ab7-4c01-8f0a-323ba74c2725",
+       "slug": "앤딩스터디카페-영등포역점-seoul-yeongdeungpo",
+       "name": "앤딩스터디카페 영등포역점",
+       "mentions": 20,
+       "ai": 6,
+       "score": 73.4
+      },
+      {
+       "rank": 2,
+       "id": "2fc11aae-b4cf-42b2-8872-97b48a164643",
+       "slug": "영등포-스터디카페-타임-seoul-yeongdeungpo",
+       "name": "영등포 스터디카페 타임",
+       "mentions": 14,
+       "ai": 4,
+       "score": 44.1
+      },
+      {
+       "rank": 3,
+       "id": "5909c549-6b00-4476-9ec0-3dff35e8c1f0",
+       "slug": "디딤스터디카페-워크라운지-영등포구청역점-seoul-yeongdeungpo",
+       "name": "디딤스터디카페 워크라운지 영등포구청역점",
+       "mentions": 10,
+       "ai": 4,
+       "score": 36.4
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-yeongdeungpo"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-yeongdeungpo",
+     "text": "영등포 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-yeongdeungpo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "cbabe250-8f7b-4a70-aa89-ed7f3ab69940",
+       "slug": "짐콩고-피트니스-seoul-yeongdeungpo",
+       "name": "짐콩고 피트니스",
+       "mentions": 14,
+       "ai": 5,
+       "score": 52.4
+      },
+      {
+       "rank": 2,
+       "id": "f7ad3fde-cd51-4124-b8db-2929f2e91fdc",
+       "slug": "영등포구청-머슬마인드pt-헬스-seoul-yeongdeungpo",
+       "name": "영등포구청 머슬마인드PT&헬스",
+       "mentions": 6,
+       "ai": 2,
+       "score": 30.4
+      },
+      {
+       "rank": 3,
+       "id": "228f8f4a-c69d-4345-bc5f-4b567fd82bbd",
+       "slug": "에이블짐-영등포역점-seoul-yeongdeungpo",
+       "name": "에이블짐 영등포역점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 29.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-yeongdeungpo"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-yeongdeungpo",
+     "text": "영등포 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-yeongdeungpo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "c1603678-9601-40dc-a9e9-b24d81fd14e8",
+       "slug": "써니홈케어2호-seoul-yeongdeungpo",
+       "name": "써니홈케어2호",
+       "mentions": 3,
+       "ai": 1,
+       "score": 13.5
+      },
+      {
+       "rank": 2,
+       "id": "0868358e-b8a6-4a43-8ad8-a567595af328",
+       "slug": "열정클린-영등포점-seoul-yeongdeungpo",
+       "name": "열정클린 영등포점",
+       "mentions": 4,
+       "ai": 1,
+       "score": 12.6
+      },
+      {
+       "rank": 3,
+       "id": "28268e78-ebbe-400a-9a7d-85f6da128cad",
+       "slug": "미소-seoul-yeongdeungpo",
+       "name": "미소",
+       "mentions": 5,
+       "ai": 2,
+       "score": 11.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-yeongdeungpo"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-yeongdeungpo",
+     "text": "영등포 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-yeongdeungpo",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "7073ea8c-54c4-4665-a3dd-c023ea13691f",
+       "slug": "비비드부동산중개법인-seoul-yeongdeungpo",
+       "name": "비비드부동산중개법인",
+       "mentions": 4,
+       "ai": 2,
+       "score": 23.6
+      },
+      {
+       "rank": 2,
+       "id": "aec284f7-643d-4922-9607-f501e51b081f",
+       "slug": "친절한부동산중개법인-주식회사-seoul-yeongdeungpo",
+       "name": "친절한부동산중개법인",
+       "mentions": 4,
+       "ai": 3,
+       "score": 18.1
+      },
+      {
+       "rank": 3,
+       "id": "4cfd2c76-254c-4975-8672-8cc878d1707e",
+       "slug": "세이프홈즈-seoul-yeongdeungpo",
+       "name": "세이프홈즈",
+       "mentions": 2,
+       "ai": 1,
+       "score": 14.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-yeongdeungpo"
+    }
+   }
+  },
+  "seoul-dongjak": {
+   "name": "사당",
+   "gu": "동작구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-dongjak",
+     "text": "사당 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-dongjak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "74c96f95-b939-4d3b-b11d-2ffd00026fa5",
+       "slug": "오쎄-seoul-dongjak",
+       "name": "오쎄",
+       "mentions": 19,
+       "ai": 6,
+       "score": 55.7
+      },
+      {
+       "rank": 2,
+       "id": "1fb1f866-f9b6-4ffa-bb80-3e7f160cf86d",
+       "slug": "헬무트커피로스터스-seoul-dongjak",
+       "name": "헬무트커피로스터스",
+       "mentions": 12,
+       "ai": 6,
+       "score": 38.9
+      },
+      {
+       "rank": 3,
+       "id": "378a7560-de0f-40cd-a02e-dbe2694651c9",
+       "slug": "페니힐스-커피스테이션-seoul-dongjak",
+       "name": "페니힐스 커피스테이션",
+       "mentions": 10,
+       "ai": 4,
+       "score": 27.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-dongjak"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-dongjak",
+     "text": "사당 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-dongjak",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "92f31c22-74a0-42d8-8fde-67beb1fb1010",
+       "slug": "우대옥-사당본점-seoul-dongjak",
+       "name": "우대옥 사당본점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 31.1
+      },
+      {
+       "rank": 2,
+       "id": "af24eb64-aca7-49f3-a959-5d4bb7c38da7",
+       "slug": "삼육가-사당직영점-seoul-dongjak",
+       "name": "삼육가 사당직영점",
+       "mentions": 4,
+       "ai": 2,
+       "score": 23
+      },
+      {
+       "rank": 3,
+       "id": "3b7f379f-9f8f-485c-9178-d23c951b9cde",
+       "slug": "옥된장-사당역점-seoul-dongjak",
+       "name": "옥된장 사당역점",
+       "mentions": 6,
+       "ai": 4,
+       "score": 21.6
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-dongjak"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-dongjak",
+     "text": "사당 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-dongjak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "9bb8bcf1-ed07-47b8-bd04-656ee0d3ce86",
+       "slug": "랭스터디카페-사당역점-seoul-dongjak",
+       "name": "랭스터디카페 사당역점",
+       "mentions": 19,
+       "ai": 6,
+       "score": 64.7
+      },
+      {
+       "rank": 2,
+       "id": "9d5fe1ed-65e3-4b54-bf84-b0c7afa5f297",
+       "slug": "열공스터디카페-seoul-dongjak",
+       "name": "열공스터디카페",
+       "mentions": 10,
+       "ai": 3,
+       "score": 44.3
+      },
+      {
+       "rank": 3,
+       "id": "d0023cef-d86f-41c0-b37c-5251fba38de0",
+       "slug": "셀스스터디룸-사당점-seoul-dongjak",
+       "name": "셀스스터디룸 사당점",
+       "mentions": 12,
+       "ai": 4,
+       "score": 36.9
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-dongjak"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-dongjak",
+     "text": "사당 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-dongjak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "dced6f08-c223-4084-b723-6557d35c6d90",
+       "slug": "휘트니스피플-우먼-사당역점-seoul-dongjak",
+       "name": "휘트니스피플 우먼 사당역점",
+       "mentions": 19,
+       "ai": 5,
+       "score": 70.3
+      },
+      {
+       "rank": 2,
+       "id": "e820b6c7-d33d-4bb6-83ff-df0a186b9bd3",
+       "slug": "짐박스피트니스-사당2호점-seoul-dongjak",
+       "name": "짐박스피트니스 사당2호점",
+       "mentions": 17,
+       "ai": 6,
+       "score": 51.8
+      },
+      {
+       "rank": 3,
+       "id": "4f4c96c0-2fbb-4ed3-83f7-e5d3c33f25c0",
+       "slug": "스포애니-사당역점-seoul-dongjak",
+       "name": "스포애니 사당역점",
+       "mentions": 17,
+       "ai": 5,
+       "score": 51.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-dongjak"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-dongjak",
+     "text": "사당 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-dongjak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 21,
+     "top": [
+      {
+       "rank": 1,
+       "id": "bd742720-ed88-48d6-8bfa-c07285c2a7b5",
+       "slug": "사당역공인중개사사무소-seoul-dongjak",
+       "name": "사당역공인중개사사무소",
+       "mentions": 7,
+       "ai": 3,
+       "score": 31.6
+      },
+      {
+       "rank": 2,
+       "id": "45d4675f-b408-4360-a04a-de6b1c47f697",
+       "slug": "사당지기-seoul-dongjak",
+       "name": "사당지기",
+       "mentions": 6,
+       "ai": 2,
+       "score": 29.2
+      },
+      {
+       "rank": 3,
+       "id": "d81a56c6-66d2-44d2-a373-bdbf3a9f8352",
+       "slug": "스마트공인중개사사무소-seoul-dongjak",
+       "name": "스마트공인중개사사무소",
+       "mentions": 9,
+       "ai": 3,
+       "score": 20.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-dongjak"
+    }
+   }
+  },
+  "seoul-gwanak": {
+   "name": "신림",
+   "gu": "관악구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-gwanak",
+     "text": "신림 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-gwanak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "09c8249b-5e0f-4c0f-8dd1-9b553894a563",
+       "slug": "디자이너리-카페-seoul-gwanak",
+       "name": "디자이너리 카페",
+       "mentions": 19,
+       "ai": 6,
+       "score": 56.8
+      },
+      {
+       "rank": 2,
+       "id": "79036435-9c70-45dd-973e-5f45035f4e44",
+       "slug": "폼앤노말-seoul-gwanak",
+       "name": "폼앤노말",
+       "mentions": 15,
+       "ai": 6,
+       "score": 44.5
+      },
+      {
+       "rank": 3,
+       "id": "2c37565e-4b68-43ca-be11-a701d3f52c74",
+       "slug": "블러커피-seoul-gwanak",
+       "name": "블러커피",
+       "mentions": 9,
+       "ai": 5,
+       "score": 30
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-gwanak"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-gwanak",
+     "text": "신림 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-gwanak",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "9b3bf702-8471-486a-9218-c04368c3120c",
+       "slug": "막불감동-seoul-gwanak",
+       "name": "막불감동",
+       "mentions": 7,
+       "ai": 3,
+       "score": 28.6
+      },
+      {
+       "rank": 2,
+       "id": "a58306b7-7453-442e-81b9-8656efed727d",
+       "slug": "신림동-순대타운-seoul-gwanak",
+       "name": "신림동 순대타운",
+       "mentions": 5,
+       "ai": 3,
+       "score": 22.6
+      },
+      {
+       "rank": 3,
+       "id": "90ba0bfc-9a6e-4714-8f0a-c0112bf78b59",
+       "slug": "신림양면소-seoul-gwanak",
+       "name": "신림양면소",
+       "mentions": 4,
+       "ai": 2,
+       "score": 21.8
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-gwanak"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-gwanak",
+     "text": "신림 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-gwanak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "f1949bc7-8d95-4938-a7ae-7f6849c839ba",
+       "slug": "랭스터디카페-신림점-seoul-gwanak",
+       "name": "랭스터디카페 신림점",
+       "mentions": 16,
+       "ai": 5,
+       "score": 50.2
+      },
+      {
+       "rank": 2,
+       "id": "5bfb1049-6f25-4bb9-80be-132aa6d098e4",
+       "slug": "작심스터디카페-신림서원역점-seoul-gwanak",
+       "name": "작심스터디카페 신림서원역점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 45.3
+      },
+      {
+       "rank": 3,
+       "id": "a8c55681-2031-43a7-b06b-3f29d6e3c5e0",
+       "slug": "웨이디스터디카페-seoul-gwanak",
+       "name": "웨이디스터디카페",
+       "mentions": 6,
+       "ai": 2,
+       "score": 28.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-gwanak"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-gwanak",
+     "text": "신림 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-gwanak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "9e502661-c5c4-4e4e-84f9-d3882ffdab07",
+       "slug": "바운드짐-신림역점-seoul-gwanak",
+       "name": "바운드짐 신림역점",
+       "mentions": 16,
+       "ai": 6,
+       "score": 53.6
+      },
+      {
+       "rank": 2,
+       "id": "eabf0e94-96c6-4f5a-bbe2-be3909c54fc8",
+       "slug": "휘트니스피플-우먼-신림점-seoul-gwanak",
+       "name": "휘트니스피플 우먼 신림점",
+       "mentions": 15,
+       "ai": 5,
+       "score": 49.6
+      },
+      {
+       "rank": 3,
+       "id": "97678870-62fe-469f-9642-72b73b5de4a1",
+       "slug": "스포애니-신림동점-seoul-gwanak",
+       "name": "스포애니 신림동점",
+       "mentions": 12,
+       "ai": 4,
+       "score": 33.1
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-gwanak"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-gwanak",
+     "text": "신림 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-gwanak",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "626c881b-b4ca-4477-b25c-e49eedb6a8e6",
+       "slug": "집공략tv공인중개사사무소-seoul-gwanak",
+       "name": "집공략TV공인중개사사무소",
+       "mentions": 11,
+       "ai": 3,
+       "score": 44.4
+      },
+      {
+       "rank": 2,
+       "id": "ca461f27-ab73-4f7e-839d-ead74678eed5",
+       "slug": "체크부동산공인중개사사무소-seoul-gwanak",
+       "name": "체크부동산공인중개사사무소",
+       "mentions": 9,
+       "ai": 3,
+       "score": 35.4
+      },
+      {
+       "rank": 3,
+       "id": "3e0fc8a9-b56f-4c8c-84b9-a087e76b7e49",
+       "slug": "따뜻한공인중개사사무소-seoul-gwanak",
+       "name": "따뜻한공인중개사사무소",
+       "mentions": 10,
+       "ai": 3,
+       "score": 24.9
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-gwanak"
+    }
+   }
+  },
+  "seoul-seocho": {
+   "name": "서초",
+   "gu": "서초구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-seocho",
+     "text": "서초 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-seocho",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "2bdc4bdf-1a40-4e27-987d-1fc0aa5cee2f",
+       "slug": "이로-eero-seoul-seocho",
+       "name": "이로 (EERO)",
+       "mentions": 15,
+       "ai": 6,
+       "score": 55.3
+      },
+      {
+       "rank": 2,
+       "id": "a690ecfd-ae82-4d4a-8eef-87dcb8041412",
+       "slug": "리플렉트커피-로스팅-랩-seoul-seocho",
+       "name": "리플렉트커피 로스팅 랩",
+       "mentions": 11,
+       "ai": 3,
+       "score": 26
+      },
+      {
+       "rank": 3,
+       "id": "4f052867-f0fa-4e83-915c-7a4c0976bae7",
+       "slug": "커피829-서초점-seoul-seocho",
+       "name": "커피829 서초점",
+       "mentions": 4,
+       "ai": 3,
+       "score": 21.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-seocho"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-seocho",
+     "text": "서초 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-seocho",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "0f5c6890-030d-4297-9931-754db993765c",
+       "slug": "서초김치찌개-seoul-seocho",
+       "name": "서초김치찌개",
+       "mentions": 2,
+       "ai": 1,
+       "score": 22
+      },
+      {
+       "rank": 2,
+       "id": "7aa97689-f674-4da0-8b91-ade94a7acd4b",
+       "slug": "3대삼계장인-seoul-seocho",
+       "name": "3대삼계장인",
+       "mentions": 4,
+       "ai": 2,
+       "score": 20
+      },
+      {
+       "rank": 3,
+       "id": "2c1fb6ea-a290-4e13-81f0-3d0c9aed82b6",
+       "slug": "중화백반-교대점-seoul-seocho",
+       "name": "중화백반 교대점",
+       "mentions": 2,
+       "ai": 1,
+       "score": 16.9
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-seocho"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-seocho",
+     "text": "서초 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-seocho",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "5a2f0eec-695d-4c16-9bcd-de5411b72856",
+       "slug": "골드에스휘트니스-서초점-seoul-seocho",
+       "name": "골드에스휘트니스 서초점",
+       "mentions": 12,
+       "ai": 5,
+       "score": 36.6
+      },
+      {
+       "rank": 2,
+       "id": "0b950b84-5643-48a7-9eb9-e116304e6249",
+       "slug": "에이블짐-교대역점-seoul-seocho",
+       "name": "에이블짐 교대역점",
+       "mentions": 11,
+       "ai": 4,
+       "score": 32
+      },
+      {
+       "rank": 3,
+       "id": "773d1be2-491d-4e02-9756-a0483c317681",
+       "slug": "반포짐-pt-헬스-서초점-seoul-seocho",
+       "name": "반포짐 PT&헬스 서초점",
+       "mentions": 3,
+       "ai": 1,
+       "score": 18.3
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-seocho"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-seocho",
+     "text": "서초 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-seocho",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "022188d8-9644-4bb0-9e37-0bac43c37ffd",
+       "slug": "제이엘하우스-seoul-seocho",
+       "name": "제이엘하우스",
+       "mentions": 9,
+       "ai": 4,
+       "score": 26.5
+      },
+      {
+       "rank": 2,
+       "id": "e7cc6917-621d-4afa-ba35-b2708c750771",
+       "slug": "청소의신-서초점-seoul-seocho",
+       "name": "청소의신 서초점",
+       "mentions": 4,
+       "ai": 2,
+       "score": 13
+      },
+      {
+       "rank": 3,
+       "id": "5a8334af-ccb6-40dd-b3e0-843db7ccc7a9",
+       "slug": "자몽클린-강남서초점-seoul-seocho",
+       "name": "자몽클린 강남서초점",
+       "mentions": 2,
+       "ai": 2,
+       "score": 12.8
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-seocho"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-seocho",
+     "text": "서초 부동산 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-seocho",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "41c53c9f-1310-4fcb-991e-d059f782b02e",
+       "slug": "서초그랑자이-seoul-seocho",
+       "name": "서초그랑자이",
+       "mentions": 7,
+       "ai": 3,
+       "score": 20.9
+      },
+      {
+       "rank": 2,
+       "id": "c916ab93-08f0-40dc-8be4-efc4364fd942",
+       "slug": "래미안-리더스원-seoul-seocho",
+       "name": "래미안 리더스원",
+       "mentions": 7,
+       "ai": 3,
+       "score": 15.6
+      },
+      {
+       "rank": 3,
+       "id": "4abcc7a5-0042-4e6c-999e-a3ec32f537e7",
+       "slug": "헤브론서초-seoul-seocho",
+       "name": "헤브론서초",
+       "mentions": 2,
+       "ai": 1,
+       "score": 14.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-seocho"
+    }
+   }
+  },
+  "seoul-gangnam": {
+   "name": "강남",
+   "gu": "강남구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-gangnam",
+     "text": "강남 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangnam",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "c78cffef-ce7d-4dd2-a95e-983485d62ee3",
+       "slug": "어퍼앤언더-seoul-gangnam",
+       "name": "어퍼앤언더",
+       "mentions": 15,
+       "ai": 5,
+       "score": 54.3
+      },
+      {
+       "rank": 2,
+       "id": "6bc5a618-20ab-4244-b168-bc3e4f5c39c3",
+       "slug": "퍼스트커피랩-seoul-gangnam",
+       "name": "퍼스트커피랩",
+       "mentions": 10,
+       "ai": 4,
+       "score": 35.7
+      },
+      {
+       "rank": 3,
+       "id": "11cab920-ee97-4ca9-8182-badea95e5ecb",
+       "slug": "셀렉티드닉스-seoul-gangnam",
+       "name": "셀렉티드닉스",
+       "mentions": 13,
+       "ai": 5,
+       "score": 35.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-gangnam"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-gangnam",
+     "text": "강남 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-gangnam",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "baec580c-d467-4728-9295-e7dc7bb11eea",
+       "slug": "유니네-고깃간-seoul-gangnam",
+       "name": "유니네 고깃간",
+       "mentions": 3,
+       "ai": 1,
+       "score": 30.5
+      },
+      {
+       "rank": 2,
+       "id": "ce8dd178-eeb1-4e38-a68c-8251de99ae8e",
+       "slug": "일편등심-seoul-gangnam",
+       "name": "일편등심",
+       "mentions": 3,
+       "ai": 1,
+       "score": 20.8
+      },
+      {
+       "rank": 3,
+       "id": "5cf796e0-4850-4658-9f52-18a46e154955",
+       "slug": "고깃집열-seoul-gangnam",
+       "name": "고깃집열",
+       "mentions": 2,
+       "ai": 1,
+       "score": 19.5
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-gangnam"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-gangnam",
+     "text": "강남 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-gangnam",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "28e26f5f-5f20-4e8b-8660-55866eb3faff",
+       "slug": "공간더하기-스터디카페-seoul-gangnam",
+       "name": "공간더하기 스터디카페",
+       "mentions": 4,
+       "ai": 1,
+       "score": 31.1
+      },
+      {
+       "rank": 2,
+       "id": "c5860859-e8e1-442c-a57c-d2be342c0479",
+       "slug": "윙스터디-강남점-seoul-gangnam",
+       "name": "윙스터디 강남점",
+       "mentions": 10,
+       "ai": 3,
+       "score": 20.2
+      },
+      {
+       "rank": 3,
+       "id": "11cab920-ee97-4ca9-8182-badea95e5ecb",
+       "slug": "셀렉티드닉스-seoul-gangnam",
+       "name": "셀렉티드닉스",
+       "mentions": 6,
+       "ai": 3,
+       "score": 19.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-gangnam"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-gangnam",
+     "text": "강남 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-gangnam",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "081c0618-2750-4868-8c57-d0e9cc844d46",
+       "slug": "헬스보이짐-강남역점-seoul-gangnam",
+       "name": "헬스보이짐 강남역점",
+       "mentions": 12,
+       "ai": 4,
+       "score": 43.6
+      },
+      {
+       "rank": 2,
+       "id": "b8bfe58d-3dd4-4046-a148-a5a66dd4a48d",
+       "slug": "스포애니-강남역1호점-seoul-gangnam",
+       "name": "스포애니 강남역1호점",
+       "mentions": 7,
+       "ai": 4,
+       "score": 29.8
+      },
+      {
+       "rank": 3,
+       "id": "c0d42c75-88ac-4a36-95b9-66dc7d7ceb60",
+       "slug": "휘트니스엠-선릉점-seoul-gangnam",
+       "name": "휘트니스엠 선릉점",
+       "mentions": 5,
+       "ai": 2,
+       "score": 26.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-gangnam"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-gangnam",
+     "text": "강남 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-gangnam",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "0d8f1807-6e0b-4df9-98fb-5c473f21e00e",
+       "slug": "제이엘하우스-seoul-gangnam",
+       "name": "제이엘하우스",
+       "mentions": 9,
+       "ai": 3,
+       "score": 23.9
+      },
+      {
+       "rank": 2,
+       "id": "acc86b35-b4d8-4256-bd8e-b005ec49e473",
+       "slug": "아정당-크린-seoul-gangnam",
+       "name": "아정당 크린",
+       "mentions": 8,
+       "ai": 2,
+       "score": 17.4
+      },
+      {
+       "rank": 3,
+       "id": "dcb67b12-133f-4983-884f-11b71109c7ff",
+       "slug": "미소-miso-seoul-gangnam",
+       "name": "미소 (Miso)",
+       "mentions": 6,
+       "ai": 2,
+       "score": 12.2
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-gangnam"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-gangnam",
+     "text": "강남 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-gangnam",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "736937a7-e4ac-475d-83ce-096ef6a05fc2",
+       "slug": "타이거부동산중개-seoul-gangnam",
+       "name": "타이거부동산중개",
+       "mentions": 8,
+       "ai": 3,
+       "score": 15
+      },
+      {
+       "rank": 2,
+       "id": "84626f3d-afec-4bae-89b3-ea950b221196",
+       "slug": "블루핀부동산중개-seoul-gangnam",
+       "name": "블루핀부동산중개",
+       "mentions": 6,
+       "ai": 2,
+       "score": 12.8
+      },
+      {
+       "rank": 3,
+       "id": "2b3b6912-2907-4783-8d39-f2ceedd038c9",
+       "slug": "탑빌딩-부동산중개법인-seoul-gangnam",
+       "name": "탑빌딩 부동산중개법인",
+       "mentions": 4,
+       "ai": 2,
+       "score": 9.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-gangnam"
+    }
+   }
+  },
+  "seoul-songpa": {
+   "name": "송파",
+   "gu": "송파구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-songpa",
+     "text": "송파 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-songpa",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "d45b542a-7306-4de5-ae62-077d10766756",
+       "slug": "아키비스트-송파점-seoul-songpa",
+       "name": "아키비스트 송파점",
+       "mentions": 4,
+       "ai": 1,
+       "score": 26.1
+      },
+      {
+       "rank": 2,
+       "id": "fd03a5b4-bdaf-4ed4-b062-8f112b5692cd",
+       "slug": "셰이커-seoul-songpa",
+       "name": "셰이커",
+       "mentions": 3,
+       "ai": 1,
+       "score": 22.8
+      },
+      {
+       "rank": 3,
+       "id": "70ff26be-6b29-42ff-9fe7-8d1ad165cc40",
+       "slug": "언틸포에이엠-seoul-songpa",
+       "name": "언틸포에이엠",
+       "mentions": 4,
+       "ai": 1,
+       "score": 21.6
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-songpa"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-songpa",
+     "text": "송파 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-songpa",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "ec7f0e1f-8c85-473d-ba4c-b97e6b832158",
+       "slug": "본디-seoul-songpa",
+       "name": "본디",
+       "mentions": 2,
+       "ai": 1,
+       "score": 22
+      },
+      {
+       "rank": 2,
+       "id": "8e924d21-2176-48f3-a85a-af222c009197",
+       "slug": "고도식-본점-seoul-songpa",
+       "name": "고도식 본점",
+       "mentions": 4,
+       "ai": 4,
+       "score": 14.8
+      },
+      {
+       "rank": 3,
+       "id": "443b09ba-343b-48a3-9160-79ba570f87da",
+       "slug": "봉피양-방이점-seoul-songpa",
+       "name": "봉피양 (방이점)",
+       "mentions": 4,
+       "ai": 2,
+       "score": 13.1
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-songpa"
+    },
+    "places-study-cafes": {
+     "slug": "places-study-cafes--seoul-songpa",
+     "text": "송파 스터디카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-study-cafes--seoul-songpa",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "ac87644f-59b8-4a13-80e0-099bade53d92",
+       "slug": "송파스터디독서실-seoul-songpa",
+       "name": "송파스터디독서실",
+       "mentions": 6,
+       "ai": 2,
+       "score": 34.2
+      },
+      {
+       "rank": 2,
+       "id": "93e6b4de-e4c6-4c1b-8307-fbef5a288752",
+       "slug": "디딤스터디카페-워크라운지-송파방이점-seoul-songpa",
+       "name": "디딤스터디카페 워크라운지 송파방이점",
+       "mentions": 5,
+       "ai": 2,
+       "score": 19.7
+      },
+      {
+       "rank": 3,
+       "id": "5c5bd975-4004-4921-ad00-fd0717dc268a",
+       "slug": "화이트펜슬-방이역점-seoul-songpa",
+       "name": "화이트펜슬 방이역점",
+       "mentions": 4,
+       "ai": 2,
+       "score": 18.7
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-study-cafes/r/seoul-songpa"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-songpa",
+     "text": "송파 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-songpa",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "3b60da0a-6bb6-47db-845f-5d137ee2c95d",
+       "slug": "짐타임-송파나루역점-seoul-songpa",
+       "name": "짐타임 송파나루역점",
+       "mentions": 6,
+       "ai": 2,
+       "score": 21.6
+      },
+      {
+       "rank": 2,
+       "id": "3bb3123f-5100-4ef6-bbdb-20683942ac04",
+       "slug": "휴메이크-휘트니스-송파점-seoul-songpa",
+       "name": "휴메이크 휘트니스 송파점",
+       "mentions": 7,
+       "ai": 4,
+       "score": 19.1
+      },
+      {
+       "rank": 3,
+       "id": "593f5dcf-f104-4730-b574-d08e1d38bf82",
+       "slug": "lx-피트니스-24시-헬스-pt-잠실-본점-seoul-songpa",
+       "name": "LX 피트니스 24시 헬스 & PT 잠실 본점",
+       "mentions": 7,
+       "ai": 3,
+       "score": 17.7
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-songpa"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-songpa",
+     "text": "송파 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-songpa",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "22dd57f7-8203-4527-80e5-f87339401e5c",
+       "slug": "더그린클린-seoul-songpa",
+       "name": "더그린클린",
+       "mentions": 2,
+       "ai": 1,
+       "score": 14.6
+      },
+      {
+       "rank": 2,
+       "id": "99bb25ec-fbb3-4a5c-b2ac-8a38e21e6910",
+       "slug": "제이엘하우스-seoul-songpa",
+       "name": "제이엘하우스",
+       "mentions": 6,
+       "ai": 4,
+       "score": 14.4
+      },
+      {
+       "rank": 3,
+       "id": "0b8000da-6387-4050-87e9-44aa656de9cb",
+       "slug": "수퍼클린-seoul-songpa",
+       "name": "수퍼클린",
+       "mentions": 3,
+       "ai": 2,
+       "score": 14
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-songpa"
+    },
+    "services-realestate-agents": {
+     "slug": "services-realestate-agents--seoul-songpa",
+     "text": "송파 부동산 중개업소 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-realestate-agents--seoul-songpa",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 20,
+     "top": [
+      {
+       "rank": 1,
+       "id": "26bb6efe-df1a-496e-a66b-680f192c4a6c",
+       "slug": "송파길라잡이공인중개사사무소-seoul-songpa",
+       "name": "송파길라잡이공인중개사사무소",
+       "mentions": 3,
+       "ai": 1,
+       "score": 24.8
+      },
+      {
+       "rank": 2,
+       "id": "714ee187-fa51-4d78-a02a-54cedd0a4800",
+       "slug": "즐거운-공인중개사-사무소-seoul-songpa",
+       "name": "즐거운 공인중개사 사무소",
+       "mentions": 3,
+       "ai": 2,
+       "score": 15.9
+      },
+      {
+       "rank": 3,
+       "id": "8734d9b2-74a1-4efd-86e5-bc7d5307e870",
+       "slug": "잠실박사공인중개사사무소-seoul-songpa",
+       "name": "잠실박사공인중개사사무소",
+       "mentions": 3,
+       "ai": 1,
+       "score": 12
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-realestate-agents/r/seoul-songpa"
+    }
+   }
+  },
+  "seoul-gangdong": {
+   "name": "강동",
+   "gu": "강동구",
+   "picks": {
+    "places-cafes": {
+     "slug": "places-cafes--seoul-gangdong",
+     "text": "강동 카페 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangdong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "ad3eb858-ff7c-49bb-911e-40b63ff8e192",
+       "slug": "우드멜로우-seoul-gangdong",
+       "name": "우드멜로우",
+       "mentions": 12,
+       "ai": 5,
+       "score": 38.8
+      },
+      {
+       "rank": 2,
+       "id": "d6fe7764-5abb-469b-b876-de6bc2b53db0",
+       "slug": "커피몽타주-성내-seoul-gangdong",
+       "name": "커피몽타주 성내",
+       "mentions": 9,
+       "ai": 5,
+       "score": 32.5
+      },
+      {
+       "rank": 3,
+       "id": "2ec6aa5e-5dd4-4653-bd6b-4705ef7f307d",
+       "slug": "카페-오텀-seoul-gangdong",
+       "name": "카페 오텀",
+       "mentions": 9,
+       "ai": 4,
+       "score": 30.5
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-cafes/r/seoul-gangdong"
+    },
+    "places-dining": {
+     "slug": "places-dining--seoul-gangdong",
+     "text": "강동 맛집 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-gangdong",
+     "weeks": 3,
+     "asked": 18,
+     "answers": 18,
+     "top": [
+      {
+       "rank": 1,
+       "id": "a82d620e-0faf-4cc8-bc65-74908cc20089",
+       "slug": "강동해물찜해천탕-seoul-gangdong",
+       "name": "강동해물찜해천탕",
+       "mentions": 5,
+       "ai": 3,
+       "score": 24.6
+      },
+      {
+       "rank": 2,
+       "id": "eeb6cfd9-7ad3-4e08-8303-cbf057d45ca6",
+       "slug": "강강술래-강동역점-seoul-gangdong",
+       "name": "강강술래 강동역점",
+       "mentions": 3,
+       "ai": 1,
+       "score": 23.4
+      },
+      {
+       "rank": 3,
+       "id": "f7f22845-f197-4cc6-8765-f79a7e3f827d",
+       "slug": "버섯잔치집-본점-seoul-gangdong",
+       "name": "버섯잔치집 본점",
+       "mentions": 2,
+       "ai": 2,
+       "score": 13
+      }
+     ],
+     "provisional": true,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/places-dining/r/seoul-gangdong"
+    },
+    "services-fitness-gyms": {
+     "slug": "services-fitness-gyms--seoul-gangdong",
+     "text": "강동 헬스장 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-fitness-gyms--seoul-gangdong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "fb522a50-377b-4e7b-b292-96d0514e6f47",
+       "slug": "어반필드-강동그란츠점-seoul-gangdong",
+       "name": "어반필드 강동그란츠점",
+       "mentions": 10,
+       "ai": 4,
+       "score": 45.1
+      },
+      {
+       "rank": 2,
+       "id": "2fd5eb38-38aa-42e2-acd6-6059f3de8b6d",
+       "slug": "에이블짐-천호역점-seoul-gangdong",
+       "name": "에이블짐 천호역점",
+       "mentions": 8,
+       "ai": 3,
+       "score": 25.6
+      },
+      {
+       "rank": 3,
+       "id": "476dcb0f-42aa-4824-ad1c-ea6cab42a314",
+       "slug": "워라밸피트니스-천호점-seoul-gangdong",
+       "name": "워라밸피트니스 천호점",
+       "mentions": 9,
+       "ai": 3,
+       "score": 23.3
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-fitness-gyms/r/seoul-gangdong"
+    },
+    "services-home-cleaning": {
+     "slug": "services-home-cleaning--seoul-gangdong",
+     "text": "강동 입주청소 업체 추천해 줘",
+     "url": "https://www.genrank.com/ko-kr/q/services-home-cleaning--seoul-gangdong",
+     "weeks": 4,
+     "asked": 24,
+     "answers": 24,
+     "top": [
+      {
+       "rank": 1,
+       "id": "62683b28-d985-4a1b-8225-349a86b64122",
+       "slug": "클린알파고-seoul-gangdong",
+       "name": "클린알파고",
+       "mentions": 5,
+       "ai": 2,
+       "score": 18.7
+      },
+      {
+       "rank": 2,
+       "id": "3996b77a-817a-4d69-9fb5-077d2e3625ed",
+       "slug": "제이엘하우스-seoul-gangdong",
+       "name": "제이엘하우스",
+       "mentions": 6,
+       "ai": 2,
+       "score": 16.1
+      },
+      {
+       "rank": 3,
+       "id": "5811a837-15e6-4cda-9bce-b107edb9b4f2",
+       "slug": "비포에프터클린-seoul-gangdong",
+       "name": "비포에프터클린",
+       "mentions": 5,
+       "ai": 4,
+       "score": 16
+      }
+     ],
+     "provisional": false,
+     "categoryUrl": "https://www.genrank.com/ko-kr/c/services-home-cleaning/r/seoul-gangdong"
+    }
+   }
+  }
+ },
+ "rent": {
+  "months": [
+   "202607",
+   "202608",
+   "202609",
+   "202610",
+   "202611",
+   "202612"
+  ],
+  "total": 97194,
+  "used": 68736,
+  "budget": {
+   "deposit": 1000,
+   "monthly": 60
+  },
+  "count": 3016,
+  "median": 20.5,
+  "byRegion": [
+   {
+    "slug": "seoul-jongno",
+    "name": "종로",
+    "count": 75,
+    "median": 29.2,
+    "tooSmall": 9
+   },
+   {
+    "slug": "seoul-jung",
+    "name": "을지로",
+    "count": 36,
+    "median": 19.9,
+    "tooSmall": 3
+   },
+   {
+    "slug": "seoul-yongsan",
+    "name": "용산",
+    "count": 32,
+    "median": 25,
+    "tooSmall": 3
+   },
+   {
+    "slug": "seoul-seongdong",
+    "name": "성수",
+    "count": 47,
+    "median": 20.5,
+    "tooSmall": 9
+   },
+   {
+    "slug": "seoul-gwangjin",
+    "name": "건대",
+    "count": 95,
+    "median": 18.9,
+    "tooSmall": 26
+   },
+   {
+    "slug": "seoul-dongdaemun",
+    "name": "청량리",
+    "count": 205,
+    "median": 23.5,
+    "tooSmall": 24
+   },
+   {
+    "slug": "seoul-jungnang",
+    "name": "중랑",
+    "count": 92,
+    "median": 22.2,
+    "tooSmall": 17
+   },
+   {
+    "slug": "seoul-seongbuk",
+    "name": "성북",
+    "count": 75,
+    "median": 22,
+    "tooSmall": 18
+   },
+   {
+    "slug": "seoul-gangbuk",
+    "name": "수유",
+    "count": 91,
+    "median": 25.6,
+    "tooSmall": 6
+   },
+   {
+    "slug": "seoul-dobong",
+    "name": "도봉",
+    "count": 71,
+    "median": 28.4,
+    "tooSmall": 2
+   },
+   {
+    "slug": "seoul-nowon",
+    "name": "노원",
+    "count": 79,
+    "median": 23.4,
+    "tooSmall": 13
+   },
+   {
+    "slug": "seoul-eunpyeong",
+    "name": "은평",
+    "count": 135,
+    "median": 23,
+    "tooSmall": 6
+   },
+   {
+    "slug": "seoul-seodaemun",
+    "name": "신촌",
+    "count": 120,
+    "median": 20.7,
+    "tooSmall": 24
+   },
+   {
+    "slug": "seoul-mapo",
+    "name": "마포",
+    "count": 206,
+    "median": 18.2,
+    "tooSmall": 57
+   },
+   {
+    "slug": "seoul-yangcheon",
+    "name": "목동",
+    "count": 56,
+    "median": 30.1,
+    "tooSmall": 3
+   },
+   {
+    "slug": "seoul-gangseo",
+    "name": "강서",
+    "count": 304,
+    "median": 25.6,
+    "tooSmall": 13
+   },
+   {
+    "slug": "seoul-guro",
+    "name": "구로",
+    "count": 224,
+    "median": 19.7,
+    "tooSmall": 5
+   },
+   {
+    "slug": "seoul-geumcheon",
+    "name": "가산",
+    "count": 170,
+    "median": 17.6,
+    "tooSmall": 10
+   },
+   {
+    "slug": "seoul-yeongdeungpo",
+    "name": "영등포",
+    "count": 136,
+    "median": 18.8,
+    "tooSmall": 19
+   },
+   {
+    "slug": "seoul-dongjak",
+    "name": "사당",
+    "count": 100,
+    "median": 16.6,
+    "tooSmall": 39
+   },
+   {
+    "slug": "seoul-gwanak",
+    "name": "신림",
+    "count": 215,
+    "median": 17.7,
+    "tooSmall": 37
+   },
+   {
+    "slug": "seoul-seocho",
+    "name": "서초",
+    "count": 62,
+    "median": 24.1,
+    "tooSmall": 3
+   },
+   {
+    "slug": "seoul-gangnam",
+    "name": "강남",
+    "count": 34,
+    "median": 21.9,
+    "tooSmall": 6
+   },
+   {
+    "slug": "seoul-songpa",
+    "name": "송파",
+    "count": 192,
+    "median": 21.5,
+    "tooSmall": 23
+   },
+   {
+    "slug": "seoul-gangdong",
+    "name": "강동",
+    "count": 164,
+    "median": 20.3,
+    "tooSmall": 15
+   }
+  ]
+ },
+ "fit": {
+  "set": [
+   {
+    "item": "bed",
+    "rank": 1,
+    "name": "쏠앤까사 루나 고무나무 원목 평상형",
+    "drawnAs": null,
+    "w": 1200,
+    "d": 2150,
+    "source": "https://www.solencasa.co.kr/product/%EB%A3%A8%EB%82%98-%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4-%EC%9B%90%EB%AA%A9-%ED%8F%89%EC%83%81%ED%98%95-%EC%B9%A8%EB%8C%80%ED%94%84%EB%A0%88%EC%9E%84-ss-q%C2%B7k/83/category/1/display/3/",
+    "checked": "2026-12-26"
+   },
+   {
+    "item": "fridge",
+    "rank": 1,
+    "name": "삼성 RT20FARL3S9",
+    "drawnAs": null,
+    "w": 555,
+    "d": 637,
+    "source": "https://www.samsung.com/sec/support/model/RT20FARL3S9/",
+    "checked": "2026-12-26"
+   },
+   {
+    "item": "washer",
+    "rank": 1,
+    "name": "삼성 AI 세탁기 + 건조기 세트 (Bespoke AI 콤보)",
+    "drawnAs": "삼성 비스포크 AI 콤보 WD90H25BHW",
+    "w": 686,
+    "d": 875,
+    "source": "https://www.samsung.com/sec/support/model/WD90H25BHW/",
+    "checked": "2026-12-26"
+   },
+   {
+    "item": "tv",
+    "rank": 1,
+    "name": "LG 스탠바이미 2",
+    "drawnAs": null,
+    "w": 623,
+    "d": 398,
+    "source": "https://www.lge.co.kr/stan-by-me/27lx6tpga",
+    "checked": "2026-12-26"
+   },
+   {
+    "item": "wardrobe",
+    "rank": 1,
+    "name": "이케아",
+    "drawnAs": "이케아 KLEPPSTAD 옷장(문 2개)",
+    "w": 790,
+    "d": 550,
+    "source": "https://www.ikea.com/kr/ko/p/kleppstad-wardrobe-with-2-doors-white-10437237/",
+    "checked": "2026-12-26"
+   },
+   {
+    "item": "desk",
+    "rank": 1,
+    "name": "이케아",
+    "drawnAs": "이케아 LAGKAPTEN / ADILS 책상",
+    "w": 1200,
+    "d": 600,
+    "source": "https://www.ikea.com/kr/ko/p/lagkapten-adils-desk-white-s09416759/",
+    "checked": "2026-12-26"
+   },
+   {
+    "item": "sofa",
+    "rank": 1,
+    "name": "에싸 (ESSA)",
+    "drawnAs": "에싸 오슬로 2인 소파",
+    "w": 1600,
+    "d": 780,
+    "source": "https://www.essasofa.co.kr/goods/goods_view.php?goodsNo=1000009668",
+    "checked": "2026-12-26"
+   }
+  ],
+  "floor": 9.9,
+  "room": {
+   "w": 250,
+   "h": 396
+  },
+  "need": 15.2,
+  "tooSmall": 390,
+  "drop": {
+   "item": "sofa",
+   "need": 13.2,
+   "floor": 7.9,
+   "room": {
+    "w": 231,
+    "h": 342
+   },
+   "tooSmall": 143
+  },
+  "swaps": [
+   {
+    "item": "bed",
+    "id": "ff67f0fc-60e6-4dc0-938d-ec658e906c2c",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "bed",
+    "id": "f9bebf9a-e655-44f0-b44c-07e68058090d",
+    "floor": 9.3,
+    "room": {
+     "w": 241,
+     "h": 386
+    },
+    "need": 14.6,
+    "tooSmall": 312
+   },
+   {
+    "item": "fridge",
+    "id": "be93f93a-cb5b-4579-87ae-303196d172f5",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "fridge",
+    "id": "74ca28f1-549e-4423-8788-bcb627318f44",
+    "floor": 9.7,
+    "room": {
+     "w": 235,
+     "h": 413
+    },
+    "need": 15,
+    "tooSmall": 370
+   },
+   {
+    "item": "fridge",
+    "id": "f26036c7-8ebd-41c0-b4e1-02c3d9ccb705",
+    "floor": 9.5,
+    "room": {
+     "w": 230,
+     "h": 413
+    },
+    "need": 14.8,
+    "tooSmall": 347
+   },
+   {
+    "item": "fridge",
+    "id": "83d5ecba-ecec-4955-a9e1-a01b088e6bcc",
+    "floor": 9.6,
+    "room": {
+     "w": 232,
+     "h": 414
+    },
+    "need": 14.9,
+    "tooSmall": 358
+   },
+   {
+    "item": "washer",
+    "id": "64a22f34-5b03-453b-9ec5-43cec40e7d23",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "washer",
+    "id": "4ede51be-cac0-46ce-9767-3997c7afb2b9",
+    "floor": 9.7,
+    "room": {
+     "w": 248,
+     "h": 391
+    },
+    "need": 15,
+    "tooSmall": 370
+   },
+   {
+    "item": "washer",
+    "id": "8114584d-6f0d-4e06-9582-f32c31a68423",
+    "floor": 9.7,
+    "room": {
+     "w": 248,
+     "h": 391
+    },
+    "need": 15,
+    "tooSmall": 370
+   },
+   {
+    "item": "washer",
+    "id": "b045129c-7030-4750-80f0-f93724cb2545",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "washer",
+    "id": "48837ddf-0d64-4878-afe5-0409ce57dcc0",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "tv",
+    "id": "0308fb78-2133-4b08-9ea2-1a58fead8f6c",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "tv",
+    "id": "2b16741f-fca7-40d1-8acd-5fb99ab59183",
+    "floor": 10,
+    "room": {
+     "w": 250,
+     "h": 400
+    },
+    "need": 15.3,
+    "tooSmall": 402
+   },
+   {
+    "item": "tv",
+    "id": "1ce6d5ce-9811-4581-a5a0-977d030aecb1",
+    "floor": 10.1,
+    "room": {
+     "w": 258,
+     "h": 391
+    },
+    "need": 15.4,
+    "tooSmall": 415
+   },
+   {
+    "item": "wardrobe",
+    "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "wardrobe",
+    "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
+    "floor": 9.9,
+    "room": {
+     "w": 255,
+     "h": 388
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "desk",
+    "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "desk",
+    "id": "9b02b756-14c2-4744-8426-e66ba94b896c",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "desk",
+    "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "sofa",
+    "id": "0456c6e8-7b1f-461a-942e-9a6ad2890930",
+    "floor": 9.9,
+    "room": {
+     "w": 250,
+     "h": 396
+    },
+    "need": 15.2,
+    "tooSmall": 390
+   },
+   {
+    "item": "sofa",
+    "id": "ccdd6856-1694-4229-aaad-0bf115c84b36",
+    "floor": 10.4,
+    "room": {
+     "w": 263,
+     "h": 395
+    },
+    "need": 15.7,
+    "tooSmall": 468
+   },
+   {
+    "item": "sofa",
+    "id": "f7023118-8849-4b76-877a-f7c0565e2d1d",
+    "floor": 11.1,
+    "room": {
+     "w": 278,
+     "h": 399
+    },
+    "need": 16.4,
+    "tooSmall": 612
+   }
+  ],
+  "range": [
+   {
+    "bathKitchenEntry": 4.3,
+    "tooSmall": 256,
+    "dropped": 50
+   },
+   {
+    "bathKitchenEntry": 5.3,
+    "tooSmall": 390,
+    "dropped": 143
+   },
+   {
+    "bathKitchenEntry": 6.3,
+    "tooSmall": 590,
+    "dropped": 256
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "fridge-door",
+   "q": "fridge",
+   "needs": [
+    "fridge"
+   ],
+   "title": "냉장고 문이 열릴 자리까지 재기",
+   "about": "문 여는 자리나 방향을",
+   "answers": 24,
+   "said": 14
+  },
+  {
+   "id": "fridge-back",
+   "q": "fridge",
+   "needs": [
+    "fridge"
+   ],
+   "title": "냉장고 뒤와 옆에 띄울 간격 보기",
+   "about": "띄울 간격을",
+   "answers": 24,
+   "said": 3
+  },
+  {
+   "id": "fridge-noise",
+   "q": "fridge",
+   "needs": [
+    "fridge"
+   ],
+   "title": "침대 옆이면 냉장고 소음 후기 읽기",
+   "about": "소음을",
+   "answers": 24,
+   "said": 10
+  },
+  {
+   "id": "washer-drain",
+   "q": "washer",
+   "needs": [
+    "washer"
+   ],
+   "title": "세탁기 배수구 위치 재기",
+   "about": "배수 위치를",
+   "answers": 24,
+   "said": 7
+  },
+  {
+   "id": "washer-size",
+   "q": "washer",
+   "needs": [
+    "washer"
+   ],
+   "title": "세탁기 놓을 자리의 폭과 깊이 재기",
+   "about": "설치 공간 확인을",
+   "answers": 24,
+   "said": 11
+  },
+  {
+   "id": "bed-screw",
+   "q": "bed",
+   "needs": [
+    "bed"
+   ],
+   "title": "침대를 조립한 뒤 나사 조이기",
+   "about": "나사나 볼트를",
+   "answers": 24,
+   "said": 17
+  },
+  {
+   "id": "furniture-assemble",
+   "q": "furniture",
+   "needs": [
+    "desk",
+    "wardrobe"
+   ],
+   "title": "책상과 옷장을 직접 조립하는지 보기",
+   "about": "조립을",
+   "answers": 24,
+   "said": 20
+  },
+  {
+   "id": "furniture-carry",
+   "q": "furniture",
+   "needs": [
+    "desk",
+    "wardrobe"
+   ],
+   "title": "가구가 엘리베이터에 실리는지 재기",
+   "about": "엘리베이터나 반입을",
+   "answers": 24,
+   "said": 4
+  },
+  {
+   "id": "sofa-cover",
+   "q": "sofa",
+   "needs": [
+    "sofa"
+   ],
+   "title": "소파 커버를 벗겨 빨 수 있는지 보기",
+   "about": "커버 분리나 세탁을",
+   "answers": 24,
+   "said": 8
+  },
+  {
+   "id": "tv-power",
+   "q": "tv",
+   "needs": [
+    "tv"
+   ],
+   "title": "TV 근처에 콘센트가 있는지 보기",
+   "about": "콘센트나 전원 연결을",
+   "answers": 24,
+   "said": 17
+  },
+  {
+   "id": "rental-register",
+   "q": "rental",
+   "needs": [],
+   "title": "계약 전에 등기부등본 떼어 보기",
+   "about": "등기를",
+   "answers": 23,
+   "said": 17
+  },
+  {
+   "id": "rental-fee",
+   "q": "rental",
+   "needs": [],
+   "title": "관리비에 무엇이 들어 있는지 묻기",
+   "about": "관리비를",
+   "answers": 23,
+   "said": 13
+  },
+  {
+   "id": "moving-extra",
+   "q": "moving",
+   "needs": [],
+   "title": "이사 견적에 추가 비용이 들어 있는지 묻기",
+   "about": "추가 비용을",
+   "answers": 24,
+   "said": 20
+  }
+ ]
+}

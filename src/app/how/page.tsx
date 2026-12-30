@@ -1,0 +1,120 @@
+import type { Metadata } from 'next';
+import { Area } from '@/components/Area.tsx';
+import { Crumbs } from '@/components/Crumbs.tsx';
+import { items, planner, rent, rules, sizes, slugs, week } from '@/lib/data.ts';
+import { label, total } from '@/lib/pages.ts';
+import { meta } from '@/lib/site.ts';
+import { josa, list, manwon, months, sizeText } from '@/lib/words.ts';
+
+const { fit } = week, B = rules.bathKitchenEntry_m2;
+export const metadata: Metadata = meta('/how', '방 크기와 살림 자리를 계산한 방법', `실거래가 계약에서 방 크기를 구하고, AI가 추천한 살림 ${total}개를 실제 치수로 놓는 기준을 모두 적었어요. 쓴 자료, 문 앞과 통로 기준값, 제품 크기 출처, 알아 둘 한계까지 볼 수 있어요.`, 'how');
+
+const parts = [['data', '쓰는 자료'], ['room', '방 크기'], ['place', '살림 놓기'], ['narrow', '좁은 방 세기'], ['rank', 'AI 추천 순위'], ['sizes', '제품 크기'], ['limits', '알아 둘 점'], ['keep', '저장하는 것']];
+const asked = [...new Map([...items.map((i) => i.question), ...week.checks.map((c) => week.items[c.q]), week.items.town].map((q) => [q.url, q])).values()];
+const usesOf = (url: string) => list([...items.filter((i) => i.question.url === url).map((i) => i.label), ...(week.checks.some((c) => week.items[c.q].url === url) ? ['확인할 것'] : []), ...(week.items.town.url === url ? ['지역 페이지'] : [])]);
+
+export default function How() {
+  return (
+    <main className="page">
+      <Crumbs to={[{ name: '계산 방법', path: '/how' }]} />
+      <div className="ask"><h1>방 크기와 살림 자리를 이렇게 계산했어요</h1></div>
+      <div className="split read">
+        <div className="main">
+          <nav className="block" aria-label="이 페이지의 차례"><ul className="links">{parts.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul></nav>
+
+          <section className="block" aria-labelledby="data">
+            <h2 id="data">쓰는 자료</h2>
+            <p>세 가지를 이어요. AI가 무엇을 추천하는지는 GenRank.com, 그 돈으로 어떤 방을 구하는지는 국토교통부 실거래가, 제품이 얼마나 큰지는 제조사와 판매처에서 가져와요.</p>
+            <ul className="rows">
+              {asked.map((q) => <li key={q.url}><p>“{q.text}”</p><p className="sub">{usesOf(q.url)}에 써요. 답변 {q.answers}개, <a href={q.url}>GenRank {week.text}</a></p></li>)}
+              <li><p>지역별 부동산 중개업소, 청소, 맛집, 카페, 헬스장, 스터디카페 질문</p><p className="sub">GenRank가 재는 지역에만 보여 줘요. 시군구를 따로 재지 않는 곳은 부산 전체처럼 더 넓은 지역의 값을 쓰고 그렇게 적어요. 링크와 측정 주는 지역 페이지의 순위 옆에 있어요.</p></li>
+              <li><p>{months(rent.months)} 전국 {slugs.length}개 시군구 연립다세대와 오피스텔의 월세 계약</p><p className="sub">새 계약만 쓰고 재계약은 뺐어요. 출처 <a href="https://rt.molit.go.kr/">국토교통부 실거래가</a></p></li>
+            </ul>
+          </section>
+
+          <section className="block" aria-labelledby="room">
+            <h2 id="room">방 크기</h2>
+            <p>고른 보증금 이하이고, 월세가 고른 값에서 10만 원 아래까지인 계약을 모아요. 월세 {manwon(40)}이면 30만 원 초과 40만 원 이하예요. 그 계약들의 전용면적을 줄 세워 가운데 값을 써요.</p>
+            <p>계약 기록에는 방 개수가 없어요. 그래서 전용면적 <Area v={rules.homes[1].to_m2!} />까지를 원룸, <Area v={rules.homes[2].to_m2!} />까지를 투룸, 그보다 크면 쓰리룸으로 봐요. 넓은 원룸이나 작은 쓰리룸은 다르게 나뉠 수 있어요.</p>
+            <p>전용면적에는 화장실과 주방도 들어가요. 원룸은 화장실 <Area v={rules.homes[1].bath} />, 싱크대 <Area v={rules.homes[1].sink!} />, 현관 <Area v={rules.homes[1].entry!} j="를" /> 더한 <Area v={B} j="를" /> 화장실, 주방, 현관으로 그리고, 남은 넓이를 살림 놓을 방으로 그려요. <Area v={B} j="는" /> 어림한 값이에요.</p>
+            <p>투룸과 쓰리룸은 화장실 <Area v={rules.homes[2].bath} />와 <Area v={rules.homes[3].bath} j="를" /> 빼고, 남은 넓이를 방 두세 개와 거실 겸 주방으로 나눠요. 거실 벽에 길이 {rules.homes[2].sink_cm}cm, {rules.homes[3].sink_cm}cm 싱크대를 놓고 그 앞 {rules.fixtures.sink.front}cm를 비워요.</p>
+            <p>계약 기록에는 방 모양도 없어요. 네모, 길쭉, ㄱ자는 고른 대로 같은 넓이로 그린 것이고 실제 도면이 아니에요. 방마다 문은 왼쪽 아래 구석에 있다고 봐요. 방, 거실, 화장실, 싱크대 크기는 직접 잰 값으로 바꿀 수 있어요.</p>
+          </section>
+
+          <section className="block" aria-labelledby="place">
+            <h2 id="place">살림 놓기</h2>
+            <p>살림을 벽과 다른 살림에 붙여 가며 여러 순서로 놓아 봐요. 서로 겹치지 않고, 아래 자리를 비우고, 방문에서 모든 살림까지 걸어갈 수 있어야 들어간 것으로 봐요.</p>
+            <dl className="facts">
+              <div><dt>방문 앞</dt><dd>가로세로 {rules.door_cm}cm를 비워요</dd></div>
+              <div><dt>걸어 다닐 길</dt><dd>폭 {rules.walk_cm}cm</dd></div>
+              {items.map((i) => <div key={i.key}><dt><a href={`/item/${i.key}`}>{i.label}</a></dt><dd>{rules.items[i.key].why}</dd></div>)}
+            </dl>
+            <p>가진 살림을 재서 크기를 바꾸거나, 목록에 없는 살림을 더해도 같은 기준으로 놓아요. 붙박이장, 싱크대, 기둥처럼 못 옮기는 것은 고른 자리에 먼저 그리고 나머지를 놓아요. 붙박이장 앞은 문을 여는 자리로 {rules.fixtures.closet.front}cm를 비워요.</p>
+            <p>자리를 못 찾으면 “못 찾았어요”라고 말해요. 모든 방법을 다 해 본 것은 아니라서, 손으로 옮기면 들어갈 수도 있어요. 다 못 놓을 때는 {list(['소파', 'TV', '책상'])}처럼 없어도 지낼 수 있는 것부터 빼 봐요.</p>
+          </section>
+
+          <section className="block" aria-labelledby="height">
+            <h2 id="height">3D와 높이</h2>
+            <p>3D 그림은 위에서 본 그림과 같은 자리에 제품 높이를 더해 세운 것이에요. 가로, 깊이, 높이는 제조사나 판매처가 적은 값이고, 색과 생김새는 실제 제품과 달라요.</p>
+            <p>천장 높이는 계약 기록에 없어서 {rules.ceiling}cm로 그려요. 재 본 높이를 넣으면 그 높이로 바꾸고, 천장보다 높은 살림이 있으면 알려요. 매트리스는 침대 크기표에 없어서 두께 {rules.mattress}cm로 그려요. 싱크대는 높이 {rules.fixtures.sink.h}cm예요.</p>
+            <p>높이를 확인하지 못한 제품은 어림한 높이로 그리고 그림 아래에 적어요.</p>
+          </section>
+
+          <section className="block" aria-labelledby="doors">
+            <h2 id="doors">문 열어 보기</h2>
+            <p>문짝을 경첩에서 1도씩 돌리면서 다른 살림이나 벽에 처음 닿는 각도를 찾아요. 90도까지 닿지 않으면 끝까지 열린다고 적고, 그 전에 닿으면 어디에 걸리고 몇 도까지 열리는지 적어요. 한 번에 한 살림씩 열 때 기준이에요.</p>
+            <p>옷장은 폭 45cm쯤마다 문짝 하나로, 냉장고는 왼쪽에 경첩이 있는 것으로 어림했어요. 제품마다 문짝 수와 경첩 방향이 달라요. 세탁건조기는 제조사가 적은 문 연 깊이를 써요. 붙박이장은 미닫이문과 여닫이문 중에서 고를 수 있고, 미닫이문은 앞에 걸리지 않아요.</p>
+          </section>
+
+          <section className="block" aria-labelledby="narrow">
+            <h2 id="narrow">좁은 방 세기</h2>
+            <p>품목마다 1위 살림 {total}개를 다 놓은 가장 작은 바닥은 <Area v={fit.floor} j="였어요" />. 여기에 <Area v={B} j="를" /> 더한 전용면적 <Area v={fit.need} />보다 작은 계약을 좁은 방으로 셌어요.</p>
+            <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건 중 {fit.tooSmall}건이 좁은 방이었어요. {label(fit.drop.item)} 하나를 빼면 <Area v={fit.drop.need} />만 있으면 돼서 {fit.drop.tooSmall}건으로 줄어요.</p>
+            <p>화장실, 주방, 현관 몫을 다르게 보면 숫자도 달라져요.</p>
+            <div className="scroll-x"><table className="rents">
+              <thead><tr><th scope="col">어림한 몫</th><th scope="col">{total}개를 다 놓을 때</th><th scope="col">{josa(label(fit.drop.item), '을/를')} 뺄 때</th></tr></thead>
+              <tbody>{fit.range.map((r) => <tr key={r.bathKitchenEntry}><th scope="row"><Area v={r.bathKitchenEntry} /></th><td>{r.tooSmall}건</td><td>{r.dropped}건</td></tr>)}</tbody>
+            </table></div>
+            <p>제품 하나만 바꿨을 때의 건수도 같은 방법으로 셌어요. <a href="/item/fridge">냉장고</a>나 <a href="/item/bed">침대</a>에서 볼 수 있어요.</p>
+          </section>
+
+          <section className="block" aria-labelledby="rank">
+            <h2 id="rank">AI 추천 순위</h2>
+            <p>GenRank는 매주 여러 AI에 같은 질문을 하고 답변을 모아요. 답변에서 먼저 나온 이름일수록 높은 점수를 주고, AI마다 정해진 가중치를 곱해 최근 4주를 평균해요. 저희는 GenRank API로 받은 답변에 <a href="https://www.genrank.com/methodology?hl=ko">GenRank가 공개한 식</a>을 그대로 써서 순서를 매겼어요. 지금 보는 값은 {week.text}예요.</p>
+            <p>확인할 것은 답변에 그 이야기가 나온 횟수를 낱말로 찾아 센 거예요. 한 번도 안 나온 것은 넣지 않아요.</p>
+            <p>순위는 AI가 자주, 앞쪽에 말한 정도예요. 제품이 좋다거나 가게가 믿을 만하다는 보증이 아니에요.</p>
+          </section>
+
+          <section className="block" aria-labelledby="sizes">
+            <h2 id="sizes">제품 크기</h2>
+            <p>제조사나 판매처 페이지에서 가로와 깊이를 직접 확인했어요. 그림에는 소수점을 올려서 실제보다 작게 그리지 않아요.</p>
+            <ul className="rows">
+              {sizes.products.map((s) => <li key={s.item + s.id}><p>{label(s.item)}, {s.drawnAs ?? s.name}</p><p className="sub num"><a href={s.source}>{sizeText(s.w, s.d)}, {s.sourceBy}</a> {s.checked.replaceAll('-', '. ')} 확인</p></li>)}
+            </ul>
+            <h3>크기 확인 전</h3>
+            <p className="sub">믿을 만한 크기를 찾지 못해 계산에서 뺐어요. {sizes.pending.map((p) => `${p.name}(${label(p.item)})`).join(', ')}.</p>
+            <h3>일반 크기로 그린 것</h3>
+            <p className="sub">AI 추천이 아니라 흔한 크기예요. {planner.extras.map((e) => `${e.label} ${e.place.w} x ${e.place.d}cm`).join(', ')}.</p>
+          </section>
+
+          <section className="block" aria-labelledby="limits">
+            <h2 id="limits">알아 둘 점</h2>
+            <ul className="dots">
+              <li>지난 계약 기록이라 지금 나온 매물과 달라요.</li>
+              <li>계약 기록에는 붙박이장, 창문, 기둥, 콘센트가 없어요. 방을 보러 갈 때 재서 직접 잰 크기에 넣고, 붙박이장과 기둥은 못 옮기는 자리로 놓아 보세요.</li>
+              <li>높이는 계산에 넣지 않았어요. 천장이 낮은 방이면 제품 높이도 확인하세요.</li>
+              <li>옷장, 책상, 소파는 AI가 브랜드까지만 추천해요. 그 브랜드의 제품 하나로 그렸고, 다른 제품은 크기가 달라요.</li>
+              <li>냉장고와 세탁건조기는 뒤와 옆에 띄울 간격이 제품마다 달라요. 설명서의 설치 간격을 확인하세요.</li>
+            </ul>
+          </section>
+
+          <section className="block" aria-labelledby="keep">
+            <h2 id="keep">저장하는 것</h2>
+            <p>담아 둔 방, 체크한 것, 지난번에 고른 살림은 이 기기에만 저장해요. 보내기로 만든 주소에는 고른 조건이 # 뒤에 들어가고, # 뒤의 내용은 서버로 가지 않아요.</p>
+          </section>
+          <a className="dt-btn dt-btn--primary" href="/">내 방에 놓아 보기</a>
+        </div>
+      </div>
+    </main>
+  );
+}
