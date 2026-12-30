@@ -27,6 +27,7 @@ const dim = (d: Dim) => `${d.w}x${d.h}`;
 export function encode({ slug, pick, at }: Omit<Shared, 'gone'>, data: PlannerData): string {
   const q = new URLSearchParams({ r: slug, d: String(pick.deposit), m: String(pick.monthly), s: pick.shape }), { own } = pick;
   if (pick.kind !== 1) q.set('k', String(pick.kind));
+  if (pick.split) q.set('sp', '1');
   if (own) q.set('own', [...own.rooms, own.living, own.bath].map(dim).join('_') + `_${own.sink}`);
   const c = data.items.filter((i) => pick.chosen[i.key] !== i.first).map((i) => `${i.key}.${short(i.choices[pick.chosen[i.key]].id)}`);
   if (c.length) q.set('c', c.join('_'));
@@ -70,7 +71,7 @@ export function decode(hash: string, start: Pick, data: PlannerData): Shared | n
     if (/^fix\d+$/.test(id) && Object.hasOwn(data.fixtures, k) && okMine(m) && okSpot(x, y, turn) && !fixed.some((f) => f.id === id)) fixed.push({ id, kind: k as FixKind, ...m, ...(swing === 1 ? { swing: true } : {}), x, y, turn: turn as Fix['turn'] });
   }
   const pick: Pick = {
-    kind, deposit: num('d', data.deposits, start.deposit), monthly: num('m', data.rents, start.monthly),
+    kind, split: kind === 1 && q.get('sp') === '1', deposit: num('d', data.deposits, start.deposit), monthly: num('m', data.rents, start.monthly),
     shape: Object.hasOwn(SHAPES, shape) ? shape as Shape : start.shape, own: ownOf(parts('own'), kind), chosen, mine, more, fixed, ceiling: within(Number(q.get('z')), CEILING) ? Number(q.get('z')) : data.ceiling,
     off: [...new Set(parts('off'))].filter((k) => data.items.some((i) => i.key === k)),
     extras: [...new Set(parts('add'))].filter((k) => data.extras.some((e) => e.key === k)),

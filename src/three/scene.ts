@@ -1,20 +1,26 @@
-// 놓은 집을 입체로 그린다. 화면 쪽 벽은 낮춰서 안이 보이게 하고, 바뀐 것이 있을 때만 다시 그린다. 단위 cm, 평면의 y가 z다.
-import { BoxGeometry, BufferGeometry, Color, DirectionalLight, EdgesGeometry, Float32BufferAttribute, Group, HemisphereLight, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, Plane, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, type Object3D } from 'three';
+// 놓은 집을 입체로 그려서 둘러보고, 안을 걷고, 누워 본다. 살림은 제자리에 있고 문만 여닫는다. 화면 쪽 벽은 낮춰서 안이 보이게 하고, 바뀐 것이 있을 때만 다시 그린다. 단위 cm, 평면의 y가 z다.
+import { BoxGeometry, BufferGeometry, Color, DirectionalLight, Euler, Float32BufferAttribute, Group, HemisphereLight, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, Quaternion, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, type Object3D } from 'three';
 import type { Home } from '@/lib/home.ts';
 import type { Item, Placed, Rect } from '@/lib/layout.ts';
 import { leavesOf, tipOf, toHome, type Opened } from '@/lib/doors.ts';
+import { entrance, groundOf, pathTo, stepOn, type Ground, type Point } from '@/lib/walk.ts';
 import { bathSpots, counterTurn, hallOf, wallsOf, zonesOfHome, type Wall } from '@/lib/walls.ts';
 import { basin, bedTop, C, counter, furniture, Kit, person, toilet } from './furniture.ts';
 
 export type Shown = {
   home: Home; part: Rect; placed: Placed[]; items: Item[]; zones: Record<string, Rect[]>; bad: Rect[]; ceiling: number; mattress: number; sink: number;
   doors: Record<string, Opened[]>; // 열어 둔 살림의 문이 열리는 각도
-  lie: { tall: number; on: 'bed' } | { tall: number; on: Rect } | null; selected: string | null;
+  lie: { tall: number; on: 'bed' } | { tall: number; on: Rect } | null;
+  openable: string[]; tall: number; // 문이 있는 살림, 걸어 볼 사람의 키
 };
-type Hooks = { select: (id: string | null) => void; move: (id: string, x: number, y: number) => void; face: (rad: number) => void; tags: () => Map<string, HTMLElement> };
-export type Shot = { image: HTMLCanvasElement; width: number; height: number; labels: { id: string; x: number; y: number }[] };
+/** out: 밖에서 집 전체 보기. walk: 안에 서서 걷기. lie: 침대에 누워 보기 */
+export type Stand = 'out' | 'walk' | 'lie';
+type Hooks = { tap: (id: string) => void; tags: () => Map<string, HTMLElement> };
+type Eye = { x: number; y: number; z: number; yaw: number; pitch: number; fov: number };
+export type Shot = { image: HTMLCanvasElement; width: number; height: number };
 
-const LOW = 11, FOV = 26, deg = Math.PI / 180;
+const LOW = 11, FOV = 26, WIDE = 66, PACE = 0.15, deg = Math.PI / 180; // PACE: 걷는 빠르기(cm/ms)
+const hold = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const turnTo = (o: Object3D, r: Rect, turn: number) => {
   o.rotation.y = -turn * 90 * deg;
@@ -37,7 +43,11 @@ export class RoomScene {
   private az = 0.5; private tilt = 40 * deg; private zoom = 1; private goal: { az: number; tilt: number; zoom: number } | null = null; private touched = false;
   private w = 1; private h = 1;
   private pointers = new Map<number, { x: number; y: number }>();
-  private hold: { id: string; dx: number; dz: number } | null = null; private press: { x: number; y: number; far: boolean } | null = null;
+  private press: { x: number; y: number; far: boolean } | null = null;
+  private stand: Stand = 'out'; private mix = 0; // mix: 0이면 밖, 1이면 안
+  private eye: Eye = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: WIDE }; private eyeTo: Eye = { ...this.eye };
+  private ground: Ground | null = null; private groundKey = ''; private way: Point[] = []; private turning = false;
+  private roof: Mesh | null = null; private wheeled = 0;
   private off = new AbortController();
   private ray = new Raycaster();
 
@@ -49,9 +59,8 @@ export class RoomScene {
     const on = <K extends keyof HTMLElementEventMap>(t: K, f: (e: HTMLElementEventMap[K]) => void, passive = true) => canvas.addEventListener(t, f, { signal: this.off.signal, passive });
     on('pointerdown', this.down); on('pointermove', this.move); on('pointerup', this.up); on('pointercancel', this.cancel);
     canvas.addEventListener('webglcontextrestored', this.draw, { signal: this.off.signal });
-    // 고른 살림을 손가락으로 끌 때는 화면이 넘어가지 않게 한다
-    on('touchstart', (e) => { const t = e.touches[0]; if (e.touches.length > 1 || (this.now?.selected && this.hit(t.clientX, t.clientY) === this.now.selected)) e.preventDefault(); }, false);
-    on('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); this.scale(Math.exp(-e.deltaY * 0.01), true); }, false);
+    on('touchstart', (e) => { if (e.touches.length > 1) e.preventDefault(); }, false);
+    on('wheel', this.wheel, false);
   }
 
   size(w: number, h: number) {
@@ -82,7 +91,9 @@ export class RoomScene {
       turnTo(m.group, p.rect, p.turn);
     }
     this.mark(s); this.lay(s);
-    if (fresh && !this.touched) { this.az = this.best(s); this.hooks.face(this.az); }
+    const floor = JSON.stringify([key, s.placed]);
+    if (floor !== this.groundKey) { this.groundKey = floor; this.ground = groundOf(s.home, s.placed); if (this.stand !== 'out') this.enter(this.stand); }
+    if (fresh && !this.touched) this.az = this.best(s);
     this.draw();
   }
 
@@ -118,12 +129,13 @@ export class RoomScene {
       g.add(body);
       return { wall, body, up: -1 };
     });
+    this.roof = kit.box(home.w, 2, home.h, 0, ceiling, 0, '#fbfaf7'); this.roof.castShadow = false; this.roof.receiveShadow = false; this.roof.visible = false; g.add(this.roof);
     const r = Math.hypot(home.w, home.h) / 2 + 40, cx = home.w / 2, cz = home.h / 2, sc = this.sun.shadow.camera;
     this.sun.target.position.set(cx, 0, cz); this.sun.position.set(cx - r * 0.55, r * 1.9, cz + r * 0.75);
     sc.left = sc.bottom = -r * 1.05; sc.right = sc.top = r * 1.05; sc.near = 10; sc.far = r * 4; sc.updateProjectionMatrix();
   }
 
-  /** 비워 둘 자리, 겹친 곳, 고른 살림의 테두리 */
+  /** 비워 둘 자리, 겹친 곳, 문이 지나는 자리 */
   private mark(s: Shown) {
     clear(this.marks);
     const flat = (r: Rect, h: number, color: string, opacity: number, top: boolean) => {
@@ -142,11 +154,6 @@ export class RoomScene {
         const at = Array.from({ length: 19 }, (_, j) => toHome(p, ...tipOf(l, it.d, j * 5))), m = lines(at.slice(1).flatMap((q, j) => [at[j][0], 0.7, at[j][1], q[0], 0.7, q[1]]), open[i].by ? C.red : '#6d5e2c');
         m.userData.own = true; this.marks.add(m);
       });
-    }
-    const sel = s.placed.find((p) => p.id === s.selected);
-    if (sel) {
-      const h = this.top(sel.id), e = new LineSegments(new EdgesGeometry(new BoxGeometry(sel.rect.w + 2, h + 1, sel.rect.h + 2)), new LineBasicMaterial({ color: C.ink, depthTest: false }));
-      e.position.set(sel.rect.x + sel.rect.w / 2, h / 2 + 0.5, sel.rect.y + sel.rect.h / 2); e.renderOrder = 6; e.userData.own = true; this.marks.add(e);
     }
   }
   private top(id: string) {
@@ -175,7 +182,7 @@ export class RoomScene {
     const cost = (a: number) => placed.reduce((sum, p) => sum + (Math.max(0, this.top(p.id) - 60) * Math.max(p.rect.w, p.rect.h) * ((p.rect.x + p.rect.w / 2 - cx) * Math.sin(a) + (p.rect.y + p.rect.h / 2 - cz) * Math.cos(a))) / r, 0);
     return [28, -28, 62, -62, 118, -118, 152, -152].map((d) => d * deg).reduce((a, b) => (cost(b) < cost(a) - 1 ? b : a));
   }
-  private aim() {
+  private aimOut() {
     const { part, ceiling, home } = this.now!, whole = part.w === home.w && part.h === home.h, up = new Vector3(0, 1, 0);
     const back = new Vector3(Math.sin(this.az) * Math.cos(this.tilt), Math.sin(this.tilt), Math.cos(this.az) * Math.cos(this.tilt)), right = new Vector3().crossVectors(up, back).normalize(), over = new Vector3().crossVectors(back, right);
     const mid = new Vector3(part.x + part.w / 2, 0, part.y + part.h / 2), th = Math.tan((FOV * deg) / 2), tw = th * this.camera.aspect, pad = 8, pts: Vector3[] = [];
@@ -192,55 +199,125 @@ export class RoomScene {
       const a = seen(right, tw), b = seen(over, th);
       at.addScaledVector(right, ((Math.max(...a) + Math.min(...a)) / 2) * far * tw).addScaledVector(over, ((Math.max(...b) + Math.min(...b)) / 2) * far * th);
     }
-    this.camera.position.copy(at).addScaledVector(back, far / this.zoom); this.camera.lookAt(at); this.camera.updateMatrixWorld();
+    this.camera.position.copy(at).addScaledVector(back, far / this.zoom); this.camera.lookAt(at);
+  }
+  private aim() {
+    const c = this.camera, t = this.mix * this.mix * (3 - 2 * this.mix), e = this.eye, fov = FOV + (e.fov - FOV) * t, near = 20 - 16 * t;
+    if (this.mix < 1) { if (c.fov !== FOV) { c.fov = FOV; c.updateProjectionMatrix(); } this.aimOut(); }
+    if (t) { c.position.lerp(new Vector3(e.x, e.y, e.z), t); c.quaternion.slerp(new Quaternion().setFromEuler(new Euler(e.pitch, e.yaw, 0, 'YXZ')), t); }
+    if (c.fov !== fov || c.near !== near) { c.fov = fov; c.near = near; c.updateProjectionMatrix(); }
+    c.updateMatrixWorld();
+    if (this.roof) this.roof.visible = this.mix > 0.5 && c.position.y < this.now!.ceiling;
+    this.people.visible = this.mix < 0.5;
+  }
+  // 안에 들어가기 -------------------------------------------------------------
+  private get inside() { return this.stand !== 'out'; }
+  /** 서 있던 자리가 막혔으면 다시 현관 쪽에 선다. */
+  enter(to: Stand) {
+    const s = this.now, was = this.stand;
+    if (!s) return;
+    this.goal = null; this.way = []; this.stand = to;
+    if (to === 'walk') {
+      const g = this.ground!, tall = hold(s.tall - 12, 80, s.ceiling - 15), here = was === 'walk' && stepOn(g, { x: this.eyeTo.x, y: this.eyeTo.z });
+      const e = here ? null : entrance(s.home, g, s.part, s.placed);
+      if (e) this.eyeTo = { x: e.spot.x, y: tall, z: e.spot.y, yaw: Math.atan2(e.spot.x - e.look.x, e.spot.y - e.look.y), pitch: -12 * deg, fov: WIDE }; else this.eyeTo.y = tall;
+    } else if (to === 'lie') {
+      const p = s.placed.find((x) => x.id === 'bed'), it = s.items.find((x) => x.id === 'bed');
+      if (!p || !it) { this.stand = 'out'; return; }
+      const o = new Group(); turnTo(o, p.rect, p.turn); o.updateMatrixWorld();
+      const v = o.localToWorld(new Vector3(it.w / 2, bedTop(it.h ?? 35, s.mattress) + 32, 24));
+      this.eyeTo = { x: v.x, y: v.y, z: v.z, yaw: o.rotation.y + Math.PI, pitch: 6 * deg, fov: WIDE + 6 };
+    }
+    if (!this.mix || calm()) this.eye = { ...this.eyeTo };
+    if (calm()) this.mix = this.inside ? 1 : 0;
+    this.canvas.style.touchAction = this.inside ? 'none' : ''; this.canvas.dataset.stand = this.stand;
+    this.draw();
+  }
+  private turnEye(yaw: number, pitch: number, now = false) {
+    const e = this.eyeTo; e.yaw += yaw; e.pitch = hold(e.pitch + pitch, -75 * deg, 85 * deg);
+    if (now || calm()) { this.eye.yaw = e.yaw; this.eye.pitch = e.pitch; }
+    this.draw();
+  }
+  /** 바닥의 한 곳까지 살림을 돌아서 걸어간다. */
+  private walkTo(x: number, y: number) { this.way = pathTo(this.ground!, { x: this.eyeTo.x, y: this.eyeTo.z }, { x, y }); this.turning = true; this.draw(); }
+  /** 보는 쪽으로 걷는다. 막히면 그 앞에서 멈춘다. */
+  step(d: number) {
+    if (this.stand !== 'walk') return;
+    const from = this.way.at(-1) ?? { x: this.eyeTo.x, y: this.eyeTo.z }, { yaw } = this.eyeTo; let to = from;
+    for (let i = 5; i <= Math.abs(d); i += 5) { const n = Math.sign(d) * i, p = { x: from.x - Math.sin(yaw) * n, y: from.y - Math.cos(yaw) * n }; if (!stepOn(this.ground!, p)) break; to = p; }
+    if (to !== from) { this.way.push(to); this.turning = false; this.draw(); }
+  }
+  private stride(dt: number) {
+    const e = this.eyeTo; let left = calm() ? Infinity : dt * PACE;
+    while (this.way.length && left > 0) {
+      const p = this.way[0], dx = p.x - e.x, dz = p.y - e.z, d = Math.hypot(dx, dz);
+      if (d <= left) { e.x = p.x; e.z = p.y; left -= d; this.way.shift(); } else { e.x += (dx / d) * left; e.z += (dz / d) * left; left = 0; }
+      if (this.turning && d > 12) { const want = Math.atan2(-dx, -dz) - e.yaw; e.yaw += Math.atan2(Math.sin(want), Math.cos(want)) * Math.min(1, dt / 260); }
+    }
   }
   private get look() { return this.goal ?? { az: this.az, tilt: this.tilt, zoom: this.zoom }; }
-  spin(d: number) { const g = this.look; this.go({ az: Math.round((g.az + d * deg) / (15 * deg)) * 15 * deg, tilt: g.tilt, zoom: g.zoom }); }
-  lift(d: number) { const g = this.look; this.go({ az: g.az, zoom: g.zoom, tilt: Math.min(78 * deg, Math.max(14 * deg, g.tilt + d * deg)) }); }
-  scale(f: number, now = false) { const g = this.look, zoom = Math.min(3, Math.max(0.8, g.zoom * f)); if (now) { this.zoom = zoom; this.draw(); } else this.go({ az: g.az, tilt: g.tilt, zoom }); }
+  spin(d: number) { if (this.inside) { this.turnEye(-d * deg, 0); return; } const g = this.look; this.go({ az: Math.round((g.az + d * deg) / (15 * deg)) * 15 * deg, tilt: g.tilt, zoom: g.zoom }); }
+  lift(d: number) { if (this.inside) { this.turnEye(0, d * deg); return; } const g = this.look; this.go({ az: g.az, zoom: g.zoom, tilt: Math.min(78 * deg, Math.max(14 * deg, g.tilt + d * deg)) }); }
+  scale(f: number, now = false) {
+    if (this.inside) { this.eyeTo.fov = hold(this.eyeTo.fov / f, 28, 82); if (now || calm()) this.eye.fov = this.eyeTo.fov; this.draw(); return; }
+    const g = this.look, zoom = Math.min(3, Math.max(0.8, g.zoom * f)); if (now) { this.zoom = zoom; this.draw(); } else this.go({ az: g.az, tilt: g.tilt, zoom });
+  }
+  private wheel = (e: WheelEvent) => {
+    // 더 커지거나 작아질 수 없을 때 새로 굴리면 화면을 넘긴다
+    const by = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1), out = by > 0, z = this.look.zoom, f = this.eyeTo.fov;
+    const end = this.inside ? (out ? f >= 82 : f <= 28) : out ? z <= 0.8 : z >= 3, fresh = e.timeStamp - this.wheeled > 600;
+    if (end && fresh && !e.ctrlKey) return;
+    this.wheeled = e.timeStamp; e.preventDefault();
+    if (!by) return;
+    this.touched = true; this.scale(Math.exp(-by * (e.ctrlKey ? 0.01 : 0.0016)), Math.abs(by) < 40);
+  };
   private go(to: { az: number; tilt: number; zoom: number }) {
     this.touched = true;
     if (calm()) Object.assign(this, to); else this.goal = to;
-    this.hooks.face(to.az); this.draw();
+    this.draw();
   }
 
-  // 누르기와 끌기 -------------------------------------------------------------
+  // 누르기와 밀기 -------------------------------------------------------------
   private aimRay(x: number, y: number) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new Vector2(((x - b.x) / b.width) * 2 - 1, 1 - ((y - b.y) / b.height) * 2), this.camera); }
-  private hit(x: number, y: number): string | null {
-    for (const [id, el] of this.hooks.tags()) { if (el.dataset.hid) continue; const b = el.getBoundingClientRect(); if (x >= b.left - 6 && x <= b.right + 6 && y >= b.top - 6 && y <= b.bottom + 6) return id; }
+  /** 그 자리에 있는 살림. 안에서는 벽에 가린 것을 빼고, 바닥이면 걸어갈 자리를 준다. */
+  private hit(x: number, y: number): { id: string | null; at: Vector3 | null } {
     this.aimRay(x, y);
-    return this.ray.intersectObjects([this.things, this.people], true).find((h) => h.object.userData.id)?.object.userData.id ?? null;
+    const got = this.ray.intersectObjects(this.inside ? [this.things, this.shell] : [this.things, this.people], true).find((h) => this.inside || h.object.userData.id);
+    return { id: got?.object.userData.id ?? null, at: got?.point ?? null };
   }
-  private ground(x: number, y: number) { this.aimRay(x, y); return this.ray.ray.intersectPlane(new Plane(new Vector3(0, 1, 0), 0), new Vector3()); }
   private down = (e: PointerEvent) => {
     if (e.button !== 0) return;
     this.canvas.setPointerCapture(e.pointerId); this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (this.pointers.size > 1) { this.hold = null; this.press = null; return; }
+    if (this.pointers.size > 1) { this.press = null; return; }
     this.press = { x: e.clientX, y: e.clientY, far: false }; this.goal = null;
-    const id = this.hit(e.clientX, e.clientY), p = this.now?.placed.find((o) => o.id === id), at = this.ground(e.clientX, e.clientY);
-    // 손가락으로는 한 번 눌러 고른 뒤에 끌 수 있다
-    if (id && p && at && (e.pointerType === 'mouse' || this.now!.selected === id)) this.hold = { id, dx: p.rect.x - at.x, dz: p.rect.y - at.z };
   };
   private move = (e: PointerEvent) => {
     const was = this.pointers.get(e.pointerId);
-    if (!was) { if (e.pointerType === 'mouse') this.canvas.style.cursor = this.hit(e.clientX, e.clientY) ? 'move' : 'grab'; return; }
+    if (!was) {
+      if (e.pointerType === 'mouse') { const { id, at } = this.hit(e.clientX, e.clientY); this.canvas.style.cursor = (id && this.now?.openable.includes(id)) || (this.stand === 'walk' && at && at.y < 3) ? 'pointer' : 'grab'; }
+      return;
+    }
     const next = { x: e.clientX, y: e.clientY };
     if (this.pointers.size === 2) {
       const other = [...this.pointers].find(([id]) => id !== e.pointerId)![1], gap = (p: { x: number; y: number }) => Math.hypot(p.x - other.x, p.y - other.y);
       this.pointers.set(e.pointerId, next); this.touched = true; this.scale(gap(next) / Math.max(gap(was), 1), true); return;
     }
-    if (this.press && !this.press.far && Math.hypot(next.x - this.press.x, next.y - this.press.y) < 5) return;
-    if (this.press && !this.press.far) { this.press.far = true; if (this.hold && this.now!.selected !== this.hold.id) this.hooks.select(this.hold.id); }
-    this.pointers.set(e.pointerId, next);
-    if (this.hold) { const at = this.ground(next.x, next.y); if (at) this.hooks.move(this.hold.id, at.x + this.hold.dx, at.z + this.hold.dz); return; }
-    this.touched = true; this.canvas.style.cursor = e.pointerType === 'mouse' ? 'grabbing' : '';
-    this.az -= ((next.x - was.x) / this.w) * 200 * deg; this.tilt = Math.min(78 * deg, Math.max(14 * deg, this.tilt + ((next.y - was.y) / this.h) * 110 * deg)); this.draw();
+    if (this.press && !this.press.far && Math.hypot(next.x - this.press.x, next.y - this.press.y) < 6) return;
+    if (this.press) this.press.far = true;
+    this.pointers.set(e.pointerId, next); this.canvas.style.cursor = e.pointerType === 'mouse' ? 'grabbing' : '';
+    const dx = (next.x - was.x) / this.w, dy = (next.y - was.y) / this.h;
+    if (this.inside) { this.turning = false; this.turnEye(dx * this.eye.fov * this.camera.aspect * deg, dy * this.eye.fov * deg, true); return; }
+    this.touched = true; this.az -= dx * 200 * deg; this.tilt = hold(this.tilt + dy * 110 * deg, 14 * deg, 78 * deg); this.draw();
   };
   private up = (e: PointerEvent) => {
-    if (this.press && !this.press.far && this.pointers.size === 1) this.hooks.select(this.hit(e.clientX, e.clientY));
-    this.cancel(e); this.hooks.face(this.az);
+    if (this.press && !this.press.far && this.pointers.size === 1) {
+      const { id, at } = this.hit(e.clientX, e.clientY);
+      if (id && this.now!.openable.includes(id)) this.hooks.tap(id);
+      else if (this.stand === 'walk' && at) this.walkTo(at.x, at.z);
+    }
+    this.cancel(e);
   };
-  private cancel = (e: PointerEvent) => { this.pointers.delete(e.pointerId); this.hold = null; this.press = null; this.canvas.style.cursor = ''; };
+  private cancel = (e: PointerEvent) => { this.pointers.delete(e.pointerId); this.press = null; this.canvas.style.cursor = ''; };
 
   // 그리기 --------------------------------------------------------------------
   draw = () => { if (!this.frame && this.now) this.frame = requestAnimationFrame(this.tick); };
@@ -255,10 +332,17 @@ export class RoomScene {
       for (const p of ['az', 'tilt', 'zoom'] as const) { this[p] += (g[p] - this[p]) * k; if (Math.abs(g[p] - this[p]) > 0.002) near = false; }
       if (near) { Object.assign(this, g); this.goal = null; } else more = true;
     }
+    const to = this.inside ? 1 : 0;
+    if (this.mix !== to) { this.mix = calm() ? to : hold(this.mix + (to ? dt : -dt) / 900, 0, 1); more = true; }
+    if (this.mix) {
+      if (this.way.length) { this.stride(dt); more = true; }
+      const q = 1 - Math.exp(-dt / 90);
+      for (const p of ['x', 'y', 'z', 'yaw', 'pitch', 'fov'] as const) { const d = this.eyeTo[p] - this.eye[p]; if (Math.abs(d) < (p === 'yaw' || p === 'pitch' ? 0.001 : 0.1)) this.eye[p] = this.eyeTo[p]; else { this.eye[p] += d * q; more = true; } }
+    }
     this.aim();
     const { x, z } = this.camera.position;
     for (const w of this.walls) {
-      const { wall } = w, front = wall.down ? x > wall.x + wall.w / 2 : z > wall.y + wall.h / 2, high = front ? !wall.low : !wall.high, to = high ? 1 : 0;
+      const { wall } = w, front = wall.down ? x > wall.x + wall.w / 2 : z > wall.y + wall.h / 2, high = this.inside || (front ? !wall.low : !wall.high), to = high ? 1 : 0;
       if (w.up < 0 || calm()) w.up = to; else if (w.up !== to) { w.up += (to - w.up) * k; if (Math.abs(to - w.up) < 0.01) w.up = to; else more = true; }
       const c = this.now.ceiling, tall = (LOW + 5 + (c - LOW) * w.up) / (c + 5);
       w.body.visible = !(wall.door && w.up < 0.02); w.body.scale.y = tall; w.body.position.y = -5 + 5 * tall;
@@ -280,37 +364,31 @@ export class RoomScene {
     return this.now!.placed.map((p) => {
       const v = new Vector3(p.rect.x + p.rect.w / 2, this.top(p.id) + 3, p.rect.y + p.rect.h / 2);
       if (p.id === 'bed') { const s = 0.24, t = p.turn; v.x += t === 1 ? -p.rect.w * s : t === 3 ? p.rect.w * s : 0; v.z += t === 0 ? p.rect.h * s : t === 2 ? -p.rect.h * s : 0; v.y = bedTop(this.now!.items.find((i) => i.id === 'bed')?.h ?? 35, this.now!.mattress) + 4; }
-      const far = v.distanceTo(this.camera.position); v.project(this.camera);
-      return { id: p.id, x: ((v.x + 1) / 2) * this.w, y: ((1 - v.y) / 2) * this.h, far };
+      const behind = v.clone().sub(this.camera.position).dot(this.camera.getWorldDirection(new Vector3())) < 0;
+      v.project(this.camera);
+      return { id: p.id, x: ((behind ? -v.x : v.x) * 0.5 + 0.5) * this.w, y: ((1 - v.y) / 2) * this.h };
     });
   }
-  /** 이름표를 붙인다. 겹치면 위로 올리고, 그래도 겹치면 뒤의 것을 숨긴다. */
+  /** 문 단추를 살림 위에 맞춰 둔다. 보이지 않다가 키보드로 옮겨 오면 보인다. */
   private names() {
-    const tags = this.hooks.tags(), taken: { l: number; r: number; t: number; b: number }[] = [], sel = this.now!.selected;
-    for (const s of this.spots().sort((a, b) => (b.id === sel ? 1 : 0) - (a.id === sel ? 1 : 0) || a.far - b.far)) {
+    const tags = this.hooks.tags();
+    for (const s of this.spots()) {
       const el = tags.get(s.id);
       if (!el) continue;
-      const w = el.offsetWidth / 2, h = el.offsetHeight, x = Math.min(Math.max(s.x, w + 2), this.w - w - 2);
-      let at = { x, y: Math.max(s.y, h + 2) }, ok = false;
-      for (const [i, j] of [[0, 0], [0, -0.7], [0, -1.2], [0.8, 0], [-0.8, 0], [0.8, -0.8], [-0.8, -0.8], [0, 1], [0.8, 0.9], [-0.8, 0.9]]) {
-        const cx = Math.min(Math.max(x + i * w, w + 2), this.w - w - 2), cy = Math.min(Math.max(s.y + j * h, h + 2), this.h - 2), b = { l: cx - w, r: cx + w, t: cy - h, b: cy };
-        if (taken.some((o) => b.l < o.r + 1 && o.l < b.r + 1 && b.t < o.b + 1 && o.t < b.b + 1)) continue;
-        taken.push(b); at = { x: cx, y: cy }; ok = true; break;
-      }
-      el.style.transform = `translate(${at.x - w}px, ${at.y - h}px)`;
-      if (ok) delete el.dataset.hid; else el.dataset.hid = '1';
+      const w = el.offsetWidth / 2, h = el.offsetHeight;
+      el.style.transform = `translate(${hold(s.x, w + 2, this.w - w - 2) - w}px, ${hold(s.y, h + 2, this.h - 2) - h}px)`;
     }
     this.canvas.dataset.ready = '1';
   }
   /** 저장할 그림. 흰 바탕에 지금 보는 방향 그대로 */
   shot(): Shot {
-    const image = document.createElement('canvas'), tags = this.hooks.tags(), box = this.canvas.getBoundingClientRect();
+    const image = document.createElement('canvas');
     this.gl.setPixelRatio(Math.max(2, 1400 / this.w)); this.gl.setSize(this.w, this.h, false);
     const clearTo = this.gl.getClearColor(new Color()), alpha = this.gl.getClearAlpha();
     this.gl.setClearColor('#f1f3f6', 1); this.gl.render(this.scene, this.camera);
     image.width = this.canvas.width; image.height = this.canvas.height; image.getContext('2d')!.drawImage(this.canvas, 0, 0);
     this.gl.setClearColor(clearTo, alpha); this.size(this.w, this.h);
-    return { image, width: this.w, height: this.h, labels: [...tags].filter(([, el]) => !el.dataset.hid).map(([id, el]) => { const b = el.getBoundingClientRect(); return { id, x: b.x - box.x + b.width / 2, y: b.y - box.y + b.height / 2 }; }) };
+    return { image, width: this.w, height: this.h };
   }
   dispose() {
     cancelAnimationFrame(this.frame); this.now = null; this.off.abort(); this.kit.dispose(); this.roomKit.dispose(); clear(this.marks);

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { floorArea, KINDS, kindOf, solveHome } from '@/lib/home.ts';
+import { floorArea, isSplit, kindName, kindOf, solveHome } from '@/lib/home.ts';
 import type { Item } from '@/lib/layout.ts';
 import { savedRooms, type SavedRoom } from '@/lib/saved.ts';
 import type { Solved } from '@/lib/solve.ts';
@@ -50,7 +50,7 @@ export function Rooms({ rooms, itemsWith, known, now, label, onOpen }: Props) {
         : full ? `${rooms.length}곳 중 ${full}곳에 지금 고른 살림 ${n}개가 다 들어가요.` : `지금 고른 살림 ${n}개가 다 들어가는 방은 못 찾았어요.`} {rooms.length > 1 && '그림은 모두 같은 비율이에요.'}</p>
       <ul className="rooms">
         {rooms.map((r, i) => {
-          const s = results[i], used = s ? s.placed.reduce((a, p) => a + p.rect.w * p.rect.h, 0) / 1e4 : 0, { home } = r, main = home.spaces[0].room, kind = kindOf(home);
+          const s = results[i], used = s ? s.placed.reduce((a, p) => a + p.rect.w * p.rect.h, 0) / 1e4 : 0, { home } = r, main = home.spaces[0].room, kind = kindOf(home), split = isSplit(home), called = kindName(kind, split);
           return (
             <li key={r.id}>
               <div className="mini"><div style={{ width: `${((home.w + PAD * 2) / widest) * 100}%`, aspectRatio: `${home.w + PAD * 2} / ${home.h + PAD * 2}` }}>
@@ -59,8 +59,8 @@ export function Rooms({ rooms, itemsWith, known, now, label, onOpen }: Props) {
               <input value={r.name} maxLength={20} aria-label={`${i + 1}번째 방 이름`} onChange={(e) => change(r.id, e.target.value)} />
               <p><b>{!s ? '놓아 보는 중' : !s.left.length ? `${n}개 다 들어가요` : `${n}개 중 ${n - s.left.length}개`}</b></p>
               <p className="sub">{s && s.left.length > 0 && `${josa(list(s.left.map(label)), '이/가')} 남아요`}</p>
-              <p className="sub num">{kind === 1 ? `방 ${(main.w / 100).toFixed(1)}m x ${(main.h / 100).toFixed(1)}m` : `방 ${kind}개와 거실`}{s && <><br />남는 바닥 <Area v={Math.max(0, Math.round((floorArea(home) - used) * 10) / 10)} /></>}</p>
-              <p className="sub">{r.from ? `${KINDS[kind]} 계약 기록, ${manwon(r.from.deposit)}에 ${manwon(r.from.monthly)}` : `직접 잰 ${KINDS[kind]}`}</p>
+              <p className="sub num">{kind === 1 && !split ? `방 ${(main.w / 100).toFixed(1)}m x ${(main.h / 100).toFixed(1)}m` : split ? '방과 주방' : `방 ${kind}개와 거실`}{s && <><br />남는 바닥 <Area v={Math.max(0, Math.round((floorArea(home) - used) * 10) / 10)} /></>}</p>
+              <p className="sub">{r.from ? `${called} 계약 기록, ${manwon(r.from.deposit)}에 ${manwon(r.from.monthly)}` : `직접 잰 ${called}`}</p>
               <div className="room-keys">
                 <button type="button" className="dt-btn dt-btn--weak" disabled={now === r.id} onClick={() => onOpen(r)}>{now === r.id ? '보는 중' : '이 방 보기'}</button>
                 <button type="button" className="dt-btn dt-btn--ghost" aria-label={`${r.name} 지우기`} onClick={() => savedRooms.write(rooms.filter((x) => x.id !== r.id))}>지우기</button>

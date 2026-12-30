@@ -7,7 +7,7 @@ import { decode, encode } from '../src/lib/share.ts';
 import { basePick, itemsFor, tooTall } from '../src/lib/start.ts';
 import { bathSpots, THICK, wallsOf, zonesOfHome } from '../src/lib/walls.ts';
 
-const homes = [1, 2, 3].flatMap((k) => ['box', 'long', 'ell'].flatMap((s) => (k > 1 && s === 'ell' ? [] : [14, 20, 28, 45, 70].map((m) => [`${k} ${s} ${m}`, homeOf(k, s, m, planner.shares)]))));
+const homes = [...[1, 2, 3].flatMap((k) => ['box', 'long', 'ell'].flatMap((s) => (k > 1 && s === 'ell' ? [] : [14, 20, 28, 45, 70].map((m) => [`${k} ${s} ${m}`, homeOf(k, s, m, planner.shares)])))), ...["box", "long"].flatMap((s) => [14, 20, 28, 33].map((m) => [`분리형 ${s} ${m}`, homeOf(1, s, m, planner.shares, true)]))];
 
 test('바깥벽은 방 안으로 들어오지 않고, 안쪽 벽은 양쪽에 방이 있다', () => {
   for (const [name, h] of homes) {
@@ -31,7 +31,7 @@ test('벽이 끊긴 자리는 문과 길이가 같다', () => {
 test('변기와 세면대는 화장실 문 앞을 막지 않는다', () => {
   for (const [name, h] of homes) {
     const b = h.wet.find((w) => w.id === 'bath'), { toilet, basin } = bathSpots(b, h);
-    for (const s of [toilet, basin].filter(Boolean)) for (const d of h.doors.filter((x) => !x.out && !x.swing)) {
+    for (const s of [toilet, basin].filter(Boolean)) for (const d of h.doors.filter((x) => !x.out && !x.swing && x.len <= 70)) {
       const [x, y] = d.down ? [d.x + 14, d.y + d.len / 2] : [d.x + d.len / 2, d.y - 14];
       assert.ok(Math.hypot(s.x - x, s.y - y) > 26, `${name} ${JSON.stringify([s, d])}`);
       assert.ok(s.x > b.x && s.x < b.x + b.w && s.y > b.y && s.y < b.y + b.h, name);

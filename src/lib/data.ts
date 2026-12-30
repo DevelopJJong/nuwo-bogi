@@ -23,7 +23,7 @@ type Week = {
   checks: { id: string; q: string; needs: string[]; title: string; about: string; answers: number; said: number }[];
 };
 type Extra = { label: string; w: number; d: number; h: number; front: number };
-type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_cm: number; ceiling: number; mattress: number; plain_height: number; extras: Record<string, Extra>; fixtures: Record<FixKind, Extra>; homes: { [K in 1 | 2 | 3]: Shares[K] & { to_m2: number | null } } };
+type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_cm: number; ceiling: number; mattress: number; plain_height: number; extras: Record<string, Extra>; fixtures: Record<FixKind, Extra>; split: Shares['split']; homes: { [K in 1 | 2 | 3]: Shares[K] & { to_m2: number | null } } };
 type Rent = { months: string[]; deposits: number[]; rents: number[]; cells: Record<string, Record<string, Cell[]>>; lows: { deposit: number; cells: Record<string, (number | null)[]> } };
 
 const read = <T,>(...p: string[]) => JSON.parse(readFileSync(join(process.cwd(), 'data', ...p), 'utf8')) as T;
@@ -87,7 +87,7 @@ export function region(slug: string): RegionData {
 
 export const planner: PlannerData = {
   week: week.text, items, months: rent.months, deposits: rent.deposits, rents: rent.rents, bathKitchenEntry: rules.bathKitchenEntry_m2,
-  bedSide: rules.items.bed.side!, shares: rules.homes, limits: { 1: rules.homes[1].to_m2!, 2: rules.homes[2].to_m2! }, fixtures: rules.fixtures, ceiling: rules.ceiling, mattress: rules.mattress, plainHeight: rules.plain_height,
+  bedSide: rules.items.bed.side!, shares: { ...rules.homes, split: rules.split }, limits: { 1: rules.homes[1].to_m2!, 2: rules.homes[2].to_m2! }, fixtures: rules.fixtures, ceiling: rules.ceiling, mattress: rules.mattress, plainHeight: rules.plain_height,
   extras: Object.entries(rules.extras).map(([key, e]) => ({ key, label: e.label, place: { id: key, w: e.w, d: e.d, h: e.h, front: e.front } })),
   checks: week.checks.map(({ q, ...c }) => ({ ...c, url: week.items[q].url })),
   sidos: [...new Set(slugs.map((s) => week.regions[s].sido))].map((name) => ({ name, first: slugs.filter((s) => week.regions[s].sido === name).reduce((a, b) => (week.regions[b].contracts > week.regions[a].contracts ? b : a)) })),

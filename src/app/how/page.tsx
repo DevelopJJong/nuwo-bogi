@@ -38,6 +38,7 @@ export default function How() {
             <p>계약 기록에는 방 개수가 없어요. 그래서 전용면적 <Area v={rules.homes[1].to_m2!} />까지를 원룸, <Area v={rules.homes[2].to_m2!} />까지를 투룸, 그보다 크면 쓰리룸으로 봐요. 넓은 원룸이나 작은 쓰리룸은 다르게 나뉠 수 있어요.</p>
             <p>전용면적에는 화장실과 주방도 들어가요. 원룸은 화장실 <Area v={rules.homes[1].bath} />, 싱크대 <Area v={rules.homes[1].sink!} />, 현관 <Area v={rules.homes[1].entry!} j="를" /> 더한 <Area v={B} j="를" /> 화장실, 주방, 현관으로 그리고, 남은 넓이를 살림 놓을 방으로 그려요. <Area v={B} j="는" /> 어림한 값이에요.</p>
             <p>투룸과 쓰리룸은 화장실 <Area v={rules.homes[2].bath} />와 <Area v={rules.homes[3].bath} j="를" /> 빼고, 남은 넓이를 방 두세 개와 거실 겸 주방으로 나눠요. 거실 벽에 길이 {rules.homes[2].sink_cm}cm, {rules.homes[3].sink_cm}cm 싱크대를 놓고 그 앞 {rules.fixtures.sink.front}cm를 비워요.</p>
+            <p>분리형 원룸은 방과 주방 사이에 문이 있는 원룸이에요. 계약 기록에는 분리형인지 적혀 있지 않아서 같은 원룸 계약의 크기를 써요. 주방은 전용면적의 {rules.split.part * 100}%, 적어도 <Area v={rules.split.least} j="로" /> 어림하고, 냉장고와 세탁건조기를 주방에 먼저 놓아 봐요.</p>
             <p>계약 기록에는 방 모양도 없어요. 네모, 길쭉, ㄱ자는 고른 대로 같은 넓이로 그린 것이고 실제 도면이 아니에요. 방마다 문은 왼쪽 아래 구석에 있다고 봐요. 방, 거실, 화장실, 싱크대 크기는 직접 잰 값으로 바꿀 수 있어요.</p>
           </section>
 
@@ -56,6 +57,7 @@ export default function How() {
           <section className="block" aria-labelledby="height">
             <h2 id="height">3D와 높이</h2>
             <p>3D 그림은 위에서 본 그림과 같은 자리에 제품 높이를 더해 세운 것이에요. 가로, 깊이, 높이는 제조사나 판매처가 적은 값이고, 색과 생김새는 실제 제품과 달라요.</p>
+            <p>살림은 위에서 본 그림에서 놓고, 3D에서는 놓은 그대로 체험해요. 밖에서 돌려 보거나, 넣은 키의 눈높이로 안을 걷거나, 침대에 누워 볼 수 있어요. 걸을 때는 살림과 벽을 지나가지 못하고, 몸이 지날 폭이 없으면 그 앞에서 멈춰요.</p>
             <p>천장 높이는 계약 기록에 없어서 {rules.ceiling}cm로 그려요. 재 본 높이를 넣으면 그 높이로 바꾸고, 천장보다 높은 살림이 있으면 알려요. 매트리스는 침대 크기표에 없어서 두께 {rules.mattress}cm로 그려요. 싱크대는 높이 {rules.fixtures.sink.h}cm예요.</p>
             <p>높이를 확인하지 못한 제품은 어림한 높이로 그리고 그림 아래에 적어요.</p>
           </section>

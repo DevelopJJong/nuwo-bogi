@@ -37,8 +37,8 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
       const { home, placed, m2 } = view, many = home.spaces.length > 1, at = svg?.viewBox.baseVal;
       const inside = (x: number, y: number) => !!at && x > at.x && y > at.y && x < at.x + at.width && y < at.y + at.height; // 한 방만 크게 보고 있을 때
       const blob = await picture(solid ?? svg!, {
-        title, lines: [about, `${many ? `방 ${home.spaces.length - 1}개와 거실` : `가로 ${(home.spaces[0].room.w / 100).toFixed(1)}m, 세로 ${(home.spaces[0].room.h / 100).toFixed(1)}m`}, 살림 놓을 바닥 ${areaText(m2, unitStore.read())}`],
-        labels: solid ? solid.labels.map((l) => ({ text: [`${label(l.id)} ${view.items.find((i) => i.id === l.id)?.h ?? ''}`.trim()], x: l.x, y: l.y })) : [
+        title, lines: [about, `${many ? home.spaces.length === 2 ? '방과 주방' : `방 ${home.spaces.length - 1}개와 거실` : `가로 ${(home.spaces[0].room.w / 100).toFixed(1)}m, 세로 ${(home.spaces[0].room.h / 100).toFixed(1)}m`}, 살림 놓을 바닥 ${areaText(m2, unitStore.read())}`],
+        labels: solid ? [] : [
           ...tagsOf(home, placed).map((t) => ({ text: [t.name], x: t.x, y: t.y })),
           ...placed.map((p) => ({ text: label(p.id) === '세탁건조기' ? ['세탁', '건조기'] : [label(p.id)], x: p.rect.x + p.rect.w / 2, y: p.rect.y + (p.id === 'bed' ? p.rect.h - 16 : p.rect.h / 2) })),
         ].filter((l) => inside(l.x, l.y)).map((l) => ({ ...l, x: l.x - at!.x, y: l.y - at!.y })),

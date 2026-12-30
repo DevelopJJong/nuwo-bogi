@@ -34,7 +34,7 @@ const GENRANK = {
   'category-questions': '/categories/services-realestate-agents/questions?language=ko&region_id=seoul-gwanak&limit=20',
   'question-refrigerator': '/questions/home-appliances-major-best-refrigerator/results?language=ko',
   'question-regional': '/questions/services-realestate-agents--seoul-gwanak/results?language=ko',
-  // 질문 하나마다 1회씩 차감된다. 지시서의 질문 14개 = 14회.
+  // 질문 하나마다 1회씩 차감된다. 질문 14개 = 14회.
   'questions-national': `/questions/results?language=ko&slugs=${NATIONAL.join(',')}`,
 };
 

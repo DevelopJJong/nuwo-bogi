@@ -35,7 +35,17 @@ export function judge(room: Room, placed: Placed[], items: Item[]): Issue[] {
     const by = placed.filter((o) => !bumps.has(o.id) && hit(z, o.rect)).map((o) => o.id);
     if (by.length) out.push({ kind: 'front', ids: [f.id, ...by] });
   }
-  if (!out.length) for (const id of unreached(room, [...zoned.map(({ p, zones }) => ({ ...p, zones })), ...fixed], RULES)) out.push({ kind: 'path', ids: [id] });
+  const lost = (list: typeof zoned) => unreached(room, [...list.map(({ p, zones }) => ({ ...p, zones })), ...fixed], RULES);
+  if (!out.length) {
+    let now = lost(zoned);
+    // 침대는 두 옆면이 다 비었으면 걸어갈 수 있는 쪽을 쓴다
+    for (const z of zoned) if (z.it.side && now.includes(z.p.id)) {
+      const other = sideZones(z.it, z.p.rect, z.p.turn).filter((s) => inside(s, room) && !every.some((o) => o.id !== z.p.id && hit(s, o.rect)));
+      const f = frontZone(z.it, z.p.rect, z.p.turn);
+      for (const s of other) { const next = lost(zoned.map((o) => (o === z ? { ...o, zones: f ? [f, s] : [s] } : o))); if (next.length < now.length) { now = next; break; } }
+    }
+    for (const id of now) out.push({ kind: 'path', ids: [id] });
+  }
   return out;
 }
 
