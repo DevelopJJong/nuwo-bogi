@@ -4,6 +4,7 @@
 import { mkdir, writeFile, stat } from 'node:fs/promises';
 import { REGIONS } from './lib/regions.mjs';
 import { pool, sleep } from './lib/pool.mjs';
+import { packContracts } from './lib/contracts.mjs';
 
 const KEY = process.env.DATA_GO_KR_KEY;
 if (!KEY) { console.error('DATA_GO_KR_KEY가 없어요. .env.local에 넣어 주세요.'); process.exit(1); }
@@ -77,4 +78,5 @@ let count = 0; const failed = [];
 // 초당 요청 수 제한이 있어 세 개씩, 조금 쉬어 가며 부른다.
 await pool(jobs, 3, async (j) => { try { count += await collect(j); } catch (e) { failed.push(e.message); } await sleep(150); });
 console.log(`${months.at(-1)}~${months[0]} | 요청 묶음 ${jobs.length}개, 계약 ${count}건, 실패 ${failed.length}개`);
-if (failed.length) { console.error(failed.slice(0, 10).join('\n')); process.exitCode = 1; }
+// 모두 받았을 때만 계약 목록을 바꾼다. 하나라도 빠지면 전에 만든 목록이 그대로 남는다.
+if (failed.length) { console.error(failed.slice(0, 10).join('\n')); process.exitCode = 1; } else await packContracts(OUT, months);

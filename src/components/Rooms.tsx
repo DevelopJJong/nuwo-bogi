@@ -33,11 +33,11 @@ function useResults(rooms: SavedRoom[], sets: Item[][], known: View | null) {
 }
 
 /** itemsWith: 지금 고른 살림에 그 집의 붙박이를 더한 것 */
-type Props = { rooms: SavedRoom[]; itemsWith: (fixed: Fix[]) => Item[]; known: View | null; now: string | null; label: (id: string) => string; onOpen: (r: SavedRoom) => void };
+type Props = { rooms: SavedRoom[]; itemsWith: (r: { fixed: Fix[]; built?: boolean }) => Item[]; known: View | null; now: string | null; label: (id: string) => string; onOpen: (r: SavedRoom) => void };
 export function Rooms({ rooms, itemsWith, known, now, label, onOpen }: Props) {
-  const sets = rooms.map((r) => itemsWith(r.fixed)), results = useResults(rooms, sets, known);
+  const sets = rooms.map((r) => itemsWith(r)), results = useResults(rooms, sets, known);
   if (!rooms.length) return null;
-  const widest = Math.max(...rooms.map((r) => r.home.w)) + PAD * 2, n = itemsWith([]).length;
+  const widest = Math.max(...rooms.map((r) => r.home.w)) + PAD * 2, n = itemsWith({ fixed: [] }).length;
   const full = results.filter((r) => r && !r.left.length).length, done = results.every(Boolean);
   const change = (id: string, name: string) => savedRooms.write(rooms.map((r) => (r.id === id ? { ...r, name } : r)));
   return (
@@ -46,18 +46,18 @@ export function Rooms({ rooms, itemsWith, known, now, label, onOpen }: Props) {
       <p className="lead" role="status">{rooms.length < 2 ? '다른 방도 담으면 나란히 볼 수 있어요.'
         : !n ? '방에 놓을 살림을 켜면 비교할 수 있어요.'
         : !done ? '방마다 살림을 놓아 보고 있어요.'
-        : full === rooms.length ? `${rooms.length}곳 모두 지금 고른 살림 ${n}개가 다 들어가요.`
-        : full ? `${rooms.length}곳 중 ${full}곳에 지금 고른 살림 ${n}개가 다 들어가요.` : `지금 고른 살림 ${n}개가 다 들어가는 방은 못 찾았어요.`} {rooms.length > 1 && '그림은 모두 같은 비율이에요.'}</p>
+        : full === rooms.length ? `${rooms.length}곳 모두 지금 고른 살림이 다 들어가요.`
+        : full ? `${rooms.length}곳 중 ${full}곳에 지금 고른 살림이 다 들어가요.` : `지금 고른 살림이 다 들어가는 방은 못 찾았어요.`} {rooms.length > 1 && '그림은 모두 같은 비율이에요.'}</p>
       <ul className="rooms">
         {rooms.map((r, i) => {
-          const s = results[i], used = s ? s.placed.reduce((a, p) => a + p.rect.w * p.rect.h, 0) / 1e4 : 0, { home } = r, main = home.spaces[0].room, kind = kindOf(home), split = isSplit(home), called = kindName(kind, split);
+          const s = results[i], mine = sets[i].filter((x) => !x.pin).length, used = s ? s.placed.reduce((a, p) => a + p.rect.w * p.rect.h, 0) / 1e4 : 0, { home } = r, main = home.spaces[0].room, kind = kindOf(home), split = isSplit(home), called = kindName(kind, split);
           return (
             <li key={r.id}>
               <div className="mini"><div style={{ width: `${((home.w + PAD * 2) / widest) * 100}%`, aspectRatio: `${home.w + PAD * 2} / ${home.h + PAD * 2}` }}>
                 <Drawing home={home} placed={s?.placed ?? []} items={sets[i]} zones={{}} bad={[]} blocked={[]} lie={null} />
               </div></div>
               <input value={r.name} maxLength={20} aria-label={`${i + 1}번째 방 이름`} onChange={(e) => change(r.id, e.target.value)} />
-              <p><b>{!s ? '놓아 보는 중' : !s.left.length ? `${n}개 다 들어가요` : `${n}개 중 ${n - s.left.length}개`}</b></p>
+              <p><b>{!s ? '놓아 보는 중' : !s.left.length ? `${mine}개 다 들어가요` : `${mine}개 중 ${mine - s.left.length}개`}</b></p>
               <p className="sub">{s && s.left.length > 0 && `${josa(list(s.left.map(label)), '이/가')} 남아요`}</p>
               <p className="sub num">{kind === 1 && !split ? `방 ${(main.w / 100).toFixed(1)}m x ${(main.h / 100).toFixed(1)}m` : split ? '방과 주방' : `방 ${kind}개와 거실`}{s && <><br />남는 바닥 <Area v={Math.max(0, Math.round((floorArea(home) - used) * 10) / 10)} /></>}</p>
               <p className="sub">{r.from ? `${called} 계약 기록, ${manwon(r.from.deposit)}에 ${manwon(r.from.monthly)}` : `직접 잰 ${called}`}</p>

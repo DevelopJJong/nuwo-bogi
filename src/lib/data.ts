@@ -23,7 +23,7 @@ type Week = {
   checks: { id: string; q: string; needs: string[]; title: string; about: string; answers: number; said: number }[];
 };
 type Extra = { label: string; w: number; d: number; h: number; front: number };
-type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_cm: number; ceiling: number; mattress: number; plain_height: number; extras: Record<string, Extra>; fixtures: Record<FixKind, Extra>; split: Shares['split']; homes: { [K in 1 | 2 | 3]: Shares[K] & { to_m2: number | null } } };
+type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_cm: number; ceiling: number; mattress: number; plain_height: number; extras: Record<string, Extra>; fixtures: Record<FixKind, Extra>; balcony: { deep: number }; built: { counter: number; w: number; d: number; h: number; source: string }; split: Shares['split']; split_plans: [string, number, number | null, number, number][]; homes: { [K in 1 | 2 | 3]: Shares[K] & { to_m2: number | null } } };
 type Rent = { months: string[]; deposits: number[]; rents: number[]; cells: Record<string, Record<string, Cell[]>>; lows: { deposit: number; cells: Record<string, (number | null)[]> } };
 
 const read = <T,>(...p: string[]) => JSON.parse(readFileSync(join(process.cwd(), 'data', ...p), 'utf8')) as T;
@@ -50,6 +50,8 @@ export type PlannerData = {
   /** first: 시도를 바꿨을 때 처음 보여 줄 곳(계약이 가장 많은 곳) */
   sidos: { name: string; first: string }[]; regions: { slug: string; sido: string; gu: string; alias: string | null; name: string }[]; deposits: number[]; rents: number[]; months: string[]; bathKitchenEntry: number;
   bedSide: number; shares: Shares; limits: { 1: number; 2: number }; fixtures: Record<FixKind, Extra>;
+  /** balcony: 베란다의 처음 깊이. built: 세탁기가 든 싱크대의 가로와 그 세탁기 크기 */
+  balcony: { deep: number }; built: { counter: number; w: number; d: number; h: number };
   /** 높이(cm). ceiling: 처음 천장, mattress: 침대 위에 그리는 매트리스, plainHeight: 이름만 아는 살림 */
   ceiling: number; mattress: number; plainHeight: number;
 };
@@ -80,14 +82,14 @@ export function region(slug: string): RegionData {
     slug, name: g.name, wide: g.wide, page: hasPage(slug), cells: rent.cells[slug],
     picks: Object.keys(PICKS).filter((k) => picks[k]).map((k) => {
       const p = picks[k];
-      return { key: k, label: PICKS[k], provisional: p.provisional, url: p.categoryUrl, answers: p.answers, top: p.top.map((t) => ({ rank: t.rank, name: t.name, mentions: t.mentions })) };
+      return { key: k, label: PICKS[k], provisional: p.provisional, url: p.categoryUrl, answers: p.answers, top: p.top.map((t) => ({ rank: t.rank, name: t.name.replace(/\s*[·—]\s*/g, ' '), mentions: t.mentions })) };
     }),
   };
 }
 
 export const planner: PlannerData = {
   week: week.text, items, months: rent.months, deposits: rent.deposits, rents: rent.rents, bathKitchenEntry: rules.bathKitchenEntry_m2,
-  bedSide: rules.items.bed.side!, shares: { ...rules.homes, split: rules.split }, limits: { 1: rules.homes[1].to_m2!, 2: rules.homes[2].to_m2! }, fixtures: rules.fixtures, ceiling: rules.ceiling, mattress: rules.mattress, plainHeight: rules.plain_height,
+  bedSide: rules.items.bed.side!, shares: { ...rules.homes, split: rules.split }, limits: { 1: rules.homes[1].to_m2!, 2: rules.homes[2].to_m2! }, fixtures: rules.fixtures, balcony: rules.balcony, built: rules.built, ceiling: rules.ceiling, mattress: rules.mattress, plainHeight: rules.plain_height,
   extras: Object.entries(rules.extras).map(([key, e]) => ({ key, label: e.label, place: { id: key, w: e.w, d: e.d, h: e.h, front: e.front } })),
   checks: week.checks.map(({ q, ...c }) => ({ ...c, url: week.items[q].url })),
   sidos: [...new Set(slugs.map((s) => week.regions[s].sido))].map((name) => ({ name, first: slugs.filter((s) => week.regions[s].sido === name).reduce((a, b) => (week.regions[b].contracts > week.regions[a].contracts ? b : a)) })),

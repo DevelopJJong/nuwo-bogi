@@ -8,21 +8,26 @@ export const KINDS = { 1: '원룸', 2: '투룸', 3: '쓰리룸' } as const;
 export type Kind = keyof typeof KINDS;
 export const SPLIT = '분리형 원룸';
 export const kindName = (kind: Kind, split?: boolean) => (split ? SPLIT : KINDS[kind]);
-export type SpaceId = 'r1' | 'r2' | 'r3' | 'living';
+export type SpaceId = 'r1' | 'r2' | 'r3' | 'living' | 'balcony';
 /** 살림을 놓는 곳 */
 export type Space = { id: SpaceId; name: string; x: number; y: number; room: Room };
 /** 살림을 놓지 않고 그리기만 하는 곳 */
 export type Wet = Rect & { id: 'bath' | 'kitchen' | 'entry'; name: string };
-/** 벽이 끊긴 곳. down이면 세로로 난 문. swing이면 문짝이 열리는 자리도 그린다. out이면 현관문 */
-export type Door = { x: number; y: number; len: number; down?: boolean; swing?: boolean; out?: boolean };
-export type Home = { w: number; h: number; spaces: Space[]; wet: Wet[]; counter: Rect | null; doors: Door[] };
+/** 벽이 끊긴 곳. down이면 세로로 난 문. swing이면 문짝이 열리는 자리도 그린다. out이면 현관문, glass면 베란다로 나가는 미닫이 유리문 */
+export type Door = { x: number; y: number; len: number; down?: boolean; swing?: boolean; out?: boolean; glass?: boolean };
+/** built: 싱크대 아래에 세탁기가 들어 있는지 */
+export type Home = { w: number; h: number; spaces: Space[]; wet: Wet[]; counter: Rect | null; doors: Door[]; built?: boolean };
+/** 계약 기록에 없어 사용자가 고르는 것. balcony: 베란다 깊이(cm), 0이면 없음. built: 세탁기가 든 싱크대의 가로(cm), 0이면 없음 */
+export type Extra = { balcony: number; built: number };
+const NONE: Extra = { balcony: 0, built: 0 };
 
 export type Dim = { w: number; h: number };
 /** 집을 이루는 치수(cm). 원룸에서는 living을 쓰지 않고, 분리형 원룸에서는 living이 주방이다. sink: 싱크대 가로 */
 export type Dims = { rooms: Dim[]; living: Dim; bath: Dim; sink: number };
 /** 어림한 몫(㎡). data/assumptions.json의 homes */
-export type Shares = { 1: { bath: number; sink: number; entry: number }; 2: { bath: number; sink_cm: number }; 3: { bath: number; sink_cm: number }; split: { part: number; least: number; sink_cm: number } };
+export type Shares = { 1: { bath: number; sink: number; entry: number }; 2: { bath: number; sink_cm: number }; 3: { bath: number; sink_cm: number }; split: { part: number; least: number; bath: number; bath_h: number; sink_cm: number } };
 
+const GLASS = 160, LEAST_BATH = 110; // 베란다 유리문 폭, 줄여도 남길 화장실 폭
 const DOOR = 80, BATH_DOOR = 70, COUNTER = 60, STAND = 60; // STAND는 data/assumptions.json의 fixtures.sink.front와 같다
 const side = (room: Room, area: number) => (Math.abs(area / room.w - 145) <= Math.abs(area / room.h - 145) ? 'below' : 'left');
 
@@ -65,9 +70,10 @@ function flat({ rooms, living, bath, sink }: Dims): Home {
 /** 전용면적(㎡)을 나눠 그린 치수. 실제 도면이 아니라 넓이만 맞춘 어림이다. */
 export function dimsOf(kind: Kind, shape: Shape, m2: number, shares: Shares, split = false): Dims {
   if (kind === 1 && split) {
-    const { part, least, sink_cm } = shares.split, wet = shares[1].bath + Math.max(least, m2 * part), w = Math.round(Math.sqrt((m2 * 1e4) / (shape === 'long' ? 1.9 : 1.45)));
-    const low = Math.round((wet * 1e4) / w), bath = Math.round((shares[1].bath * 1e4) / low);
-    return { rooms: [{ w, h: Math.round((m2 * 1e4) / w) - low }], living: { w: w - bath, h: low }, bath: { w: bath, h: low }, sink: sink_cm };
+    // 욕실은 집이 커져도 거의 그대로라 크기를 정해 두고, 나머지 폭을 주방이 쓴다
+    const { part, least, bath, bath_h, sink_cm } = shares.split, kitchen = Math.max(least, m2 * part), w = Math.round(Math.sqrt((m2 * 1e4) / (shape === 'long' ? 1.9 : 1.45)));
+    const b = Math.round((bath * 1e4) / bath_h), k = w - b;
+    return { rooms: [{ w, h: Math.round(((m2 - bath - kitchen) * 1e4) / w) }], living: { w: k, h: Math.round((kitchen * 1e4) / k) }, bath: { w: b, h: bath_h }, sink: sink_cm };
   }
   if (kind === 1) {
     const s = shares[1], room = roomOf(shape === 'ell' ? 'box' : shape, m2 - s.bath - s.sink - s.entry), wet = wetOf(room, s);
@@ -79,29 +85,44 @@ export function dimsOf(kind: Kind, shape: Shape, m2: number, shares: Shares, spl
   return { rooms: parts.map((p) => ({ w: Math.round(w * p), h: up })), living: { w: Math.round(w - bath), h: low }, bath: { w: bath, h: low }, sink: shares[kind].sink_cm };
 }
 const total = (s: Shares[1]) => (s.bath + s.sink + s.entry) * 1e4;
-function wetOf(room: Room, s: Shares[1]) {
+/** built면 화장실을 조금 줄여서 세탁기가 든 싱크대가 들어갈 길이를 만든다. */
+function wetOf(room: Room, s: Shares[1], built = 0) {
   const deep = Math.round(total(s) / (side(room, total(s)) === 'below' ? room.w : room.h)), part = (m2: number) => Math.round((m2 * 1e4) / deep);
-  const all = side(room, total(s)) === 'below' ? room.w : room.h, bath = part(s.bath), kitchen = part(s.sink);
-  return { deep, bath, kitchen, entry: all - bath - kitchen };
+  const all = side(room, total(s)) === 'below' ? room.w : room.h, entry = all - part(s.bath) - part(s.sink), bath = Math.min(part(s.bath), Math.max(LEAST_BATH, all - (built ? built + DOOR : 0))), kitchen = all - bath - entry;
+  return { deep, bath, kitchen, entry };
 }
 
 /** 계약 기록으로 구한 전용면적을 집으로 그린다. */
-export function homeOf(kind: Kind, shape: Shape, m2: number, shares: Shares, split = false): Home {
-  if (kind !== 1 || split) return flat(dimsOf(kind, shape, m2, shares, split));
+export function homeOf(kind: Kind, shape: Shape, m2: number, shares: Shares, split = false, { balcony, built } = NONE): Home {
+  if (kind !== 1 || split) { const d = dimsOf(kind, shape, m2, shares, split); return dress(flat({ ...d, sink: Math.max(d.sink, built) }), balcony, built); }
   const s = shares[1], main = roomOf(shape, Math.round((m2 - s.bath - s.sink - s.entry) * 10) / 10);
-  return studio(main, wetOf(main, s), side(main, total(s)), 90);
+  return dress(studio(main, wetOf(main, s, built), side(main, total(s)), Math.max(90, built)), balcony, built);
 }
 /** 줄자로 잰 치수를 집으로 그린다. */
-export function homeFrom(d: Dims, split = false): Home {
-  if (d.rooms.length > 1 || split) return flat(d);
+export function homeFrom(d: Dims, split = false, { balcony, built } = NONE): Home {
+  if (d.rooms.length > 1 || split) return dress(flat(d), balcony, built);
   const main: Room = { ...d.rooms[0] }, at = side(main, d.bath.w * d.bath.h + 2.3e4), [bath, deep] = at === 'below' ? [d.bath.w, d.bath.h] : [d.bath.h, d.bath.w];
   const rest = Math.max(170, (at === 'below' ? main.w : main.h) - bath), entry = Math.max(DOOR, Math.round(rest * 0.45));
-  return studio(main, { deep: Math.max(deep, 100), bath, entry, kitchen: rest - entry }, at, d.sink);
+  return dress(studio(main, { deep: Math.max(deep, 100), bath, entry, kitchen: rest - entry }, at, d.sink), balcony, built);
 }
-export const kindOf = (h: Home) => Math.max(1, h.spaces.length - 1) as Kind;
-export const isSplit = (h: Home) => h.spaces.length === 2;
+/** 싱크대에 세탁기를 넣고, 방 1의 위쪽 벽 너머에 베란다를 붙인다. 베란다는 전용면적에 들지 않아 방 크기는 그대로다. */
+function dress(home: Home, deep: number, built: number): Home {
+  const h: Home = built && home.counter ? { ...home, built: true } : home;
+  if (!deep) return h;
+  const r1 = h.spaces[0], w = r1.room.w - (r1.room.notch?.w ?? 0), up = Math.max(0, deep - r1.y), y = r1.y + up, down = <T extends { y: number }>(o: T): T => ({ ...o, y: o.y + up });
+  const gate: Placed = { id: 'to-balcony', turn: 0, rect: { x: 0, y: 0, w: DOOR, h: 0 }, zones: [{ x: 0, y: 0, w: DOOR, h: 50 }] };
+  const spaces = h.spaces.map((s) => down(s === r1 ? { ...s, room: { ...s.room, fixed: [...(s.room.fixed ?? []), gate] } } : s));
+  return {
+    ...h, h: h.h + up, counter: h.counter && down(h.counter), wet: h.wet.map(down), doors: [...h.doors.map(down), { x: r1.x, y, len: Math.min(GLASS, w - 10), glass: true }],
+    spaces: [...spaces, { id: 'balcony', name: '베란다', x: r1.x, y: y - deep, room: { w, h: deep } }],
+  };
+}
+/** 베란다를 뺀 방들 */
+export const roomsOf = (h: Home) => h.spaces.filter((s) => s.id !== 'balcony');
+export const kindOf = (h: Home) => Math.max(1, roomsOf(h).length - 1) as Kind;
+export const isSplit = (h: Home) => roomsOf(h).length === 2;
 /** 살림을 놓을 수 있는 바닥(㎡) */
-export const floorArea = (h: Home) => Math.round(h.spaces.reduce((s, x) => s + spaceArea(x), 0) * 10) / 10;
+export const floorArea = (h: Home) => Math.round(roomsOf(h).reduce((s, x) => s + spaceArea(x), 0) * 10) / 10;
 export const spaceArea = (s: Space) => area(s.room) - (s.room.fixed ?? []).reduce((a, p) => a + p.rect.w * p.rect.h, 0) / 1e4;
 
 // 자리 찾기 ----------------------------------------------------------------
@@ -123,14 +144,15 @@ export function fitIn(p: Placed, home: Home): Placed {
 
 /** 방이 여럿일 때 먼저 놓아 볼 곳. 앞에서부터 자리가 없으면 다음 곳을 본다. */
 const WANT: Record<string, SpaceId[]> = {
-  bed: ['r1', 'r2', 'r3'], wardrobe: ['r2', 'r1', 'r3'], desk: ['r3', 'r2', 'r1'], fridge: ['living'], washer: ['living', 'r2'], sofa: ['living'], tv: ['living', 'r1'],
-  table: ['living'], micro: ['living'], shelf: ['r3', 'r2'], rack: ['living', 'r3', 'r2'],
+  bed: ['r1', 'r2', 'r3'], wardrobe: ['r2', 'r1', 'r3'], desk: ['r3', 'r2', 'r1'], fridge: ['living'], washer: ['balcony', 'living', 'r2'], sofa: ['living'], tv: ['living', 'r1'],
+  table: ['living'], micro: ['living'], shelf: ['r3', 'r2'], rack: ['balcony', 'living', 'r3', 'r2'],
 };
 const IN_KITCHEN = ['fridge', 'washer', 'micro'];
 const wants = (id: string, home: Home): SpaceId[] => {
   const have = home.spaces.map((s) => s.id);
   // 분리형 원룸의 주방에는 주방에서 쓰는 것만 먼저 놓아 본다
-  if (isSplit(home)) return IN_KITCHEN.includes(id) ? ['living', 'r1'] : ['r1', 'living'];
+  const out: SpaceId[] = have.includes('balcony') && WANT[id]?.[0] === 'balcony' ? ['balcony'] : [];
+  if (isSplit(home)) return [...out, ...(IN_KITCHEN.includes(id) ? ['living', 'r1'] : ['r1', 'living']) as SpaceId[]];
   return [...new Set([...(WANT[id] ?? ['living']), 'living', 'r3', 'r2', 'r1'] as SpaceId[])].filter((s) => have.includes(s));
 };
 const MORE = 1500; // 다른 방에 옮겨 볼 때 보는 배치 수
@@ -181,7 +203,7 @@ export function zonesHome(home: Home, placed: Placed[], items: Item[]): Record<s
   }));
 }
 export function floorSpotHome(home: Home, placed: Placed[], tall: number): Rect | null {
-  for (const s of home.spaces) { const r = floorSpot(s.room, inSpace(home, s, placed), tall); if (r) return shift(r, s.x, s.y); }
+  for (const s of roomsOf(home)) { const r = floorSpot(s.room, inSpace(home, s, placed), tall); if (r) return shift(r, s.x, s.y); }
   return null;
 }
 /** 겹친 곳을 칠할 때 쓰는, 살림이나 싱크대의 자리 */
@@ -212,7 +234,7 @@ export type Tag = { id: string; name: string; x: number; y: number };
 /** 방 이름을 적을 자리. 살림에 가리지 않는 바닥을 고르고, 없으면 적지 않는다. */
 export function tagsOf(home: Home, placed: Placed[]): Tag[] {
   const wet = home.wet.map((w) => ({ id: w.id, name: w.name, x: w.x + w.w / 2, y: w.id === 'kitchen' ? w.y + w.h * 0.28 : w.y + w.h / 2 }));
-  if (home.spaces.length === 1) return wet;
+  if (roomsOf(home).length === 1) return [...wet, ...home.spaces.slice(1).map((s) => ({ id: s.id, name: s.name, x: s.x + s.room.w / 2, y: s.y + s.room.h * 0.22 }))];
   const taken = [...placed.map((p) => p.rect), ...(home.counter ? [home.counter] : [])];
   return [...wet, ...home.spaces.flatMap((s) => {
     const w = home.w * (s.id === 'living' ? 0.2 : 0.09), h = home.w * 0.045; // 휴대폰에서 글자가 차지하는 크기

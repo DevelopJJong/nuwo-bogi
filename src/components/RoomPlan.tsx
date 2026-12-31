@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
-import { rectOf, spaceOf, tagsOf, type Home, type SpaceId } from '@/lib/home.ts';
+import { isSplit, rectOf, roomsOf, spaceOf, tagsOf, type Home, type SpaceId } from '@/lib/home.ts';
 import type { Opened } from '@/lib/doors.ts';
 import type { Issue } from '@/lib/judge.ts';
 import type { Item, Placed, Rect } from '@/lib/layout.ts';
-import type { Shot } from '@/three/scene.ts';
+import type { Shot, Stand } from '@/three/scene.ts';
 import { Alone, Drawing, PAD } from './Drawing.tsx';
 import { Room3D } from './Room3D.tsx';
 
@@ -13,8 +13,8 @@ type Props = {
   label: (id: string) => string; selected: string | null; lie: { tall: number; on: 'bed' } | { tall: number; on: Rect } | null;
   onSelect: (id: string | null) => void; onMove: (id: string, x: number, y: number) => void; onTurn: (id: string) => void; onRemove: (id: string) => void; onBring: (id: string) => void; busy: boolean; children: ReactNode; after?: ReactNode;
   doors: Record<string, Opened[]>; // 열어 둔 문
-  /** solid: 3D로 볼 때 쓰는 높이와 받을 곳 */
-  solid: { ceiling: number; mattress: number; sink: number; shot: RefObject<(() => Shot) | null>; openable: string[]; tall: number; onDoor: (id: string) => void } | null; onMode: (to3d: boolean) => void;
+  /** solid: 3D로 볼 때 쓰는 높이와 받을 곳. first는 처음 열 때의 체험 방법 */
+  solid: { first: Stand; ceiling: number; mattress: number; sink: number; shot: RefObject<(() => Shot) | null>; openable: string[]; tall: number; onDoor: (id: string) => void } | null; onMode: (to3d: boolean) => void;
 };
 const STEP: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
@@ -40,7 +40,10 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
     brought.current = null;
   }, [placed]);
   // 방이 여럿이면 한 방씩 크게 볼 수 있다
-  const [focus, setFocus] = useState<SpaceId | null>(null), many = home.spaces.length > 1, one = many ? home.spaces.find((s) => s.id === focus) : undefined;
+  const [focus, setFocus] = useState<SpaceId | null>(null), many = roomsOf(home).length > 1, one = many ? home.spaces.find((s) => s.id === focus) : undefined;
+  // 곧장 누울 때는 침대가 보이게 집 전체로 돌아간다
+  const lying = solid?.first === 'lie';
+  useEffect(() => { if (lying) setFocus(null); }, [lying]);
   const part = one ? { x: one.x, y: one.y, w: one.room.w, h: one.room.h } : { x: 0, y: 0, w: home.w, h: home.h };
   const W = part.w + PAD * 2, H = part.h + PAD * 2, shown = one ? placed.filter((p) => spaceOf(home, p.rect) === one) : placed;
   const put = (id: string, x: number, y: number) => {
@@ -84,7 +87,7 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
     {many && <div className="dt-seg focus" role="radiogroup" aria-label="크게 볼 곳">
       {[null, ...home.spaces].map((s) => <label key={s?.id ?? 'all'}><input type="radio" name="focus" checked={(one?.id ?? null) === (s?.id ?? null)} onChange={() => setFocus(s?.id ?? null)} /><span>{!s ? '전체' : s.name === '거실 겸 주방' ? '거실' : s.name}</span></label>)}
     </div>}
-    {solid ? <Room3D home={home} part={part} placed={shown} items={items} zones={zones} bad={bad} lie={lie} doors={doors} openable={solid.openable} tall={solid.tall} ceiling={solid.ceiling} mattress={solid.mattress} sink={solid.sink} shot={solid.shot}
+    {solid ? <Room3D first={solid.first} home={home} part={part} placed={placed} items={items} bad={bad} lie={lie} doors={doors} openable={solid.openable} tall={solid.tall} ceiling={solid.ceiling} mattress={solid.mattress} sink={solid.sink} shot={solid.shot}
       label={label} title={many ? '집 3D 그림' : '방 3D 그림'} onDoor={solid.onDoor} />
     : <div className="plan" ref={box} style={{ aspectRatio: `${W} / ${H}` }} role="group" aria-label={title}>
       <Drawing home={home} part={part} placed={shown} items={items} zones={zones} lie={lie} bad={bad} doors={doors}
@@ -102,7 +105,7 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
     {children}
     {!solid && outside.length > 0 && (
       <div className="outside">
-        <p className="sub">{many ? `집 밖에 남은 살림이에요. 누르면 ${home.spaces.length === 2 ? '주방' : '거실'}에 놓아요.` : '방 밖에 남은 살림이에요. 누르면 방 가운데에 놓아요.'}</p>
+        <p className="sub">{many ? `집 밖에 남은 살림이에요. 누르면 ${isSplit(home) ? '주방' : '거실'}에 놓아요.` : '방 밖에 남은 살림이에요. 누르면 방 가운데에 놓아요.'}</p>
         <div>{outside.map((id) => { const it = items.find((i) => i.id === id); return it && (
           <button key={id} type="button" aria-label={`${label(id)} 방에 놓기`} style={{ width: pct(it.w, home.w + PAD * 2) }} onClick={() => { brought.current = id; onBring(id); }}><Alone it={it} /><span>{text(id)}</span></button>); })}</div>
       </div>

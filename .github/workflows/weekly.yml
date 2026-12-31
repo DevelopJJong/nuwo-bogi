@@ -1,0 +1,68 @@
+name: 새 주 확인
+
+# 매일 아침 GenRank에 새 주가 나왔는지 본다. 나왔으면 받아서 다시 계산하고, 점검을 모두 통과할 때만 올린다.
+# 어디서든 실패하면 아무것도 올리지 않아서 사이트에는 지난주 결과가 그대로 남는다.
+on:
+  schedule:
+    - cron: '17 21 * * *' # 한국 시간 오전 6시 17분
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: GenRank 새 주 받기
+        id: genrank
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        # 2는 하루 한도로 일부만 받았다는 뜻이다. 받은 만큼 적어 두고 다음 날 이어서 받는다.
+        run: |
+          npm run -s collect:genrank || [ $? -eq 2 ]
+          npm run -s tally
+          if [ -n "$(git status --porcelain -- data/tally)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "새로 받은 것이 없어요." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: 실거래가 새로 받기
+        if: steps.genrank.outputs.changed == 'true'
+        # 못 받으면 저장해 둔 계약 목록으로 계산한다.
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: npm run -s collect:rent
+
+      - name: 다시 계산하기
+        if: steps.genrank.outputs.changed == 'true'
+        run: npm run -s facts && node --no-warnings scripts/new-items.mjs
+
+      - name: 점검하기
+        if: steps.genrank.outputs.changed == 'true'
+        run: |
+          npm run types
+          npm test
+          npm run build
+          npm run check:pages
+          npm run check:keys
+
+      - name: 올리기
+        if: steps.genrank.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git commit -m "GenRank 새 결과로 다시 계산"
+          git push

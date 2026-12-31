@@ -1,11 +1,33 @@
 // 살림을 입체로 만든다. 단위 cm. 등이 z=0 벽에 닿고 앞이 +z를 본다. 가로 w, 깊이 d, 높이 h는 제품의 실제 크기다.
-import { BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, SphereGeometry, type BufferGeometry, type Object3D } from 'three';
+import { BufferAttribute, BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry, BufferGeometry, type Material, type Object3D } from 'three';
 import { drum, type Leaf } from '@/lib/doors.ts';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Skin, spread, type Grain } from './look.ts';
+
+/** 모서리를 둥글린 상자. 방향은 한 번만 구해 두고 크기만 바꿔 쓴다. 3D를 열 때 상자를 수백 개 만들어서 가벼워야 한다. */
+const balls = new Map<number, Float32Array>();
+function rounded(w: number, h: number, d: number, r: number) {
+  const n = r <= 0.6 ? 3 : r <= 2.5 ? 5 : 7; // 작은 모서리는 덜 잘게 나눈다
+  if (!balls.has(n)) {
+    const from = new BoxGeometry(1, 1, 1, n, n, n), g = from.toNonIndexed(), a = g.getAttribute('position').array as Float32Array, out = new Float32Array(a.length);
+    for (let i = 0; i < a.length; i += 3) { const l = Math.hypot(a[i], a[i + 1], a[i + 2]); for (let k = 0; k < 3; k++) out[i + k] = a[i + k] / l; }
+    balls.set(n, out); from.dispose(); g.dispose();
+  }
+  const way = balls.get(n)!, at = new Float32Array(way.length), half = [w / 2 - r, h / 2 - r, d / 2 - r], g = new BufferGeometry();
+  for (let i = 0; i < way.length; i++) at[i] = Math.sign(way[i]) * half[i % 3] + way[i] * r;
+  g.setAttribute('position', new BufferAttribute(at, 3)); g.setAttribute('normal', new BufferAttribute(way.slice(), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array((way.length / 3) * 2), 2));
+  return g;
+}
 
 export const C = {
   white: '#fdfdfb', shell: '#dfe4ea', steel: '#c3cad3', ink: '#2b313b', glass: '#3b4554', wood: '#ecd5a8', oak: '#cda873', blue: '#7fa9ea', deep: '#5e8ad0', fold: '#b7cff6',
-  cloth: '#aeb8c5', seat: '#c9d1db', skin: '#f3d3bb', tile: '#dde3e9', grout: '#c3cbd4', floor: '#f3cf5b', seam: '#d9b23e', wall: '#fbfaf6', red: '#c8293a',
+  cloth: '#aeb8c5', seat: '#c9d1db', skin: '#f3d3bb', tile: '#dde3e9', grout: '#c3cbd4', floor: '#f3cf5b', shade: '#f0c94e', seam: '#d9b23e', wall: '#fbfaf6', red: '#c8293a',
+};
+/** 색마다 입히는 무늬와, 실제 방처럼 보이는 차분한 색 */
+const REAL: Record<string, [grain: Grain | null, color: string, rough?: number, metal?: number]> = {
+  [C.wood]: ['wood', '#dcbd8f', 0.62], [C.oak]: ['wood', '#a97c4c', 0.6], [C.floor]: ['floor', '#e3b765', 0.48], [C.wall]: ['paper', '#f5f3ee', 0.95], [C.tile]: ['tile', '#dfe3e4', 0.28],
+  [C.blue]: ['cloth', '#6b8fc4', 1], [C.fold]: ['cloth', '#c3d2e8', 1], [C.deep]: [null, '#587bb0', 1], [C.cloth]: ['cloth', '#8f9aa6', 1], [C.seat]: ['cloth', '#adb6bf', 1],
+  [C.steel]: [null, '#b9bec4', 0.32, 0.7], [C.shell]: [null, '#dcdfe1', 0.5], [C.glass]: [null, '#20262e', 0.08, 0.2], [C.ink]: [null, '#26282c', 0.5], [C.white]: [null, '#f6f5f1'],
 };
 /** doors: 문짝. 문은 userData.leaf가 붙은 묶음이라 scene.ts가 돌리거나 민다. */
 export type Size = { w: number; d: number; h: number; doors?: Leaf[] };
@@ -21,21 +43,34 @@ const from = (l: Leaf) => (l.side > 0 ? l.hinge : l.hinge - l.len);
 /** 모양과 재질을 만들고, 다 쓰면 한꺼번에 버린다. */
 export class Kit {
   private shapes = new Set<BufferGeometry>();
-  private paints = new Map<string, MeshStandardMaterial>();
+  private paints = new Map<string, Material>();
+  readonly skin = new Skin();
   paint(color: string, rough = 0.85) {
     const key = color + rough;
-    if (!this.paints.has(key)) this.paints.set(key, new MeshStandardMaterial({ color, roughness: rough }));
+    if (!this.paints.has(key)) this.paints.set(key, this.mix(color, rough));
     return this.paints.get(key)!;
+  }
+  private mix(color: string, rough: number) {
+    const [kind, tone, r = rough, metalness = 0] = REAL[color] ?? [null, color], map = kind && this.skin.grain(kind);
+    return new MeshStandardMaterial({ color: tone, roughness: r, metalness, ...(map ? { map } : {}) });
+  }
+  /** 빛을 받지 않고 스스로 밝은 것. 창유리와 천장 등 */
+  glow(color: string) { const key = `glow ${color}`; if (!this.paints.has(key)) this.paints.set(key, new MeshBasicMaterial({ color })); return this.paints.get(key)!; }
+  /** 비치는 유리판 */
+  clear(w: number, h: number, x: number, y: number, z: number) {
+    if (!this.paints.has('clear')) this.paints.set('clear', new MeshBasicMaterial({ color: '#cfe6f3', transparent: true, opacity: 0.28, depthWrite: false }));
+    const m = new Mesh(new BoxGeometry(w, h, 0.5), this.paints.get('clear')!); this.shapes.add(m.geometry); m.position.set(x + w / 2, y + h / 2, z); return m;
   }
   mesh(g: BufferGeometry, color: string, rough?: number) {
     this.shapes.add(g);
-    const m = new Mesh(g, this.paint(color, rough));
+    const m = new Mesh(g, this.paint(color, rough)), kind = REAL[color]?.[0];
     m.castShadow = m.receiveShadow = true;
+    if (kind) spread(g, kind);
     return m;
   }
   /** 왼쪽 아래 뒤 모서리가 x, y, z인 상자. r은 모서리를 둥글게 깎는 정도 */
   box(w: number, h: number, d: number, x: number, y: number, z: number, color: string, r = 0, rough?: number) {
-    const k = Math.min(r, w / 2 - 0.01, h / 2 - 0.01, d / 2 - 0.01), m = this.mesh(k > 0.15 ? new RoundedBoxGeometry(w, h, d, 3, k) : new BoxGeometry(w, h, d), color, rough);
+    const k = Math.min(r, w / 2 - 0.01, h / 2 - 0.01, d / 2 - 0.01), m = this.mesh(k > 0.15 ? rounded(w, h, d, k) : new BoxGeometry(w, h, d), color, rough);
     m.position.set(x + w / 2, y + h / 2, z + d / 2);
     return m;
   }
@@ -62,7 +97,31 @@ export class Kit {
     m.rotation.x = Math.PI / 2; m.scale.z = flat; m.position.set(x, y, (from + to) / 2);
     return m;
   }
-  dispose() { this.shapes.forEach((g) => g.dispose()); this.paints.forEach((p) => p.dispose()); }
+  dispose() { this.shapes.forEach((g) => g.dispose()); this.paints.forEach((p) => p.dispose()); this.skin.dispose(); }
+  /** 안 쓰게 된 모양을 바로 버린다. */
+  drop(root: Object3D) { root.traverse((o) => { if (o instanceof Mesh && this.shapes.delete(o.geometry)) o.geometry.dispose(); }); }
+  /** 움직이지 않는 조각을 재질별로 한 덩어리로 합친다. 그리는 횟수가 줄어 휴대폰에서도 매끄럽다. 문짝은 따로 움직여서 따로 합친다. */
+  merge(root: Object3D) {
+    const sets = new Map<string, { mesh: Mesh; parts: BufferGeometry[] }>(), old: Mesh[] = [];
+    const walk = (o: Object3D, at: Matrix4) => {
+      for (const c of o.children) {
+        if (c.userData.leaf) { this.merge(c); continue; }
+        c.updateMatrix(); const here = at.clone().multiply(c.matrix);
+        if (c instanceof Mesh) {
+          const m = c as Mesh<BufferGeometry, Material>, key = `${m.material.uuid} ${m.castShadow} ${m.receiveShadow}`, g = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()).applyMatrix4(here);
+          if (!sets.has(key)) sets.set(key, { mesh: m, parts: [] });
+          sets.get(key)!.parts.push(g); old.push(m);
+        }
+        walk(c, here);
+      }
+    };
+    walk(root, new Matrix4());
+    for (const m of old) { this.drop(m); m.removeFromParent(); }
+    for (const { mesh, parts } of sets.values()) {
+      const g = mergeGeometries(parts); parts.forEach((p) => p.dispose()); this.shapes.add(g);
+      const one = new Mesh(g, mesh.material); one.castShadow = mesh.castShadow; one.receiveShadow = mesh.receiveShadow; root.add(one);
+    }
+  }
 }
 const times = <T,>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i));
 const legs = (k: Kit, w: number, d: number, h: number, inset: number, r: number, color: string) =>
@@ -130,7 +189,7 @@ function desk(k: Kit, { w, d, h }: Size) {
   const x = w * 0.24, lamp = w - 16, screen = k.box(32, 21, 1, x - 16, h + 0.6, d * 0.32, C.ink, 0.45, 0.35), cx = w / 2 - 21;
   screen.rotation.x = -0.24;
   return [k.box(w, 3, d, 0, h - 3, 0, C.wood, 1), ...legs(k, w, d, h - 3, 5, 1.9, C.ink), k.box(32, 1.3, 22, x - 16, h, d * 0.35, C.steel, 0.5), k.box(27, 0.3, 11, x - 13.5, h + 1.3, d * 0.39, C.ink), screen,
-    k.rod(7, 1.4, lamp, h, 14, C.white), k.rod(0.8, 30, lamp, h + 1, 14, C.white), k.rod(8.5, 10, lamp, h + 27, 14, C.floor, 5), k.box(24, 2.4, 17, w - 36, h, d - 24, C.blue, 0.4), k.box(22, 2, 16, w - 35, h + 2.4, d - 23.5, C.white, 0.4),
+    k.rod(7, 1.4, lamp, h, 14, C.white), k.rod(0.8, 30, lamp, h + 1, 14, C.white), k.rod(8.5, 10, lamp, h + 27, 14, C.shade, 5), k.box(24, 2.4, 17, w - 36, h, d - 24, C.blue, 0.4), k.box(22, 2, 16, w - 35, h + 2.4, d - 23.5, C.white, 0.4),
     k.box(42, 5, 38, cx, 41, d - 24, C.seat, 2.4), k.box(40, 32, 4, cx + 1, 50, d + 12, C.seat, 1.9), ...[[4, 4], [38, 4], [4, 34], [38, 34]].map(([a, b]) => k.rod(1.3, b > 20 ? 52 : 41, cx + a, 0, d - 24 + b, C.ink))];
 }
 function sofa(k: Kit, { w, d, h }: Size) {
@@ -139,9 +198,24 @@ function sofa(k: Kit, { w, d, h }: Size) {
   return [...legs(k, w, d, 8, 10, 2.2, C.oak), k.box(w - 4, 24, d - 5, 2, 7, 2, C.cloth, 3), k.box(w - 6, h - 9, 21, 3, 9, 0, C.cloth, 6), ...times(n, (i) => k.box(c - 0.8, 15, d - 24, arm + c * i + 0.4, 29, 22, C.seat, 4.5)),
     ...times(n, (i) => { const b = k.box(c - 2, Math.max(h - 42, 18), 14, arm + c * i + 1, 41, 17, C.seat, 6); b.rotation.x = -0.14; return b; }), k.box(arm, side - 7, d - 1, 0, 7, 0.5, C.cloth, 5.5), k.box(arm, side - 7, d - 1, w - arm, 7, 0.5, C.cloth, 5.5), pillow];
 }
-export function counter(k: Kit, { w, d, h }: Size) {
-  const n = Math.max(1, Math.round(w / 45)), c = w / n, s = Math.min(44, w * 0.44), hob = Math.min(48, w - s - 20), z = d * 0.24, t = d * 0.54;
-  return [k.box(w, 8, d - 7, 0, 0, 0, C.ink), k.box(w, h - 11.5, d - 3, 0, 8, 0, C.shell), ...times(n, (i) => k.box(c - 0.8, h - 14, 2, i * c + 0.4, 9, d - 3, C.white, 0.5)), ...times(n, (i) => k.box(c * 0.4, 1.2, 1.4, i * c + c * 0.3, h - 10, d - 1, C.steel, 0.5)),
+/** 싱크대 위 찬장과 레인지후드. 뒷벽에 붙는다. */
+export function cupboards(k: Kit, { w, d, h }: Size, sink: number) {
+  const y = Math.max(sink + 55, Math.min(145, h - 60)), top = Math.min(h, y + 75), n = Math.max(1, Math.round(w / 45)), c = w / n;
+  return [k.box(w, top - y, d - 2, 0, y, 0, C.shell), ...times(n, (i) => k.box(c - 0.6, top - y - 0.8, 2, i * c + 0.3, y + 0.4, d - 2, C.white, 0.3)), k.box(w, 1.6, 1, 0, y - 1.6, d - 6, C.steel, 0.2), k.box(w, y - sink, 0.8, 0, sink, 0, C.tile)];
+}
+/** 베란다로 나가는 미닫이 유리문 두 짝. 한 짝은 열어 둔 모습이라 드나들 수 있다. */
+export const slider = (k: Kit, w: number, h: number) => {
+  const p = w * 0.52, sash = (x: number, z: number) => [k.box(4, h - 6, 3, x, 3, z, C.white), k.box(4, h - 6, 3, x + p - 4, 3, z, C.white), k.box(p, 6, 3, x, 3, z, C.white), k.box(p, 4, 3, x, h - 7, z, C.white), k.clear(p - 8, h - 14, x + 4, 9, z + 1.2)];
+  return [k.box(w, 3, 9, 0, 0, -4.5, C.white), k.box(w, 4, 9, 0, h - 4, -4.5, C.white), k.box(3, h, 9, 0, 0, -4.5, C.white), k.box(3, h, 9, w - 3, 0, -4.5, C.white), ...sash(w - p - 2, -3.2), ...sash(w - p - 6, 0.6)];
+};
+/** 싱크대 아래 세탁기. 문이 앞에 드러난다. */
+const under = (k: Kit, x: number, d: number, h: number) => {
+  const w = 59, r = 17, y = h * 0.44, mid = x + w / 2;
+  return [k.box(w, h - 14, 3, x + 0.4, 9, d - 3, C.white, 0.6, 0.4), k.box(w - 4, 8, 0.6, x + 2, h - 15, d - 0.2, C.shell, 0.2), k.box(16, 4, 0.5, x + 5, h - 13, d + 0.3, C.glass, 0.2), k.dial(2.6, 1.4, x + w * 0.62, h - 11, d + 0.3, C.steel), k.dial(r + 3, 1.8, mid, y, d, C.steel, 0.4), k.dial(r, 2.4, mid, y, d, C.glass, 0.25), k.dial(r * 0.55, 2.8, mid, y, d, '#55637a', 0.25)];
+};
+export function counter(k: Kit, { w, d, h }: Size, built = false) {
+  const free = built ? Math.max(w - 60, 0) : w, n = Math.max(1, Math.round(free / 45)), c = free / n, s = Math.min(44, w * 0.44), hob = Math.min(48, w - s - 20), z = d * 0.24, t = d * 0.54;
+  return [k.box(w, 8, d - 7, 0, 0, 0, C.ink), k.box(w, h - 11.5, d - 3, 0, 8, 0, C.shell), ...times(n, (i) => k.box(c - 0.8, h - 14, 2, i * c + 0.4, 9, d - 3, C.white, 0.5)), ...times(n, (i) => k.box(c * 0.4, 1.2, 1.4, i * c + c * 0.3, h - 10, d - 1, C.steel, 0.5)), ...(built ? under(k, w - 60, d, h) : []),
     k.box(w, 3.5, d, 0, h - 3.5, 0, '#cfd6de', 0.6, 0.6), k.box(s, 0.5, t, 7, h - 0.1, z, C.white, 0.2), k.box(s - 4, 0.6, t - 4, 9, h, z + 2, '#8e9aa8', 0.25, 0.5), k.rod(1.3, 20, 7 + s / 2, h, z - 5, C.steel), k.box(2.2, 2, 15, 6 + s / 2, h + 18.5, z - 6, C.steel, 0.9),
     ...(hob > 16 ? [k.box(hob, 0.9, t + 3, w - hob - 6, h, z - 1.5, C.ink, 0.3, 0.3), ...(hob > 34 ? [0.29, 0.71] : [0.5]).map((q) => k.rod(Math.min(9, hob * 0.24), 0.4, w - hob - 6 + hob * q, h + 0.8, z + t / 2, '#5a6474'))] : [])];
 }
@@ -182,5 +256,6 @@ export function furniture(k: Kit, look: string, size: Size, mattress: number): G
     desk: () => desk(k, size), sofa: () => sofa(k, size), sink: () => counter(k, size), shelf: () => shelf(k, size), rack: () => rack(k, size), table: () => table(k, size), micro: () => micro(k, size), block: () => pillar(k, size),
   };
   g.add(...(Object.hasOwn(make, look) ? make[look]() : [k.box(w, h, d, 0, 0, 0, C.shell, 2)]));
+  k.merge(g);
   return g;
 }

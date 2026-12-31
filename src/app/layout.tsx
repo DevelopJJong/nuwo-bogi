@@ -3,6 +3,7 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '@/styles/tokens.css';
 import '@/styles/controls.css';
 import '@/styles/app.css';
+import { Logo } from '@/components/Logo.tsx';
 import { UnitButton } from '@/components/UnitButton.tsx';
 import { items, planner, week } from '@/lib/data.ts';
 import { regionIndex } from '@/lib/pages.ts';
@@ -24,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         {/* 고른 넓이 단위를 그리기 전에 맞춰서 글자가 바뀌어 보이지 않게 한다 */}
         <script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.unit=JSON.parse(localStorage.getItem('nuwo-bogi:unit'))==='py'?'py':'m2'}catch(e){}" }} />
-        <header className="top"><div><a href="/"><strong>{NAME}</strong></a><span className="top-links"><UnitButton /><a href="/how">계산 방법</a></span></div></header>
+        <header className="top"><div><a href="/" className="brand"><Logo /><strong>{NAME}</strong></a><span className="top-links"><UnitButton /><a href="/how">계산 방법</a></span></div></header>
         {children}
         <footer className="foot">
           <nav aria-label="다른 페이지">

@@ -1,0 +1,2512 @@
+[
+ {
+  "slug": "busan",
+  "level": "sido",
+  "name": "부산광역시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "daegu",
+  "level": "sido",
+  "name": "대구광역시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "daejeon",
+  "level": "sido",
+  "name": "대전광역시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gwangju",
+  "level": "sido",
+  "name": "광주광역시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "incheon",
+  "level": "sido",
+  "name": "인천광역시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "jeju",
+  "level": "sido",
+  "name": "제주특별자치도",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "sejong",
+  "level": "sido",
+  "name": "세종특별자치시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "ulsan",
+  "level": "sido",
+  "name": "울산광역시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "asan",
+  "level": "sigungu",
+  "name": "아산시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "busan-haeundae",
+  "level": "sigungu",
+  "name": "해운대구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "busan-seomyeon",
+  "level": "sigungu",
+  "name": "부산진구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "changwon",
+  "level": "sigungu",
+  "name": "창원시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "cheonan",
+  "level": "sigungu",
+  "name": "천안시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "cheongju",
+  "level": "sigungu",
+  "name": "청주시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "chuncheon",
+  "level": "sigungu",
+  "name": "춘천시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "daegu-suseong",
+  "level": "sigungu",
+  "name": "수성구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "daejeon-dunsan",
+  "level": "sigungu",
+  "name": "서구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gangneung",
+  "level": "sigungu",
+  "name": "강릉시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-ansan",
+  "level": "sigungu",
+  "name": "안산시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-anyang",
+  "level": "sigungu",
+  "name": "안양시 동안구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-bucheon",
+  "level": "sigungu",
+  "name": "부천시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-bundang",
+  "level": "sigungu",
+  "name": "성남시 분당구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-dongtan",
+  "level": "sigungu",
+  "name": "화성시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-gimpo",
+  "level": "sigungu",
+  "name": "김포시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-gunpo",
+  "level": "sigungu",
+  "name": "군포시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-guri",
+  "level": "sigungu",
+  "name": "구리시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-gwangmyeong",
+  "level": "sigungu",
+  "name": "광명시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-hanam",
+  "level": "sigungu",
+  "name": "하남시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-ilsan",
+  "level": "sigungu",
+  "name": "고양시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-namyangju",
+  "level": "sigungu",
+  "name": "남양주시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-paju",
+  "level": "sigungu",
+  "name": "파주시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-pyeongtaek",
+  "level": "sigungu",
+  "name": "평택시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-siheung",
+  "level": "sigungu",
+  "name": "시흥시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-suwon",
+  "level": "sigungu",
+  "name": "수원시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-uijeongbu",
+  "level": "sigungu",
+  "name": "의정부시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gg-yongin",
+  "level": "sigungu",
+  "name": "용인시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gimhae",
+  "level": "sigungu",
+  "name": "김해시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gumi",
+  "level": "sigungu",
+  "name": "구미시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "gwangju-sangmu",
+  "level": "sigungu",
+  "name": "서구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "iksan",
+  "level": "sigungu",
+  "name": "익산시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "incheon-bupyeong",
+  "level": "sigungu",
+  "name": "부평구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "incheon-songdo",
+  "level": "sigungu",
+  "name": "연수구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "jeonju",
+  "level": "sigungu",
+  "name": "전주시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "jinju",
+  "level": "sigungu",
+  "name": "진주시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "mokpo",
+  "level": "sigungu",
+  "name": "목포시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "pohang",
+  "level": "sigungu",
+  "name": "포항시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-dobong",
+  "level": "sigungu",
+  "name": "도봉구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-dongdaemun",
+  "level": "sigungu",
+  "name": "동대문구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-dongjak",
+  "level": "sigungu",
+  "name": "동작구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-eunpyeong",
+  "level": "sigungu",
+  "name": "은평구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-gangbuk",
+  "level": "sigungu",
+  "name": "강북구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-gangdong",
+  "level": "sigungu",
+  "name": "강동구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-gangnam",
+  "level": "sigungu",
+  "name": "강남구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-gangseo",
+  "level": "sigungu",
+  "name": "강서구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-geumcheon",
+  "level": "sigungu",
+  "name": "금천구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-guro",
+  "level": "sigungu",
+  "name": "구로구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-gwanak",
+  "level": "sigungu",
+  "name": "관악구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-gwangjin",
+  "level": "sigungu",
+  "name": "광진구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-jongno",
+  "level": "sigungu",
+  "name": "종로구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-jung",
+  "level": "sigungu",
+  "name": "중구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-jungnang",
+  "level": "sigungu",
+  "name": "중랑구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-mapo",
+  "level": "sigungu",
+  "name": "마포구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-nowon",
+  "level": "sigungu",
+  "name": "노원구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-seocho",
+  "level": "sigungu",
+  "name": "서초구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-seodaemun",
+  "level": "sigungu",
+  "name": "서대문구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-seongbuk",
+  "level": "sigungu",
+  "name": "성북구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-seongdong",
+  "level": "sigungu",
+  "name": "성동구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-songpa",
+  "level": "sigungu",
+  "name": "송파구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-yangcheon",
+  "level": "sigungu",
+  "name": "양천구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-yeongdeungpo",
+  "level": "sigungu",
+  "name": "영등포구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "seoul-yongsan",
+  "level": "sigungu",
+  "name": "용산구",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "suncheon",
+  "level": "sigungu",
+  "name": "순천시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "wonju",
+  "level": "sigungu",
+  "name": "원주시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "yangsan",
+  "level": "sigungu",
+  "name": "양산시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ },
+ {
+  "slug": "yeosu",
+  "level": "sigungu",
+  "name": "여수시",
+  "leaves": [
+   {
+    "key": "places-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-dining",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "places-study-cafes",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-fitness-gyms",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-home-cleaning",
+    "published": true,
+    "weeks_measured": 4
+   },
+   {
+    "key": "services-realestate-agents",
+    "published": true,
+    "weeks_measured": 4
+   }
+  ]
+ }
+]

@@ -1,7 +1,7 @@
 // 고른 조건을 집과 살림으로 바꾼다. 첫 화면은 서버에서, 그 뒤는 브라우저에서 같은 계산을 쓴다.
 import type { PlannerData, RegionData } from './data.ts';
 import type { ItemKey } from './furnish.ts';
-import { floorArea, homeFrom, homeOf, solveHome, type Dims, type Home, type Kind } from './home.ts';
+import { floorArea, homeFrom, homeOf, solveHome, type Dims, type Extra, type Home, type Kind } from './home.ts';
 import type { Item, Placed } from './layout.ts';
 import type { Shape } from './rooms.ts';
 import type { Solved } from './solve.ts';
@@ -18,17 +18,19 @@ export type Fix = Mine & { id: string; kind: FixKind; swing?: boolean; x: number
 export type Pick = {
   kind: Kind; split: boolean; deposit: number; monthly: number; shape: Shape; own: Dims | null; // split: 분리형 원룸. kind가 1일 때만 켠다
   chosen: Record<ItemKey, number>; off: string[]; extras: string[]; mine: Record<string, Mine>; more: More[]; fixed: Fix[];
+  balcony: number; built: boolean; // 베란다 깊이(cm, 없으면 0), 싱크대 아래 세탁기가 있는지
   ceiling: number; // 천장 높이(cm). 계약 기록에 없어서 어림한 값으로 시작한다
 };
 /** swaps: 바꾸면 들어가는 제품. 찾는 중이면 null */
 export type View = Solved & { key: string; home: Home; items: Item[]; m2: number; swaps: Swap[] | null };
 
 export const cellOf = (region: RegionData, p: { kind: Kind; deposit: number; monthly: number }) => region.cells[`${p.deposit}-${p.monthly}`]?.[p.kind - 1] ?? [0, null, 0];
+const extraOf = (p: Pick, data: PlannerData): Extra => ({ balcony: p.balcony, built: p.built ? data.built.counter : 0 });
 export function homeFor(region: RegionData, p: Pick, data: PlannerData) {
-  if (p.own) { const home = homeFrom(p.own, p.split); return { count: 0, median: null, small: 0, m2: floorArea(home), home }; }
+  if (p.own) { const home = homeFrom(p.own, p.split, extraOf(p, data)); return { count: 0, median: null, small: 0, m2: floorArea(home), home }; }
   const [count, median, small] = cellOf(region, p);
   if (!count || median == null) return null;
-  const home = homeOf(p.kind, p.shape, median, data.shares, p.split);
+  const home = homeOf(p.kind, p.shape, median, data.shares, p.split, extraOf(p, data));
   return { count, median, small, m2: p.kind === 1 && !p.split ? Math.round((median - data.bathKitchenEntry) * 10) / 10 : floorArea(home), home };
 }
 export function itemsFor(p: Pick, data: PlannerData): Item[] {
@@ -41,14 +43,14 @@ export function itemsFor(p: Pick, data: PlannerData): Item[] {
   ];
 }
 /** AI 1위 살림을 원룸에 그대로 놓는가. 좁은 방 건수는 이 살림으로만 셌다. */
-export const isFirst = (p: Pick, data: PlannerData) => p.kind === 1 && !p.split && !p.off.length && !p.extras.length && !p.more.length && !p.fixed.length && !Object.keys(p.mine).length && data.items.every((i) => p.chosen[i.key] === i.first);
+export const isFirst = (p: Pick, data: PlannerData) => p.kind === 1 && !p.split && !p.off.length && !p.extras.length && !p.more.length && !p.fixed.length && !p.balcony && !p.built && !Object.keys(p.mine).length && data.items.every((i) => p.chosen[i.key] === i.first);
 /** 천장보다 높은 살림. 붙박이는 이미 그 집에 있으니 보지 않는다. */
 export const tooTall = (items: Item[], ceiling: number) => items.filter((i) => !i.pin && (i.h ?? 0) > ceiling);
 export const keyOf = (home: Home, items: Item[]) => JSON.stringify([home, items]);
 
 /** 처음 보여 주는 조건. 살림은 크기를 아는 것 가운데 순위가 가장 높은 것 */
 export const basePick = (data: PlannerData): Pick => ({
-  kind: 1, split: false, deposit: 1000, monthly: 40, shape: 'long', own: null, off: [], extras: [], mine: {}, more: [], fixed: [], ceiling: data.ceiling,
+  kind: 1, split: false, deposit: 1000, monthly: 40, shape: 'long', own: null, off: [], extras: [], mine: {}, more: [], fixed: [], balcony: 0, built: false, ceiling: data.ceiling,
   chosen: Object.fromEntries(data.items.map((i) => [i.key, i.first])) as Record<ItemKey, number>,
 });
 

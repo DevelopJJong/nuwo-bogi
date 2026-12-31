@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { PlannerData, RegionData } from '@/lib/data.ts';
-import { center, dimsOf, fitIn, floorSpotHome, isSplit, judgeHome, kindName, kindOf, solveHome, spaceArea, spaceOf, zonesHome, type SpaceId } from '@/lib/home.ts';
+import { center, dimsOf, fitIn, floorSpotHome, isSplit, judgeHome, kindName, kindOf, roomsOf, solveHome, spaceArea, spaceOf, zonesHome, type SpaceId } from '@/lib/home.ts';
 import { leavesOf, openings, worst } from '@/lib/doors.ts';
 import type { Issue } from '@/lib/judge.ts';
 import { body, type Placed } from '@/lib/layout.ts';
@@ -11,11 +11,11 @@ import { keepPlaces, type Solved } from '@/lib/solve.ts';
 import { cellOf, homeFor, isFirst, itemsFor, keyOf, tooTall, type Pick, type View } from '@/lib/start.ts';
 import { altsFor, findSwaps, type Alt, type Swap } from '@/lib/swap.ts';
 import { josa, list, manwon, months } from '@/lib/words.ts';
-import type { Shot } from '@/three/scene.ts';
+import type { Shot, Stand } from '@/three/scene.ts';
 import { Area } from './Area.tsx';
 import { Changed } from './Changed.tsx';
 import { Checks } from './Checks.tsx';
-import { Fixtures } from './Fixtures.tsx';
+import { Extras, Fixtures } from './Fixtures.tsx';
 import { Icon } from './icons.tsx';
 import { ItemList } from './ItemList.tsx';
 import { RegionPicks } from './RegionPicks.tsx';
@@ -77,6 +77,7 @@ export function Planner({ data, first, start, children }: Props) {
   const [swapped, setSwapped] = useState<{ before: Pick; after: Pick; text: string; urls: string[] } | null>(null);
   const [opened, setOpened] = useState<{ sent: boolean; gone: string[]; pick: Pick } | null>(null); // 주소로 받은 방
   const [solid, setSolid] = useState(false), shot = useRef<(() => Shot) | null>(null); // 3D로 체험하는 중인지, 지금 모습을 그림으로 받는 곳
+  const [first3d, setFirst3d] = useState<Stand>('out'); // 3D를 열 때 처음 보여 줄 체험 방법
   const [tab, setTab] = useState('items');
   const [ajar, setAjar] = useState<string[]>([]); // 문을 열어 둔 살림
   const rooms = savedRooms.use();
@@ -88,6 +89,7 @@ export function Planner({ data, first, start, children }: Props) {
     if (fix) return data.fixtures[fix.kind].label + (same.length > 1 ? ` ${same.indexOf(fix) + 1}` : '');
     if (id === 'sink') return '싱크대';
     if (id === 'to-bath') return '화장실 문';
+    if (id === 'to-balcony') return '베란다 문';
     if (id.startsWith('to-r')) return `방 ${id.slice(4)} 문`;
     return (data.items.find((i) => i.key === id) ?? data.extras.find((e) => e.key === id))?.label ?? pick.more.find((m) => m.id === id)?.name ?? id;
   }, [data, pick]);
@@ -213,7 +215,12 @@ export function Planner({ data, first, start, children }: Props) {
   const stuck = Object.keys(doors).map(shut).filter((x) => x !== null), allOpen = withDoors.length > 0 && withDoors.every((id) => ajar.includes(id));
   const toggle = (id: string) => setAjar((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));
   // 놓는 일은 위에서 본 그림에서만 하고, 3D에서는 놓은 그대로 체험한다
-  const see = (to3d: boolean) => { setSelected(null); setSolid(to3d); };
+  const see = (to3d: boolean, how: Stand = 'out') => { setSelected(null); setFirst3d(how); setSolid(to3d); };
+  // 3D를 열면 그림과 단추가 한 화면에 들어오게 옮기고, 초점은 보는 방법으로 보낸다.
+  const open3d = (how: Stand = 'out') => {
+    see(true, how);
+    requestAnimationFrame(() => { const m = document.querySelector('.modes'); m?.querySelector<HTMLElement>('input:checked')?.focus({ preventScroll: true }); m?.scrollIntoView({ block: 'start' }); });
+  };
 
   const cm = Math.min(220, Math.max(100, Number(tall) || 170));
   const bed = view.placed.some((p) => p.id === 'bed') ? view.items.find((i) => i.id === 'bed') : undefined;
@@ -239,18 +246,18 @@ export function Planner({ data, first, start, children }: Props) {
     : left.length === 1 ? `${n}개를 다 놓을 자리는 못 찾았어요. ${all ? '제품을 바꾸면 다 들어가요.' : pick.own ? '직접 놓아 보세요.' : `${where} 모양을 바꾸거나 직접 놓아 보세요.`}` : `${josa(list(left), '은/는')} 자리를 못 찾았어요. ${all ? '제품을 바꾸면 다 들어가요.' : '직접 놓아 보세요.'}`;
   const cond = `보증금 ${manwon(pick.deposit)}에 월세 ${manwon(pick.monthly)}`;
   const about = pick.own ? `직접 잰 ${kindOfHome}${many ? '' : ` ${(pick.own.rooms[0].w / 100).toFixed(1)}m x ${(pick.own.rooms[0].h / 100).toFixed(1)}m`}` : `${region.name}에서 ${cond}으로 구할 ${kindOfHome}`;
-  const own = JSON.stringify(pick.own), pins = JSON.stringify(pick.fixed);
-  const now = rooms.find((r) => JSON.stringify(r.fixed) === pins && (r.own ? JSON.stringify(r.own) === own
+  const own = JSON.stringify(pick.own), pins = JSON.stringify(pick.fixed), extra = `${pick.balcony} ${pick.built}`;
+  const now = rooms.find((r) => JSON.stringify(r.fixed) === pins && `${r.balcony ?? 0} ${!!r.built}` === extra && (r.own ? JSON.stringify(r.own) === own
     : !pick.own && r.from?.slug === region.slug && r.from.kind === pick.kind && !!r.from.split === pick.split && r.from.deposit === pick.deposit && r.from.monthly === pick.monthly && r.from.shape === pick.shape))?.id ?? null;
   const save = () => {
     if (rooms.length >= MAX_ROOMS) return `방은 ${MAX_ROOMS}개까지 담을 수 있어요. 비교 메뉴에서 하나를 지우고 담아 주세요.`;
-    const { deposit, monthly, shape, kind, split, fixed, ceiling } = pick, mine = rooms.filter((r) => r.own).length + 1;
-    savedRooms.write([...rooms, { id: Date.now().toString(36), name: pick.own ? `직접 잰 ${kindOfHome} ${mine}` : `${region.name} 월세 ${monthly}`, home: view.home, own: pick.own, fixed, ceiling, from: pick.own ? null : { slug: region.slug, kind, split, deposit, monthly, shape } }]);
+    const { deposit, monthly, shape, kind, split, fixed, ceiling, balcony, built } = pick, mine = rooms.filter((r) => r.own).length + 1;
+    savedRooms.write([...rooms, { id: Date.now().toString(36), name: pick.own ? `직접 잰 ${kindOfHome} ${mine}` : `${region.name} 월세 ${monthly}`, home: view.home, own: pick.own, fixed, ceiling, balcony, built, from: pick.own ? null : { slug: region.slug, kind, split, deposit, monthly, shape } }]);
     return '방을 담았어요. 비교 메뉴에서 나란히 보고 이름도 바꿀 수 있어요.';
   };
   const openRoom = (r: SavedRoom) => {
     const base = { slug: r.from?.slug ?? region.slug, gone: [], at: null };
-    open({ ...base, pick: { ...pick, fixed: r.fixed, ceiling: r.ceiling ?? data.ceiling, ...(r.from ? { ...r.from, split: !!r.from.split, own: null } : { own: r.own, kind: kindOf(r.home), split: isSplit(r.home) }) } }, false);
+    open({ ...base, pick: { ...pick, off: r.built ? [...new Set([...pick.off, 'washer'])] : pick.off, fixed: r.fixed, balcony: r.balcony ?? 0, built: !!r.built, ceiling: r.ceiling ?? data.ceiling, ...(r.from ? { ...r.from, split: !!r.from.split, own: null } : { own: r.own, kind: kindOf(r.home), split: isSplit(r.home) }) } }, false);
     document.querySelector('.ask')?.scrollIntoView({ block: 'start' });
   };
   const setKind = (kind: Pick['kind'], split: boolean) => setPick({ ...pick, kind, split, own: pick.own && dimsOf(kind, pick.shape, FIRST_M2[kind], data.shares, split) });
@@ -258,6 +265,8 @@ export function Planner({ data, first, start, children }: Props) {
   // 그림에 놓인 것 가운데 AI가 추천한 제품. 직접 잰 것과 일반 크기는 세지 않는다.
   const fromAi = data.items.filter((i) => !pick.mine[i.key] && view.placed.some((p) => p.id === i.key)), allFirst = fromAi.every((i) => i.choices[pick.chosen[i.key]].rank === 1);
   const name = region.name, sel = selected && view.placed.find((p) => p.id === selected);
+  // 휴대폰에서는 고른 살림의 단추가 화면 아래에 붙는다. 그림이 그 뒤로 들어가지 않게 올린다.
+  useEffect(() => { if (selected && matchMedia('(max-width: 1023px)').matches) document.querySelector('.plan')?.scrollIntoView({ block: 'nearest' }); }, [selected]);
 
   return (
     <>
@@ -281,7 +290,7 @@ export function Planner({ data, first, start, children }: Props) {
             {load?.state === 'slow' && <p className="notice">{regionName(load.slug)} 자료를 가져오고 있어요. 아래는 아직 {name} 방이에요.</p>}
             {load?.state === 'failed' && <div className="notice"><p>{regionName(load.slug)} 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 {name} 방이에요.</p><button type="button" className="dt-btn dt-btn--weak" onClick={load.again}>다시 가져오기</button></div>}
           </div>
-          {opened && opened.pick === pick && <p className="notice" role="status">{opened.sent && '보내 준 방을 그대로 열었어요. '}{opened.gone.length > 0 && `${josa(list(opened.gone), '은/는')} 이번 주 순위에서 빠져서 1위 제품으로 놓았어요.`}</p>}
+          {opened && opened.pick === pick && <p className="notice" role="status">{opened.sent && '보내 준 방을 그대로 열었어요. '}{opened.gone.length > 0 && `${josa(list(opened.gone), '은/는')} 이번 주 순위에서 빠져서 1위 제품으로 바꿔 놨어요.`}</p>}
           {!goal ? (
             <div className="empty">
               <Icon name="room" size={32} />
@@ -294,25 +303,26 @@ export function Planner({ data, first, start, children }: Props) {
             <>
               <div className="result" role="status">
                 <h2 tabIndex={-1}>{slow ? '놓을 자리를 찾고 있어요' : title}</h2>
-                {slow ? <p>조금만 기다려 주세요.</p> : note && <p>{note}</p>}
+                {slow ? <p>금방 끝나요.</p> : note && <p>{note}</p>}
                 {swapped && swapped.after === pick && !busy && <p className="undo"><span>{swapped.text} {swapped.urls.map((u) => <a key={u} href={u} className="sub">GenRank {data.week} </a>)}</span><button type="button" autoFocus className="dt-btn dt-btn--weak dt-btn--s" onClick={() => { setMoved(false); setPick(swapped.before); setSwapped(null); }}>되돌리기</button></p>}
                 {!slow && moved && issues.length > 0 && <ul>{issues.map((i) => { const o = i.kind === 'front' ? shut(i.ids[0]) : null; return <li key={i.kind + i.ids}>{say(i, label)}{o && `. 문이 ${o.angle}도까지만 열려요`}</li>; })}</ul>}
               </div>
+              {bed && !solid && !slow && <button type="button" className="dt-btn dt-btn--weak lie-now" disabled={busy} onClick={() => open3d('lie')}><Icon name="bed" />이 {where}에 누워 보기</button>}
               <RoomPlan busy={busy} home={view.home} placed={view.placed} outside={view.left} items={view.items} issues={issues} zones={zones} label={label} selected={selected} lie={lie}
                 onSelect={setSelected} onMove={move} onTurn={turn} onRemove={remove} onBring={bring} doors={doors}
-                solid={solid ? { ceiling: pick.ceiling, mattress: data.mattress, sink: data.fixtures.sink.h, shot, openable: withDoors, tall: cm, onDoor: toggle } : null} onMode={see}
+                solid={solid ? { first: first3d, ceiling: pick.ceiling, mattress: data.mattress, sink: data.fixtures.sink.h, shot, openable: withDoors, tall: cm, onDoor: toggle } : null} onMode={(to3d) => (to3d ? open3d() : see(false))}
                 after={!busy && !moved && view.left.length > 0 && <Swaps data={data} pick={pick} swaps={view.swaps} label={label} onSwap={swap} />}>
                 {fromAi.length > 0 && <p className="from">AI가 {allFirst ? '1위로 꼽은' : '추천한'} 살림 {fromAi.length}개를 실제 크기로 놓았어요. <a href="https://www.genrank.com/ko-kr">GenRank {data.week}</a></p>}
-                {view.home.spaces.length === 1 ? <p className="scale num">방 가로 {(view.home.spaces[0].room.w / 100).toFixed(1)}m, 세로 {(view.home.spaces[0].room.h / 100).toFixed(1)}m, 살림 놓을 바닥 <Area v={view.m2} /></p>
-                  : <p className="scale num">{view.home.spaces.map((s, i) => <span key={s.id}>{i > 0 && ', '}{s.name} <Area v={Math.round(spaceArea(s) * 10) / 10} /></span>)}</p>}
+                {roomsOf(view.home).length === 1 ? <p className="scale num">방 가로 {(view.home.spaces[0].room.w / 100).toFixed(1)}m, 세로 {(view.home.spaces[0].room.h / 100).toFixed(1)}m, 살림 놓을 바닥 <Area v={view.m2} /></p>
+                  : <p className="scale num">{roomsOf(view.home).map((s, i) => <span key={s.id}>{i > 0 && ', '}{s.name} <Area v={Math.round(spaceArea(s) * 10) / 10} /></span>)}</p>}
                 {solid && tops.length > 0 && <div className="heights">
                   <p className="num">{pick.fixed.length > 0 && '원래 있는 것을 빼면 '}{josa(label(tops[0].id), '이/가')} 가장 높아요. {tops[0].h}cm{pick.ceiling > tops[0].h! ? `이고 천장까지 ${pick.ceiling - tops[0].h!}cm 남아요.` : '예요.'}</p>
-                  {rough.length > 0 && <p className="sub">{`${josa(list(rough), '은/는')} 높이를 확인하지 못해 어림한 높이로 그렸어요.`}</p>}
+                  {rough.length > 0 && <p className="sub">{`${josa(list(rough), '은/는')} 높이를 아직 몰라서 어림해 그렸어요.`}</p>}
                 </div>}
-                {!pick.own && goal.count < 10 && <p className="share">계약 {goal.count}건만 보고 그린 크기라 실제 방과 차이가 클 수 있어요.</p>}
+                {!pick.own && goal.count < 10 && <p className="share">계약 {goal.count}건뿐이라 실제 방과 많이 다를 수 있어요.</p>}
               </RoomPlan>
 
-              <div className="tools">
+              <div className={sel ? 'tools tools-on' : 'tools'}>
                 {sel ? (
                   <>
                     <b>{label(sel.id)}</b>
@@ -321,16 +331,16 @@ export function Planner({ data, first, start, children }: Props) {
                         <button key={i} type="button" className="dt-btn dt-btn--weak dt-btn--icon" aria-label={`${label(sel.id)} ${t} 10cm 옮기기`} onClick={() => move(sel.id, sel.rect.x + x, sel.rect.y + y)}><Icon name={i} /></button>)}
                     </div>
                   </>
-                ) : solid ? <p className="sub">살림을 옮기려면 위에서 놓기로 돌아가요.</p> : <p id="how-to-move" className="sub">살림을 누르면 끌어서 옮기고 돌릴 수 있어요. 점선은 문을 열거나 지나갈 자리예요.</p>}
+                ) : solid ? <p className="sub">살림은 위에서 놓기에서 옮길 수 있어요.</p> : <p id="how-to-move" className="sub">살림을 눌러 옮기거나 돌려 보세요. 점선 자리는 비워 둬야 문이 열리고 지나갈 수 있어요.</p>}
                 {(sel || moved || withDoors.length > 0 || (!solid && view.placed.length > 0)) && (
                   <div className="keys">
                     {sel && opens[sel.id] ? <button type="button" className="dt-btn dt-btn--weak" onClick={() => toggle(sel.id)}><Icon name="door" />{ajar.includes(sel.id) ? '문 닫기' : '문 열기'}</button>
                       : !sel && withDoors.length > 0 && <button type="button" className="dt-btn dt-btn--weak" onClick={() => setAjar(allOpen ? [] : withDoors)}><Icon name="door" />{allOpen ? '문 모두 닫기' : '문 모두 열어 보기'}</button>}
                     {sel && <button type="button" className="dt-btn dt-btn--weak" onClick={() => turn(sel.id)}><Icon name="turn" />돌리기</button>}
                     {sel && <button type="button" className="dt-btn dt-btn--weak" onClick={() => remove(sel.id)}>빼기</button>}
-                    {sel && many && <label className="to-room"><span>놓을 곳</span><select value={spaceOf(view.home, sel.rect).id} onChange={(e) => bring(sel.id, e.target.value as SpaceId)}>{view.home.spaces.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>}
-                    {!sel && !solid && view.placed.length > 0 && <button type="button" className="dt-btn dt-btn--weak" onClick={() => { see(true); document.querySelector('.modes')?.scrollIntoView({ block: 'nearest' }); }}><Icon name="room" />3D로 체험하기</button>}
-                    {moved && !solid && <button type="button" className="dt-btn dt-btn--weak" onClick={run}>자동으로 다시 놓기</button>}
+                    {sel && view.home.spaces.length > 1 && <label className="to-room"><span>놓을 곳</span><select value={spaceOf(view.home, sel.rect).id} onChange={(e) => bring(sel.id, e.target.value as SpaceId)}>{view.home.spaces.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>}
+                    {!sel && !solid && view.placed.length > 0 && <button type="button" className="dt-btn dt-btn--weak" onClick={() => open3d()}><Icon name="room" />3D로 체험하기</button>}
+                    {moved && !solid && <button type="button" className="dt-btn dt-btn--weak" onClick={run}>알아서 다시 놓기</button>}
                   </div>
                 )}
               </div>
@@ -356,6 +366,7 @@ export function Planner({ data, first, start, children }: Props) {
             <section className="block" aria-labelledby="room-set">
               <h2 id="room-set">방 설정</h2>
               <RoomSize data={data} pick={pick} m2={goal.median ?? FIRST_M2[pick.kind]} onShape={(shape) => setPick({ ...pick, shape })} onOwn={(own) => setPick({ ...pick, own })} />
+              <Extras data={data} pick={pick} home={view.home} onPick={setPick} />
               <Fixtures data={data} pick={pick} home={view.home} label={label} onPick={setPick} />
 
               <div className="lie ceil">
@@ -372,14 +383,14 @@ export function Planner({ data, first, start, children }: Props) {
                   </div>
                 </div>
                 <p role="status">{place === 'bed' && bed ? (bed.d - cm >= 10 ? `침대 길이가 ${bed.d}cm라 누우면 ${bed.d - cm}cm가 남아요.` : `침대 길이가 ${bed.d}cm라 발이 닿거나 나올 수 있어요.`)
-                  : spot ? '살림 사이 바닥에도 누울 자리가 있어요.' : '바닥에는 이 키로 누울 자리를 못 찾았어요.'}</p>
+                  : spot ? '살림 사이 바닥에도 누울 자리가 있어요.' : '이 키로는 바닥에 누울 자리를 못 찾았어요.'}</p>
               </div>
 
               <div className="basis">
                 {pick.own ? <p>직접 넣은 크기로 그렸어요. 방과 화장실이 놓인 순서는 실제와 다를 수 있어요.</p> : (
                   <>
                     <p>{name}에서 보증금 {manwon(pick.deposit)} 이하, 월세 {pick.monthly - 10}만 원 초과 {manwon(pick.monthly)} 이하로 맺은 {kindOfHome} 계약 {goal.count.toLocaleString('ko')}건의 가운데 크기는 전용면적 <Area v={goal.median!} j="예요" />. {many ? <>그 안에 {pick.split ? '방, 주방, 화장실을' : `방 ${pick.kind}개와 거실 겸 주방, 화장실을`} 나눠 그렸어요.</> : <>전용면적에는 화장실과 주방도 들어가서, 어림한 몫 <Area v={data.bathKitchenEntry} j="를" /> 화장실, 주방, 현관으로 그렸어요.</>}</p>
-                    {pick.split && <p>계약 기록에는 분리형인지 적혀 있지 않아서 원룸 계약을 모두 셌어요. 주방은 전용면적의 {data.shares.split.part * 100}%로 어림했어요.</p>}
+                    {pick.split && <p>계약 기록에는 분리형인지 적혀 있지 않아서 원룸 계약을 모두 셌어요. 주방과 화장실은 LH 행복주택 평면의 면적표를 보고 어림했어요.</p>}
                     <p>계약 기록에는 방 개수가 없어요. 전용면적 <Area v={data.limits[1]} />까지를 원룸, <Area v={data.limits[2]} />까지를 투룸, 그보다 크면 쓰리룸으로 봤어요.</p>
                     <p className="sub">지난 계약 기록이라 지금 나온 매물과 달라요. {where} 모양과 화장실, 주방 자리는 어림해서 그린 것이고 실제 도면이 아니에요. 출처 <a href="https://rt.molit.go.kr/">국토교통부 실거래가</a>, {months(data.months)}.</p>
                   </>
@@ -394,8 +405,8 @@ export function Planner({ data, first, start, children }: Props) {
             <RegionPicks more region={region} week={data.week} />
           </> },
           { id: 'checks', name: '확인', icon: 'check', body: <Checks data={data} on={view.placed.map((p) => p.id)} /> },
-          { id: 'rooms', name: '비교', icon: 'rooms', count: rooms.length, body: rooms.length ? <Rooms rooms={rooms} itemsWith={(fixed) => itemsFor({ ...pick, fixed }, data)} known={moved || busy ? null : view} now={now} label={label} onOpen={openRoom} />
-            : <section className="block"><h2>담아 둔 방 비교</h2><p>그림 아래 이 방 담기를 누르면 여기에 모여요. 두 곳부터 나란히 비교할 수 있어요.</p></section> },
+          { id: 'rooms', name: '비교', icon: 'rooms', count: rooms.length, body: rooms.length ? <Rooms rooms={rooms} itemsWith={(r) => itemsFor({ ...pick, fixed: r.fixed, off: r.built ? [...pick.off, 'washer'] : pick.off }, data)} known={moved || busy ? null : view} now={now} label={label} onOpen={openRoom} />
+            : <section className="block"><h2>담아 둔 방 비교</h2><p>마음에 드는 방을 담으면 여기서 나란히 볼 수 있어요. 방 그림 아래에 담기 단추가 있어요.</p></section> },
         ]} />
       </div>
     </>

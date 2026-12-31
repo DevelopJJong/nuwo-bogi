@@ -113,7 +113,8 @@ export function unreached(room: Room, placed: Placed[], rules = RULES): string[]
   const left = new Set(need);
   for (let q = 0; q < queue.length && left.size; q++) {
     const i = queue[q] % nx, j = (queue[q] - i) / nx, x = xs[i], y = ys[j];
-    for (const p of left) if (p.zones.some((z) => x < z.x + z.w && z.x < x + k && y < z.y + z.h && z.y < y + k)) left.delete(p);
+    // 베란다 문은 앞에 서는 것으로는 모자라고, 문 폭 안으로 지나갈 수 있어야 한다
+    for (const p of left) if (p.id === 'to-balcony' ? x >= p.rect.x && x + k <= p.rect.x + p.rect.w && y === p.rect.y : p.zones.some((z) => x < z.x + z.w && z.x < x + k && y < z.y + z.h && z.y < y + k)) left.delete(p);
     for (let d = 0; d < 4; d++) {
       const a = i + (d === 0 ? 1 : d === 1 ? -1 : 0), b = j + (d === 2 ? 1 : d === 3 ? -1 : 0), n = b * nx + a;
       if (a < 0 || b < 0 || a >= nx || b >= ys.length || seen[n]) continue;

@@ -63,21 +63,37 @@ export function pathTo(g: Ground, from: Point, to: Point): Point[] {
   return out;
 }
 
+/** 두 점을 이은 선이 네모를 지나는지 */
+const crosses = (r: Rect, a: Point, b: Point) => {
+  let from = 0, to = 1;
+  for (const [p, d, lo, hi] of [[a.x, b.x - a.x, r.x, r.x + r.w], [a.y, b.y - a.y, r.y, r.y + r.h]]) {
+    if (!d) { if (p < lo || p > hi) return false; continue; }
+    const s = (lo - p) / d, e = (hi - p) / d; from = Math.max(from, Math.min(s, e)); to = Math.min(to, Math.max(s, e));
+  }
+  return from <= to;
+};
 /** 처음 설 자리와 볼 곳. 현관에서 걸어 들어올 수 있는 방 안에서, 살림이 가장 많이 한눈에 보이는 자리 */
-export function entrance(home: Home, g: Ground, part: Rect, placed: Placed[] = []): { spot: Point; look: Point } | null {
+export function entrance(home: Home, g: Ground, part: Rect, placed: Placed[] = [], tall: Rect[] = []): { spot: Point; look: Point } | null {
   const door = home.doors.find((d) => d.out), all = free(g);
   if (!all.length) return null;
   const from = closest(g, all, door ? { x: door.x + door.len / 2, y: door.y - 30 } : { x: 40, y: home.h - 40 }), { line } = reach(g, from);
-  const rooms = home.spaces.map((s) => ({ x: s.x, y: s.y, w: s.room.w, h: s.room.h })).filter((r) => r.x < part.x + part.w - 1 && part.x < r.x + r.w - 1 && r.y < part.y + part.h - 1 && part.y < r.y + r.h - 1), room = rooms[0] ?? part;
-  const within = (list: number[]) => list.filter((i) => off(room, at(g, i).x, at(g, i).y) === 0), list = [within(line), within(all), line].find((l) => l.length)!;
+  const rooms = home.spaces.map((s) => ({ x: s.x, y: s.y, w: s.room.w, h: s.room.h })).filter((r) => r.x < part.x + part.w - 1 && part.x < r.x + r.w - 1 && r.y < part.y + part.h - 1 && part.y < r.y + r.h - 1).sort((a, b) => b.w * b.h - a.w * a.h), room = rooms[0] ?? part; // 여럿이면 넓은 방부터
+  const within = (list: number[]) => list.filter((i) => off(room, at(g, i).x, at(g, i).y) === 0), list = [within(line), within(all), line].find((l) => l.length)!, walls = wallsOf(home).filter((w) => w.door !== 'in');
+  // 설 자리는 20cm마다 하나씩만 본다. 좁아서 하나도 안 걸리면 다 본다
+  const some = list.filter((i) => !((i % g.cols) % 2) && !(Math.floor(i / g.cols) % 2)), spots = some.length ? some : list;
   const mids = placed.map((p) => ({ x: p.rect.x + p.rect.w / 2, y: p.rect.y + p.rect.h / 2 })).filter((p) => off(room, p.x, p.y) === 0), mid = { x: room.x + room.w / 2, y: room.y + room.h / 2 };
   let best = { spot: at(g, list[0]), look: mid }, top = -Infinity;
-  for (const i of list) {
-    const spot = at(g, i);
+  for (const i of spots) {
+    const spot = at(g, i), by = walls.filter((w) => off(w, spot.x, spot.y) < 85);
+    // 키 큰 살림에 가린 것은 세지 않고, 코앞에 있는 살림을 보고 서지 않는다
+    const seen = mids.filter((m) => !tall.some((r) => off(r, m.x, m.y) > 0 && crosses(r, spot, m))), close = placed.map((p) => ({ x: Math.min(p.rect.x + p.rect.w, Math.max(p.rect.x, spot.x)), y: Math.min(p.rect.y + p.rect.h, Math.max(p.rect.y, spot.y)) })).filter((q) => Math.hypot(q.x - spot.x, q.y - spot.y) < 75);
     for (let k = 0; k < 16; k++) {
       const a = (k * Math.PI) / 8, dx = Math.cos(a), dy = Math.sin(a);
       let score = 0;
-      for (const m of mids) { const d = Math.hypot(m.x - spot.x, m.y - spot.y), front = ((m.x - spot.x) * dx + (m.y - spot.y) * dy) / d; if (d > 90 && front > 0.84) score += 1 + (front > 0.93 ? 0.3 : 0); }
+      // 보는 쪽 가까이에 벽이 있으면 화면이 벽으로 찬다
+      for (const t of [-0.45, 0, 0.45]) if (by.some((w) => crosses(w, spot, { x: spot.x + Math.cos(a + t) * 85, y: spot.y + Math.sin(a + t) * 85 }))) score -= 0.7;
+      for (const q of close) { const d = Math.hypot(q.x - spot.x, q.y - spot.y) || 1; if (((q.x - spot.x) * dx + (q.y - spot.y) * dy) / d > 0.7) score -= 0.9; }
+      for (const m of seen) { const d = Math.hypot(m.x - spot.x, m.y - spot.y), front = ((m.x - spot.x) * dx + (m.y - spot.y) * dy) / d; if (d > 90 && front > 0.84) score += 1 + (front > 0.93 ? 0.3 : 0); }
       // 살림이 없으면 방 가운데를 멀리서 본다
       score += (((mid.x - spot.x) * dx + (mid.y - spot.y) * dy) / 1000) * 2;
       if (score > top) { top = score; best = { spot, look: { x: spot.x + dx * 100, y: spot.y + dy * 100 } }; }

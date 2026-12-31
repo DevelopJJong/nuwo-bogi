@@ -13,6 +13,7 @@ const parts = [['data', '쓰는 자료'], ['room', '방 크기'], ['place', '살
 const asked = [...new Map([...items.map((i) => i.question), ...week.checks.map((c) => week.items[c.q]), week.items.town].map((q) => [q.url, q])).values()];
 const usesOf = (url: string) => list([...items.filter((i) => i.question.url === url).map((i) => i.label), ...(week.checks.some((c) => week.items[c.q].url === url) ? ['확인할 것'] : []), ...(week.items.town.url === url ? ['지역 페이지'] : [])]);
 
+const baths = rules.split_plans.map((p) => p[3]).map((n) => Math.round(n * 10) / 10);
 export default function How() {
   return (
     <main className="page">
@@ -38,8 +39,9 @@ export default function How() {
             <p>계약 기록에는 방 개수가 없어요. 그래서 전용면적 <Area v={rules.homes[1].to_m2!} />까지를 원룸, <Area v={rules.homes[2].to_m2!} />까지를 투룸, 그보다 크면 쓰리룸으로 봐요. 넓은 원룸이나 작은 쓰리룸은 다르게 나뉠 수 있어요.</p>
             <p>전용면적에는 화장실과 주방도 들어가요. 원룸은 화장실 <Area v={rules.homes[1].bath} />, 싱크대 <Area v={rules.homes[1].sink!} />, 현관 <Area v={rules.homes[1].entry!} j="를" /> 더한 <Area v={B} j="를" /> 화장실, 주방, 현관으로 그리고, 남은 넓이를 살림 놓을 방으로 그려요. <Area v={B} j="는" /> 어림한 값이에요.</p>
             <p>투룸과 쓰리룸은 화장실 <Area v={rules.homes[2].bath} />와 <Area v={rules.homes[3].bath} j="를" /> 빼고, 남은 넓이를 방 두세 개와 거실 겸 주방으로 나눠요. 거실 벽에 길이 {rules.homes[2].sink_cm}cm, {rules.homes[3].sink_cm}cm 싱크대를 놓고 그 앞 {rules.fixtures.sink.front}cm를 비워요.</p>
-            <p>분리형 원룸은 방과 주방 사이에 문이 있는 원룸이에요. 계약 기록에는 분리형인지 적혀 있지 않아서 같은 원룸 계약의 크기를 써요. 주방은 전용면적의 {rules.split.part * 100}%, 적어도 <Area v={rules.split.least} j="로" /> 어림하고, 냉장고와 세탁건조기를 주방에 먼저 놓아 봐요.</p>
+            <p>분리형 원룸은 방과 주방 사이에 문이 있는 원룸이에요. 계약 기록에는 분리형인지 적혀 있지 않아서 같은 원룸 계약의 크기를 써요. LH 행복주택 평면 {rules.split_plans.length}개의 면적표를 보니 현관을 더한 주방은 전용면적의 {Math.round(rules.split.part * 100)}%가 가운데였고, 욕실은 집이 커져도 {Math.min(...baths)}~{Math.max(...baths)}㎡였어요. 그래서 주방을 {Math.round(rules.split.part * 100)}%, 욕실을 좁은 쪽인 <Area v={rules.split.bath} j="로" /> 그려요. 민간 원룸은 이와 다를 수 있어요. 냉장고와 세탁건조기를 주방에 먼저 놓아 봐요.</p>
             <p>계약 기록에는 방 모양도 없어요. 네모, 길쭉, ㄱ자는 고른 대로 같은 넓이로 그린 것이고 실제 도면이 아니에요. 방마다 문은 왼쪽 아래 구석에 있다고 봐요. 방, 거실, 화장실, 싱크대 크기는 직접 잰 값으로 바꿀 수 있어요.</p>
+            <p>베란다와 싱크대 아래 세탁기도 계약 기록에 없어서, 있다고 고른 때만 그려요. 베란다는 방 위쪽 벽 너머에 깊이 {rules.balcony.deep}cm로 붙이고 방 크기는 줄이지 않아요. 세탁기가 든 싱크대는 가로를 {rules.built.counter}cm까지 늘리고, 원룸에서는 그만큼 화장실을 줄여요. 두 길이는 어림한 값이에요. 세탁기는 <a href={rules.built.source}>빌트인용 제품</a> 크기인 가로 {rules.built.w}cm, 깊이 {rules.built.d}cm로 봐요.</p>
           </section>
 
           <section className="block" aria-labelledby="place">

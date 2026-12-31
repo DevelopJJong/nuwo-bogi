@@ -29,7 +29,7 @@ export function countTopic(topic, weeks, models) {
       seen.add(r.model_id);
       if (r.status !== 'ok') continue;
       answers++;
-      if (topic.words.test(r.response_text ?? '')) said++;
+      if (r.topics ? r.topics.includes(topic.id) : topic.words.test(r.response_text ?? '')) said++;
     }
   }
   return { answers, said };

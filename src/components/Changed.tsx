@@ -18,7 +18,7 @@ export function Changed({ data, chosen, onPut }: { data: PlannerData; chosen: Re
   return (
     <section className="block" aria-labelledby="changed">
       <h2 id="changed">지난번 살림 중 순위가 바뀐 것</h2>
-      <p className="lead">{last.week}에 보고 간 살림을 {data.week} 순위와 견줬어요.</p>
+      <p className="lead">{last.week}에 보고 간 살림을 {data.week} 순위와 비교했어요.</p>
       <ul className="changed">
         {moved.map((m) => <li key={m.key}><p><b>{m.label}</b> {m.name}</p><p className="sub">{m.now ? `${m.before}위에서 ${m.now}위로 ${m.now < m.before ? '올랐어요' : '내려갔어요'}.` : `${m.before}위였는데 이번에는 5위 안에 없어요.`} <a href={m.url}>GenRank {data.week}</a></p></li>)}
       </ul>

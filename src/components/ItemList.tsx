@@ -8,7 +8,7 @@ import { nextId, THING_FIELDS } from './Fixtures.tsx';
 import { SizeFields } from './SizeFields.tsx';
 
 const BRAND_ONLY = ['wardrobe', 'desk', 'sofa'];
-const about = (c: Choice) => c.onTop ? '책상 위에 올리는 제품이라 바닥에 그리지 않아요' : c.place ? `${sizeText(c.w, c.d)}${c.variant ? `, ${c.variant}` : ''}` : '크기 확인 전이라 방에 놓을 수 없어요';
+const about = (c: Choice) => c.onTop ? '책상 위에 올리는 제품이라 바닥 자리는 안 써요' : c.place ? `${sizeText(c.w, c.d)}${c.variant ? `, ${c.variant}` : ''}` : '크기 확인 전이라 아직 못 놓아요';
 const without = (mine: Pick['mine'], key: string) => Object.fromEntries(Object.entries(mine).filter(([k]) => k !== key));
 
 /** 살림 하나. AI가 추천한 제품에서 고르거나, 가진 것을 재서 넣는다. */
@@ -26,7 +26,7 @@ function Row({ info, week, pick, left, where, onPick }: { info: ItemInfo; week: 
       {mine ? <p className="item-name">직접 잰 {info.label}</p>
         : <p className="item-name">{c.name}{c.drawnAs && <span className="sub">{BRAND_ONLY.includes(info.key) ? '추천은 브랜드까지예요. ' : ''}{c.drawnAs} 크기로 그렸어요.</span>}</p>}
       <div className="item-foot">
-        {mine ? <p className="sub">AI 추천 대신 직접 넣은 크기로 놓았어요.</p> : <p className="sub">AI 추천 {c.rank}위, 답변 {info.question.answers}개 중 {c.mentions}개<br /><a href={info.question.url}>GenRank {week}</a></p>}
+        {mine ? <p className="sub">AI 직접 넣은 크기로 놨어요.</p> : <p className="sub">AI 추천 {c.rank}위, 답변 {info.question.answers}개 중 {c.mentions}개<br /><a href={info.question.url}>GenRank {week}</a></p>}
         <button type="button" className="dt-btn dt-btn--weak dt-btn--s" aria-expanded={open} aria-controls={id} aria-label={`${info.label} 다른 제품이나 직접 잰 크기로 바꾸기`} onClick={() => setOpen(!open)}>{open ? '접기' : '바꾸기'}</button>
       </div>
       <div id={id} hidden={!open} className="choices">
@@ -44,7 +44,7 @@ function Row({ info, week, pick, left, where, onPick }: { info: ItemInfo; week: 
           </label>
         </div>
         {mine && <SizeFields name={info.label} value={{ ...mine, h: mine.h ?? c.place!.h! }} fields={THING_FIELDS} onChange={(m) => onPick({ ...pick, mine: { ...pick.mine, [info.key]: m } })} />}
-        <p className="sub"><a href={`/item/${info.key}`}>{info.label} 1~{info.choices.length}위 크기 견주기</a></p>
+        <p className="sub"><a href={`/item/${info.key}`}>{info.label} 1~{info.choices.length}위 크기 비교하기</a></p>
         <p className="sub">크기 출처: {info.choices.filter((x) => x.source && (x.rank <= 3 || x.place)).map((x, i) => <span key={x.id}>{i > 0 && ', '}<a href={x.source!}>{x.rank}위 {x.sourceBy === '판매처' ? '판매처' : '제조사'}</a></span>)}</p>
       </div>
     </li>
@@ -59,7 +59,7 @@ function AddMore({ pick, onPick }: { pick: Pick; onPick: (p: Pick) => void }) {
       <label className="add-name"><span>이름</span><input value={name} maxLength={NAME} onChange={(e) => setName(e.target.value)} /></label>
       <SizeFields name="새 살림" value={size} fields={THING_FIELDS} onChange={setSize} />
       <button type="submit" className="dt-btn dt-btn--weak" disabled={!ok || full}>내 살림 놓기</button>
-      <p className="sub">{full ? `내 살림은 ${MAX_MORE}개까지 놓을 수 있어요.` : '이름은 피아노, 화장대처럼 적어 주세요. 앞에 비울 자리는 문을 열거나 앉는 데 쓰는 자리예요.'}</p>
+      <p className="sub">{full ? `내 살림은 ${MAX_MORE}개까지 놓을 수 있어요.` : '피아노나 화장대처럼 적으면 돼요. 앞에 비울 자리는 문을 열거나 앉을 때 필요한 만큼이에요.'}</p>
     </form>
   );
 }
@@ -69,10 +69,10 @@ export function ItemList({ data, pick, left, where, onPick }: { data: PlannerDat
   return (
     <section className="block" aria-labelledby="items">
       <h2 id="items">{where}에 놓은 살림</h2>
-      <p className="lead">AI가 추천한 제품을 실제 크기로 놓았어요. 다른 순위로 바꾸거나, 가진 살림을 재서 넣거나, 뺄 수 있어요.</p>
+      <p className="lead">AI가 추천한 제품을 실제 크기로 놓았어요. 다른 제품으로 바꾸거나 필요 없는 건 빼 보세요. 이미 가진 살림은 재서 넣으면 돼요.</p>
       <ul className="items">{data.items.map((i) => <Row key={i.key} info={i} week={data.week} pick={pick} left={left.includes(i.key)} where={where} onPick={onPick} />)}</ul>
       <h3 id="extra">더 놓아 보기</h3>
-      <p className="sub">AI 추천이 아니라 일반 크기예요. 놓은 뒤에 실제 크기로 고칠 수 있어요.</p>
+      <p className="sub">AI AI 추천은 아니고 흔한 크기예요. 놓은 뒤에 실제 크기로 고칠 수 있어요.</p>
       <div className="chips" role="group" aria-labelledby="extra">
         {data.extras.map((e) => { const has = pick.extras.includes(e.key); return (
           <button key={e.key} type="button" className="dt-chip dt-chip--l" aria-pressed={has} onClick={() => onPick({ ...pick, extras: has ? pick.extras.filter((x) => x !== e.key) : [...pick.extras, e.key], mine: without(pick.mine, e.key) })}>{e.label}</button>); })}

@@ -28,7 +28,7 @@ export function RoomSize({ data, pick, m2, onShape, onOwn }: { data: PlannerData
             <li><b>화장실</b><SizeFields name="화장실" value={own.bath} fields={wide(BATH)} onChange={(bath) => onOwn({ ...own, bath })} /></li>
             <li><b>싱크대</b><SizeFields name="싱크대" value={{ w: own.sink }} fields={[{ key: 'w', label: '가로', ...SINK }]} onChange={(v) => onOwn({ ...own, sink: v.w })} /></li>
           </ul>
-          <p className="sub">벽에서 벽까지 잰 길이를 넣어 주세요. 방문은 방마다 왼쪽 아래 구석에 있다고 보고 놓아요.</p>
+          <p className="sub">벽에서 벽까지 잰 길이를 넣어 주세요. 방문은 왼쪽 아래 구석에 있다고 보고 그려요.</p>
         </>
       ) : (
         <div className="shape">

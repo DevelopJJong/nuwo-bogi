@@ -88,7 +88,7 @@ function Shape({ it }: { it: Item }) {
 }
 
 /** 싱크대. 개수대와 화구 */
-const Counter = ({ w, d }: { w: number; d: number }) => {
+const Counter = ({ w, d, built }: { w: number; d: number; built?: boolean }) => {
   const s = Math.min(44, w * 0.44), y = d * 0.24, h = d * 0.56, hob = Math.min(48, w - s - 20), r = Math.min(9, hob * 0.24), two = hob > 34;
   return <>
     <rect width={w} height={d} rx="2" className="pl-paper" />
@@ -96,6 +96,8 @@ const Counter = ({ w, d }: { w: number; d: number }) => {
     <path d={`M${7 + s / 2} ${y - 5}v11`} className="pl-tap" />
     {hob > 16 && <><rect x={w - hob - 6} y={y - 2} width={hob} height={h + 4} rx="4" className="pl-ink" />
       {(two ? [0.29, 0.71] : [0.5]).map((k) => <circle key={k} cx={w - hob - 6 + hob * k} cy={y + h / 2} r={r} className="pl-ring" />)}</>}
+    {/* 싱크대 아래 세탁기 문 */}
+    {built && <path d={`M${w - 51} ${d + 1.5}h42`} className="pl-under" />}
   </>;
 };
 /** 화장실 바닥 타일과 변기, 세면대. 실제 배치가 아니라 화장실이라는 표시다. */
@@ -158,8 +160,8 @@ export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, 
         <pattern id={hatch} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" className="pl-hatch" /></pattern>
       </defs>
       {spaces.map((s) => <g key={s.id} transform={`translate(${s.x} ${s.y})`}>
-        <path d={outline(s.room)} className="pl-floor" />
-        <path d={Array.from({ length: Math.floor((s.room.w - 1) / 90) }, (_, i) => `M${(i + 1) * 90} ${s.room.notch && (i + 1) * 90 > s.room.w - s.room.notch.w ? s.room.notch.h : 0}V${s.room.h}`).join('')} className="pl-seam" />
+        <path d={outline(s.room)} className={s.id === 'balcony' ? 'pl-tile' : 'pl-floor'} />
+        {s.id !== 'balcony' && <path d={Array.from({ length: Math.floor((s.room.w - 1) / 90) }, (_, i) => `M${(i + 1) * 90} ${s.room.notch && (i + 1) * 90 > s.room.w - s.room.notch.w ? s.room.notch.h : 0}V${s.room.h}`).join('')} className="pl-seam" />}
       </g>)}
       {box && <rect x={box.x} y={box.y} width={box.w} height={box.h} className="pl-floor" />}
       {entry && <rect x={entry.x} y={entry.y} width={entry.w} height={entry.h} className="pl-tile" />}
@@ -170,7 +172,9 @@ export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, 
       {/* 방문은 방마다 왼쪽 아래 구석. 문이 열리는 80cm를 비워 둔다 */}
       {wallsOf(home).map((r, i) => (!r.door || r.door === 'out') && <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} className={r.door ? 'pl-sill' : 'pl-solid'} />)}
       {doors.map((d, i) => d.swing && <path key={i} d={swing(d)} className="pl-door" />)}
-      {counter && <g transform={turned(counter, counterTurn(counter))}><Counter w={Math.max(counter.w, counter.h)} d={Math.min(counter.w, counter.h)} /></g>}
+      {/* 베란다로 나가는 미닫이 유리문 두 짝 */}
+      {doors.map((d, i) => d.glass && <g key={i} className="pl-paper"><rect x={d.x} y={d.y - 3} width={d.len * 0.54} height="3" /><rect x={d.x + d.len * 0.46} y={d.y} width={d.len * 0.54} height="3" /></g>)}
+      {counter && <g transform={turned(counter, counterTurn(counter))}><Counter w={Math.max(counter.w, counter.h)} d={Math.min(counter.w, counter.h)} built={home.built} /></g>}
       {placed.map((p) => { const it = items.find((i) => i.id === p.id); return it && <g key={p.id} transform={turned(p.rect, p.turn)}><Shape it={it} /></g>; })}
       {ajar && placed.map((p) => { const it = items.find((i) => i.id === p.id), open = ajar[p.id]; return it && open && <g key={p.id} transform={turned(p.rect, p.turn)}>
         {leavesOf(it).map((l, i) => {

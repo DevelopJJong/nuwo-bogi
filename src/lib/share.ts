@@ -7,7 +7,7 @@ import { SHAPES, type Shape } from './rooms.ts';
 import { itemsFor, type Fix, type FixKind, type Mine, type More, type Pick } from './start.ts';
 
 /** 직접 넣는 크기(cm)의 범위 */
-export const OWN = { min: 150, max: 1200 }, BATH = { min: 80, max: 400 }, SINK = { min: 0, max: 400 }, THING = { min: 10, max: 400 }, CEILING = { min: 150, max: 400 }, FRONT = { min: 0, max: 200 };
+export const OWN = { min: 150, max: 1200 }, BATH = { min: 80, max: 400 }, SINK = { min: 0, max: 400 }, THING = { min: 10, max: 400 }, CEILING = { min: 150, max: 400 }, BALCONY = { min: 80, max: 300 }, FRONT = { min: 0, max: 200 };
 export const MAX_MORE = 8, MAX_FIXED = 6, NAME = 10;
 const within = (n: number, r: { min: number; max: number }) => Number.isInteger(n) && n >= r.min && n <= r.max;
 export const okOwn = (n: number) => within(n, OWN);
@@ -37,6 +37,8 @@ export function encode({ slug, pick, at }: Omit<Shared, 'gone'>, data: PlannerDa
   if (mine.length) q.set('mine', mine.join('_'));
   if (pick.more.length) q.set('more', pick.more.map((m) => [m.id, m.name, m.w, m.d, m.front, ...(m.h ? [m.h] : [])].join('.')).join('_'));
   if (pick.fixed.length) q.set('fix', pick.fixed.map((f) => [f.id, f.kind, f.w, f.d, f.front, Math.round(f.x), Math.round(f.y), f.turn, ...(f.h || f.swing ? [f.h ?? data.fixtures[f.kind].h] : []), ...(f.swing ? [1] : [])].join('.')).join('_'));
+  if (pick.balcony) q.set('b', String(pick.balcony));
+  if (pick.built) q.set('bw', '1');
   if (pick.ceiling !== data.ceiling) q.set('z', String(pick.ceiling));
   if (at) q.set('at', at.map((p) => [p.id, Math.round(p.rect.x), Math.round(p.rect.y), p.turn].join('.')).join('_'));
   return q.toString();
@@ -72,7 +74,7 @@ export function decode(hash: string, start: Pick, data: PlannerData): Shared | n
   }
   const pick: Pick = {
     kind, split: kind === 1 && q.get('sp') === '1', deposit: num('d', data.deposits, start.deposit), monthly: num('m', data.rents, start.monthly),
-    shape: Object.hasOwn(SHAPES, shape) ? shape as Shape : start.shape, own: ownOf(parts('own'), kind), chosen, mine, more, fixed, ceiling: within(Number(q.get('z')), CEILING) ? Number(q.get('z')) : data.ceiling,
+    shape: Object.hasOwn(SHAPES, shape) ? shape as Shape : start.shape, own: ownOf(parts('own'), kind), chosen, mine, more, fixed, balcony: within(Number(q.get('b')), BALCONY) ? Number(q.get('b')) : 0, built: q.get('bw') === '1', ceiling: within(Number(q.get('z')), CEILING) ? Number(q.get('z')) : data.ceiling,
     off: [...new Set(parts('off'))].filter((k) => data.items.some((i) => i.key === k)),
     extras: [...new Set(parts('add'))].filter((k) => data.extras.some((e) => e.key === k)),
   };

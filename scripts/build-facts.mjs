@@ -1,6 +1,6 @@
-// 모아 둔 원본(data/raw)에서 화면이 읽을 주별 결과를 만든다. 답변 원문은 넣지 않는다.
+// 주별 기록(data/tally)과 계약 목록(data/contracts.json.gz)에서 화면이 읽을 결과를 만든다. 답변 글은 여기 들어오지 않는다.
 //   npm run facts  →  data/weeks/{주}.json
-import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { rankWindow } from './lib/score.mjs';
 import { ITEM_QUESTIONS, REGION_LEAVES, WINDOW } from './lib/questions.mjs';
 import { REGIONS, SIDOS } from './lib/regions.mjs';
@@ -8,24 +8,25 @@ import { weekLabel, weekText } from './lib/week.mjs';
 import { leastFloor, swapFloors } from './lib/least.mjs';
 import { candidates, firstSet, toItem } from '../src/lib/furnish.ts';
 import { TOPICS, countTopic } from './lib/topics.mjs';
+import { readWeek, TALLY, unpack, weeksIn } from './lib/tally.mjs';
+import { readContracts } from './lib/contracts.mjs';
 
-const RAW = 'data/raw';
 const json = async (p) => JSON.parse(await readFile(p, 'utf8'));
-const maybe = (p) => json(p).catch(() => null);
 const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
 const round = (n, d = 1) => (n == null ? null : Math.round(n * 10 ** d) / 10 ** d);
 
-const models = await json(`${RAW}/genrank/models.json`);
-const regionLeaves = await json(`${RAW}/genrank/regions.json`);
-const weeksOnDisk = (await readdir(`${RAW}/genrank`)).filter((f) => /^\d{4}-\d\d-\d\d$/.test(f)).sort().reverse();
+const models = await json(`${TALLY}/models.json`);
+const regionLeaves = await json(`${TALLY}/regions.json`);
 const windowFrom = (w) => Array.from({ length: WINDOW }, (_, i) => new Date(Date.parse(w) - i * 7 * 864e5).toISOString().slice(0, 10));
-const load = (slug, week) => Promise.all(windowFrom(week).map((w) => maybe(`${RAW}/genrank/${w}/${slug}.json`)));
+const load = (slug, week) => Promise.all(windowFrom(week).map((w) => readWeek(w).then((q) => unpack(q[slug], slug))));
 
-// 전국 질문이 4주 모두 있는 가장 새 주를 쓴다. 덜 모였으면 지난주 결과가 그대로 남는다.
+// 전국 질문이 4주 모두 있고 지역 질문도 거의 다 모인 가장 새 주를 쓴다. 덜 모였으면 지난주 결과가 그대로 남는다.
+const regional = regionLeaves.flatMap((r) => r.leaves.filter((l) => REGION_LEAVES.includes(l.key)).map((l) => `${l.key}--${r.slug}`));
+const mostly = async (w) => { const q = await readWeek(w); return regional.filter((s) => q[s]).length >= regional.length * 0.95; };
 let week = null;
-for (const w of weeksOnDisk) {
+for (const w of await weeksIn()) {
   const sets = await Promise.all(Object.values(ITEM_QUESTIONS).map((s) => load(s, w)));
-  if (sets.every((s) => s.every(Boolean))) { week = w; break; }
+  if (sets.every((s) => s.every(Boolean)) && await mostly(w)) { week = w; break; }
 }
 if (!week) { console.error('전국 질문이 4주 치 모두 있는 주가 없어요. npm run collect:genrank 를 먼저 끝내 주세요.'); process.exit(1); }
 
@@ -51,10 +52,7 @@ for (const { slug, leaves } of regionLeaves) {
 }
 
 // 실거래가: 갱신 계약은 새로 방을 구하는 값이 아니라서 뺀다.
-const files = (await readdir(`${RAW}/rent`)).filter((f) => f.endsWith('.json'));
-const rent = (await Promise.all(files.map((f) => json(`${RAW}/rent/${f}`)))).flatMap((f) => f.rows.map((r) => ({ ...r, code: f.code, type: f.type, ym: f.ym })));
-const fresh = rent.filter((r) => r.contract !== '갱신' && r.area > 0);
-const months = [...new Set(rent.map((r) => r.ym))].sort();
+const { months, total: allContracts, rows: fresh } = await readContracts();
 const seoul = fresh.filter((r) => r.code.startsWith('11')); // 첫 화면 문장은 서울 계약으로 센다
 const pick = (deposit, monthly, rows = seoul) => rows.filter((r) => r.rent > monthly - 10 && r.rent <= monthly && r.deposit <= deposit);
 
@@ -108,7 +106,7 @@ const sidos = SIDOS.map((name) => { const l = cheap[name] ?? []; return { name, 
 const out = {
   week, label: weekLabel(week), text: weekText(week), built: new Date().toISOString(),
   source: { genrank: 'GenRank.com', rent: '국토교통부 실거래가' }, items, regions, areas: measured,
-  rent: { months, total: rent.length, used: fresh.length, seoul: seoul.length, sidoBudget, sidos, budget, count: mine.length, median: round(median(mine.map((r) => r.area))), byRegion },
+  rent: { months, total: allContracts, used: fresh.length, seoul: seoul.length, sidoBudget, sidos, budget, count: mine.length, median: round(median(mine.map((r) => r.area))), byRegion },
   fit: {
     set: set.map((s) => ({ item: s.item, rank: s.rank, name: s.name, drawnAs: s.size.drawnAs ?? null, w: s.size.w, d: s.size.d, source: s.size.source, checked: s.size.checked })),
     floor: all.m2, room: { w: all.w, h: all.h }, need, tooSmall: small(mine, need),

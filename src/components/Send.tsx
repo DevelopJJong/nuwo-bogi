@@ -2,7 +2,7 @@
 import { useState, type MouseEvent, type RefObject } from 'react';
 import type { PlannerData } from '@/lib/data.ts';
 import { picture } from '@/lib/picture.ts';
-import { tagsOf } from '@/lib/home.ts';
+import { isSplit, kindOf, roomsOf, tagsOf } from '@/lib/home.ts';
 import { unitStore } from '@/lib/saved.ts';
 import type { View } from '@/lib/start.ts';
 import { areaText } from '@/lib/words.ts';
@@ -34,10 +34,10 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
     if (!svg && !solid) return;
     setDrawing(true); setUrl('');
     try {
-      const { home, placed, m2 } = view, many = home.spaces.length > 1, at = svg?.viewBox.baseVal;
+      const { home, placed, m2 } = view, many = roomsOf(home).length > 1, at = svg?.viewBox.baseVal;
       const inside = (x: number, y: number) => !!at && x > at.x && y > at.y && x < at.x + at.width && y < at.y + at.height; // 한 방만 크게 보고 있을 때
       const blob = await picture(solid ?? svg!, {
-        title, lines: [about, `${many ? home.spaces.length === 2 ? '방과 주방' : `방 ${home.spaces.length - 1}개와 거실` : `가로 ${(home.spaces[0].room.w / 100).toFixed(1)}m, 세로 ${(home.spaces[0].room.h / 100).toFixed(1)}m`}, 살림 놓을 바닥 ${areaText(m2, unitStore.read())}`],
+        title, lines: [about, `${many ? isSplit(home) ? '방과 주방' : `방 ${kindOf(home)}개와 거실` : `가로 ${(home.spaces[0].room.w / 100).toFixed(1)}m, 세로 ${(home.spaces[0].room.h / 100).toFixed(1)}m`}, 살림 놓을 바닥 ${areaText(m2, unitStore.read())}`],
         labels: solid ? [] : [
           ...tagsOf(home, placed).map((t) => ({ text: [t.name], x: t.x, y: t.y })),
           ...placed.map((p) => ({ text: label(p.id) === '세탁건조기' ? ['세탁', '건조기'] : [label(p.id)], x: p.rect.x + p.rect.w / 2, y: p.rect.y + (p.id === 'bed' ? p.rect.h - 16 : p.rect.h / 2) })),
@@ -58,10 +58,10 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
 
   return (
     <div className="next">
-      <button type="button" className={main ? 'dt-btn dt-btn--primary' : 'dt-btn dt-btn--weak'} onClick={send}><Icon name="send" />일행에게 보내기</button>
+      <button type="button" className={main ? 'dt-btn dt-btn--primary' : 'dt-btn dt-btn--weak'} onClick={send}><Icon name="send" />같이 볼 사람에게 보내기</button>
       <button type="button" className="dt-btn dt-btn--weak" disabled={saved} onClick={() => { setUrl(''); setSaid(onSave()); }}><Icon name="add" />{saved ? '담은 방' : '이 방 담기'}</button>
       <button type="button" className="dt-btn dt-btn--weak" disabled={drawing} onClick={save}><Icon name="image" />그림 저장하기</button>
-      <p role="status" className="sub">{said || (saved ? '' : '방을 담아 두면 다른 방과 나란히 비교할 수 있어요.')}</p>
+      <p role="status" className="sub">{said || (saved ? '' : '담아 두면 다른 방과 비교할 수 있어요.')}</p>
       {url && <input readOnly value={url} aria-label="보낼 주소" onFocus={(e) => e.target.select()} />}
     </div>
   );

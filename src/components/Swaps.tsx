@@ -7,8 +7,8 @@ const whole = (w: number, d: number) => sizeText(w, d).replaceAll(' ', '\u00a0')
 
 /** 방 밖에 남은 살림이 있을 때, 바꾸면 들어가는 다른 순위 제품 */
 export function Swaps({ data, pick, swaps, label, onSwap }: { data: PlannerData; pick: Pick; swaps: Swap[] | null; label: (id: string) => string; onSwap: (s: Swap) => void }) {
-  if (!swaps) return <p className="sub" role="status">다른 순위 제품으로 바꾸면 들어가는지 찾고 있어요.</p>;
-  if (!swaps.length) return <p className="sub">크기를 아는 5위 안 제품으로 바꿔 봐도 들어가는 것은 못 찾았어요.</p>;
+  if (!swaps) return <p className="sub" role="status">바꾸면 들어가는 제품이 있는지 찾고 있어요.</p>;
+  if (!swaps.length) return <p className="sub">5위 안에서는 바꿔서 들어가는 제품을 못 찾았어요.</p>;
   return (
     <ul className="swaps">
       {swaps.map((s, n) => {
@@ -18,7 +18,7 @@ export function Swaps({ data, pick, swaps, label, onSwap }: { data: PlannerData;
           <li key={s.changes.map((c) => c.key + c.to).join()}>
             <p><b>{parts.length === 1 ? `${josa(parts[0].info.label, '을/를')} ${parts[0].to.rank}위로` : `${what}로 함께`} 바꾸면 {self ? '' : `${list(s.gets.map(label))}까지 `}들어가요</b></p>
             {parts.map((p) => (
-              <p key={p.info.key} className="sub">{p.to.name}{p.to.drawnAs && ` (${p.to.drawnAs} 크기)`}, {whole(p.now.w, p.now.d)}에서 {whole(p.to.w, p.to.d)}로 바뀌어요.{['fridge', 'washer'].includes(p.info.key) && ' 용량도 함께 확인하세요.'} <a href={p.info.question.url}>GenRank {data.week}</a></p>
+              <p key={p.info.key} className="sub">{p.to.name}{p.to.drawnAs && ` (${p.to.drawnAs} 크기)`}, {whole(p.now.w, p.now.d)}에서 {whole(p.to.w, p.to.d)}로 바뀌어요.{['fridge', 'washer'].includes(p.info.key) && ' 용량도 같이 봐 주세요.'} <a href={p.info.question.url}>GenRank {data.week}</a></p>
             ))}
             <button type="button" className={n === 0 ? 'dt-btn dt-btn--primary' : 'dt-btn dt-btn--weak'} onClick={() => onSwap(s)}>{what}로 바꾸기</button>
           </li>

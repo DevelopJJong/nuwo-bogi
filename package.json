@@ -9,6 +9,7 @@
   "scripts": {
     "collect:genrank": "node --env-file-if-exists=.env.local scripts/collect-genrank.mjs",
     "collect:rent": "node --env-file-if-exists=.env.local scripts/collect-rent.mjs",
+    "tally": "node scripts/tally.mjs",
     "facts": "node --no-warnings scripts/build-facts.mjs",
     "check:keys": "node scripts/check-keys.mjs",
     "check:pages": "node scripts/check-pages.mjs",

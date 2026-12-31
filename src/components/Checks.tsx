@@ -23,8 +23,8 @@ export function Checks({ data, on }: { data: PlannerData; on: string[] }) {
   );
   return (
     <section className="block" aria-labelledby="check">
-      <h2 id="check">결제하고 계약하기 전에 확인할 것</h2>
-      <p className="lead">방에 놓은 살림에 맞춰 골랐어요. 체크한 것은 이 기기에만 저장해요.</p>
+      <h2 id="check">돈 내기 전에 확인할 것</h2>
+      <p className="lead">지금 놓은 살림에 맞춰 골랐어요. 체크한 건 이 기기에만 남아요.</p>
       {group('살림을 사기 전', show.filter((c) => c.needs.length))}
       {group('집을 계약하고 이사하기 전', show.filter((c) => !c.needs.length))}
     </section>

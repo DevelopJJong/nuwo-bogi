@@ -6,6 +6,7 @@ import { createClient, QuotaExceeded } from './lib/genrank.mjs';
 import { ITEM_QUESTIONS, REGION_LEAVES, WINDOW } from './lib/questions.mjs';
 import { weekLabel } from './lib/week.mjs';
 import { pool } from './lib/pool.mjs';
+import { readWeek } from './lib/tally.mjs';
 
 const ROOT = 'data/raw/genrank';
 const exists = (p) => access(p).then(() => true, () => false);
@@ -34,8 +35,9 @@ regional.forEach((week, i) => {
   for (const r of places) for (const l of r.leaves) if (l.weeks_measured > i) jobs.push({ week, slug: `${l.key}--${r.slug}` });
 });
 
+// 원본이 없어도 주별 기록(data/tally)에 있으면 다시 받지 않는다.
 const todo = [];
-for (const j of jobs) if (!(await exists(`${ROOT}/${j.week}/${j.slug}.json`))) todo.push(j);
+for (const j of jobs) if (!(await exists(`${ROOT}/${j.week}/${j.slug}.json`)) && !(await readWeek(j.week))[j.slug]) todo.push(j);
 for (const w of new Set(todo.map((j) => j.week))) await mkdir(`${ROOT}/${w}`, { recursive: true });
 console.log(`받을 것 ${todo.length}개 / 전체 ${jobs.length}개, 오늘 남은 횟수 ${api.state.dayLeft}`);
 

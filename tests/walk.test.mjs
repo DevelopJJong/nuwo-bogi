@@ -1,7 +1,7 @@
 // 분리형 원룸과, 3D에서 걸어 다니는 길
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planner, region } from '../src/lib/data.ts';
+import { planner, region, rules } from '../src/lib/data.ts';
 import { dimsOf, homeFrom, homeOf, isSplit, judgeHome, kindOf, solveHome } from '../src/lib/home.ts';
 import { decode, encode } from '../src/lib/share.ts';
 import { basePick, homeFor, itemsFor } from '../src/lib/start.ts';
@@ -53,4 +53,9 @@ test('방마다 걸어 들어갈 수 있다', () => {
     const g = groundOf(h, []), { spot } = entrance(h, g, { x: 0, y: 0, w: h.w, h: h.h });
     for (const s of h.spaces) { const to = { x: s.x + s.room.w / 2, y: s.y + s.room.h / 2 }, end = pathTo(g, spot, to).at(-1) ?? spot; assert.ok(Math.hypot(end.x - to.x, end.y - to.y) < 12, s.name); }
   }
+});
+test('분리형 원룸의 주방과 화장실 몫은 모아 둔 평면에서 나온 값이다', () => {
+  const { part, bath } = rules.split, plans = rules.split_plans, share = plans.filter((p) => p[2]).map(([, m2, kitchen, , entry]) => (kitchen + entry) / m2).sort((a, b) => a - b), mid = share.length / 2;
+  assert.equal(Math.round(((share[mid - 1] + share[mid]) / 2) * 100) / 100, part);
+  assert.ok(bath >= Math.min(...plans.map((p) => p[3])) && bath <= Math.max(...plans.map((p) => p[3])));
 });

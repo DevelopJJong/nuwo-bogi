@@ -56,6 +56,10 @@ export function wallsOf(home: Home): Wall[] {
   });
 }
 
+export const within = (r: Rect, x: number, y: number) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
+/** 고른 방에 놓인 살림인지 */
+export const inPart = (part: Rect, p: Placed) => within(part, p.rect.x + p.rect.w / 2, p.rect.y + p.rect.h / 2);
+
 export type Spot = { x: number; y: number; turn: Placed['turn'] };
 /** 화장실의 변기와 세면대 자리(가운데). 실제 배치가 아니라 화장실이라는 표시라서, 문과 겹치지 않게만 둔다. */
 export function bathSpots(bath: Wet, home: Home): { toilet: Spot; basin: Spot | null } {
