@@ -4,7 +4,7 @@ import { Footprint } from '@/components/Drawing.tsx';
 import { ItemChecks } from '@/components/ItemChecks.tsx';
 import { items, rules, week } from '@/lib/data.ts';
 import type { ItemKey } from '@/lib/furnish.ts';
-import { BRAND_ONLY, HOME, itemStory, planHref, productPath, total, withProduct } from '@/lib/pages.ts';
+import { BRAND_ONLY, HOME, itemStory, planHref, productPath, totalOf, withProduct } from '@/lib/pages.ts';
 import { meta } from '@/lib/site.ts';
 import { josa, manwon, sizeText } from '@/lib/words.ts';
 
@@ -29,7 +29,7 @@ export default async function ItemPage({ params }: Props) {
           <section className="room" aria-labelledby="ranks">
             <div className="result">
               <h2 id="ranks">{text}</h2>
-              <p>서울에서 보증금 {manwon(rent.budget.deposit)} 이하, 월세 {rent.budget.monthly - 10}만 원 초과 {manwon(rent.budget.monthly)} 이하 계약 {rent.count.toLocaleString('ko')}건에 살림 {total}개를 놓을 때예요. <a href="/how#narrow">어떻게 셌는지 보기</a></p>
+              <p>서울에서 보증금 {manwon(rent.budget.deposit)} 이하, 월세 {rent.budget.monthly - 10}만 원 초과 {manwon(rent.budget.monthly)} 이하 계약 {rent.count.toLocaleString('ko')}건에 살림 {totalOf(key)}개를 놓을 때예요.{key === 'washer' && ' 싱크대 아래 세탁기가 없는 방으로 봤어요.'} <a href="/how#narrow">어떻게 셌는지 보기</a></p>
               <p className="sub">순위는 <a href={info.question.url}>GenRank {week.text}</a>이고 답변에서 먼저 나올수록 높아요. 그림은 위에서 본 같은 비율이에요.{rule.front ? ' 점선은 비워 둘 자리예요.' : ''}</p>
             </div>
             <ol className="ranks">
@@ -44,7 +44,7 @@ export default async function ItemPage({ params }: Props) {
                   </div>
                 </li>); })}
             </ol>
-            <a className="dt-btn dt-btn--primary" href={planHref(HOME, best.index === first.index ? {} : withProduct(best))}>{best.index === first.index ? '내 방에 놓아 보기' : `${best.choice.rank}위로 바꿔 내 방에 놓아 보기`}</a>
+            <a className="dt-btn dt-btn--primary" href={planHref(HOME, best.index === first.index && key !== 'washer' ? {} : withProduct(best))}>{best.index === first.index ? '내 방에 놓아 보기' : `${best.choice.rank}위로 바꿔 내 방에 놓아 보기`}</a>
             {BRAND_ONLY.includes(key) && <p className="sub">AI 추천은 브랜드까지예요. 크기는 그 브랜드의 {info.label} 하나로 그렸어요.</p>}
           </section>
         </div>

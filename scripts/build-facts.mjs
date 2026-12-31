@@ -7,6 +7,7 @@ import { REGIONS, SIDOS } from './lib/regions.mjs';
 import { weekLabel, weekText } from './lib/week.mjs';
 import { leastFloor, swapFloors } from './lib/least.mjs';
 import { candidates, firstSet, toItem } from '../src/lib/furnish.ts';
+import { LIVING_SLUGS } from '../src/lib/living.ts';
 import { TOPICS, countTopic } from './lib/topics.mjs';
 import { readWeek, TALLY, unpack, weeksIn } from './lib/tally.mjs';
 import { readContracts } from './lib/contracts.mjs';
@@ -40,6 +41,13 @@ const summarize = (r, top) => ({
 const items = {};
 for (const [key, slug] of Object.entries(ITEM_QUESTIONS)) items[key] = summarize(rankWindow(await load(slug, week), models.national), 5);
 
+// 자취 준비에 쓰는 질문. 두 번 이상 나온 이름만 적고, 그런 이름이 없으면 질문을 뺀다. 아직 재지 않은 질문이 있어도 나머지는 만든다.
+const living = {};
+for (const slug of LIVING_SLUGS) {
+  const r = rankWindow(await load(slug, week), models.national), top = r.list.filter((e) => e.mentions > 1).slice(0, 3);
+  if (r.latest && top.length) living[slug] = { text: r.latest.question.text, url: page(slug), weeks: r.weeks, answers: r.answers, top: top.map((e) => ({ name: e.name, mentions: e.mentions })) };
+}
+
 // GenRank가 따로 재지 않는 시군구는 시도 전체 값을 같이 쓴다(g.wide에 그 이름이 있다).
 const measured = {};
 for (const { slug, leaves } of regionLeaves) {
@@ -58,7 +66,8 @@ const pick = (deposit, monthly, rows = seoul) => rows.filter((r) => r.rent > mon
 
 const A = await json('data/assumptions.json');
 const sizes = await json('data/sizes.json');
-const set = firstSet({ items }, sizes, A);
+// 세탁기는 싱크대 아래 들어 있는 방이 많아서 좁은 방을 셀 때 뺀다. 세탁건조기는 그런 세탁기가 없는 방에 더 놓는 것으로 따로 센다.
+const full = firstSet({ items }, sizes, A), set = full.filter((s) => s.item !== 'washer');
 // 하나만 뺐을 때 바닥이 가장 많이 줄어드는 살림도 찾는다. 침대는 뺄 수 없다고 본다.
 const places = (list) => list.map((s) => s.place);
 const canDrop = set.map((s) => s.item).filter((k) => k !== 'bed');
@@ -70,14 +79,16 @@ const drop = { item: dropped, need: round(less.m2 + A.bathKitchenEntry_m2, 2) };
 
 // 품목 하나만 다른 순위 제품으로 바꿨을 때의 방. 살림 크기가 같으면 전에 찾아 둔 값을 쓴다(data/floors.json).
 const memory = await json('data/floors.json').catch(() => ({}));
-const other = set.flatMap((s) => candidates(s.item, { items }, sizes).filter((c) => c.size && !c.size.onTop).map((c) => {
-  const list = set.map((x) => (x.item === s.item ? toItem(s.item, c.size, A) : x.place));
+const other = full.flatMap((s) => candidates(s.item, { items }, sizes).filter((c) => c.size && !c.size.onTop).map((c) => {
+  const list = (s.item === 'washer' ? full : set).map((x) => (x.item === s.item ? toItem(s.item, c.size, A) : x.place));
   return { item: s.item, id: c.id, list, key: JSON.stringify(list.map((i) => [i.id, i.w, i.d, i.front])) };
 }));
-const base = JSON.stringify(places(set).map((i) => [i.id, i.w, i.d, i.front]));
-const todo = Object.fromEntries(other.filter((o) => o.key !== base && !memory[o.key]).map((o) => [o.key, o.list]));
+const keyOf = (l) => JSON.stringify(l.map((i) => [i.id, i.w, i.d, i.front])), base = keyOf(places(set)), withWasher = keyOf(places(full));
+if (!memory[withWasher]) memory[withWasher] = (await leastFloor({ all: places(full) }, [])).all;
+const unseen = other.filter((o) => o.key !== base && !memory[o.key]), todoOf = (l) => Object.fromEntries(l.map((o) => [o.key, o.list]));
+const todo = todoOf(unseen.filter((o) => o.item !== 'washer')), todoWash = todoOf(unseen.filter((o) => o.item === 'washer'));
 if (Object.keys(todo).length) console.log(`바꾼 살림 ${Object.keys(todo).length}가지를 놓아 보는 중이에요.`);
-const found = { ...memory, ...await swapFloors(all, places(set), todo), [base]: all };
+const found = { ...memory, ...await swapFloors(all, places(set), todo), ...await swapFloors(memory[withWasher], places(full), todoWash), [base]: all };
 const floors = Object.fromEntries([...new Set(other.map((o) => o.key))].map((k) => [k, found[k]]));
 await writeFile('data/floors.json', JSON.stringify(floors, null, 1));
 const swaps = other.flatMap(({ item, id, key }) => floors[key] ? [{ item, id, floor: floors[key].m2, room: { w: floors[key].w, h: floors[key].h }, need: round(floors[key].m2 + A.bathKitchenEntry_m2, 2) }] : []);
@@ -105,7 +116,7 @@ const sidos = SIDOS.map((name) => { const l = cheap[name] ?? []; return { name, 
 
 const out = {
   week, label: weekLabel(week), text: weekText(week), built: new Date().toISOString(),
-  source: { genrank: 'GenRank.com', rent: '국토교통부 실거래가' }, items, regions, areas: measured,
+  source: { genrank: 'GenRank.com', rent: '국토교통부 실거래가' }, items, living, regions, areas: measured,
   rent: { months, total: allContracts, used: fresh.length, seoul: seoul.length, sidoBudget, sidos, budget, count: mine.length, median: round(median(mine.map((r) => r.area))), byRegion },
   fit: {
     set: set.map((s) => ({ item: s.item, rank: s.rank, name: s.name, drawnAs: s.size.drawnAs ?? null, w: s.size.w, d: s.size.d, source: s.size.source, checked: s.size.checked })),

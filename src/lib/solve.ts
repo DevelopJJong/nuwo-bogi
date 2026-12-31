@@ -1,4 +1,5 @@
 // 자리 찾기. 다 못 놓으면 무엇을 빼면 되는지까지 찾는다.
+import { arrange } from './arrange.ts';
 import { autoPlace, area, body, type Item, type Placed, type Room } from './layout.ts';
 
 export type Solved = { placed: Placed[]; left: string[] };
@@ -39,7 +40,7 @@ export function solve(room: Room, items: Item[]): Solved {
     const p = fit([...keep, it], THEN);
     if (p) { placed = p; keep.push(it); } else out.push(it);
   }
-  return { placed: placed!, left: out.map((i) => i.id) };
+  return { placed: arrange(room, keep, placed!), left: out.map((i) => i.id) };
 }
 
 /** 손으로 옮긴 뒤 살림을 바꾸면 나머지 자리는 그대로 둔다. 새로 넣은 것은 방 밖에 둔다. */

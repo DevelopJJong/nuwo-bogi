@@ -2,6 +2,8 @@
 import { useId } from 'react';
 import type { Door, Home, Wet } from '@/lib/home.ts';
 import type { Item, Placed, Rect, Room } from '@/lib/layout.ts';
+import type { Aircon } from '@/lib/aircon.ts';
+import { WINDOW_W, windowsOf, type Window } from '@/lib/windows.ts';
 import { FULL, leavesOf, tipOf, type Opened } from '@/lib/doors.ts';
 import { bathSpots, counterTurn, hallOf, wallsOf } from '@/lib/walls.ts';
 
@@ -32,11 +34,11 @@ function Shape({ it }: { it: Item }) {
   if (id === 'sofa') {
     const n = Math.max(1, Math.round((w - 32) / 66)), c = (w - 32) / n;
     return <>
-      <rect width={w} height={d} rx="9" className="pl-soft" />
-      <rect x="15" y="17" width={w - 30} height={d - 19} rx="5" className="pl-sheet" />
+      <rect width={w} height={d} rx="9" className="pl-linen" />
+      <rect x="15" y="17" width={w - 30} height={d - 19} rx="5" className="pl-pad" />
       <path d={each(n - 1).map((i) => `M${16 + c * (i + 1)} 18V29M${16 + c * (i + 1)} ${d - 15}V${d - 3}`).join('')} className="pl-line" />
       <path d={`M15 21V${d - 5}M${w - 15} 21V${d - 5}M9 17H${w - 9}`} className="pl-line" />
-      <rect x="-10" y="-10" width="20" height="20" rx="4" transform={`translate(${w - 31} 31) rotate(18)`} className="pl-blanket" />
+      <rect x="-10" y="-10" width="20" height="20" rx="4" transform={`translate(${w - 31} 31) rotate(18)`} className="pl-rust" />
     </>;
   }
   if (id === 'fridge') return <>
@@ -57,7 +59,7 @@ function Shape({ it }: { it: Item }) {
   if (id === 'wardrobe' || id === 'closet') {
     const n = Math.max(2, Math.round(w / 45)), c = w / n;
     return <>
-      {box(id === 'closet' ? 'pl-soft' : 'pl-wood')}
+      {box(id === 'closet' ? 'pl-soft' : 'pl-paper')}
       <path d={`M6 ${d * 0.2}H${w - 6}`} className="pl-line" />
       <path d={each(Math.floor((w - 18) / 9)).map((i) => `M${11 + i * 9} ${d * 0.2 - 5}l${i % 3 ? 1.5 : -1} 10`).join('')} className="pl-crease" />
       {each(n).map((i) => <rect key={i} x={i * c + 0.8} y={d - 5.5 - (id === 'closet' && i % 2 ? 2.5 : 0)} width={c - 1.6} height="5" rx="1" className="pl-sheet" />)}
@@ -65,11 +67,11 @@ function Shape({ it }: { it: Item }) {
     </>;
   }
   if (id === 'desk') return <>
-    <path d={`M${w / 2 - 19} ${d + 36}Q${w / 2} ${d + 45} ${w / 2 + 19} ${d + 36}`} className="pl-back" /><rect x={w / 2 - 21} y={d - 4} width="42" height="38" rx="11" className="pl-soft" />
+    <path d={`M${w / 2 - 19} ${d + 36}Q${w / 2} ${d + 45} ${w / 2 + 19} ${d + 36}`} className="pl-back" /><rect x={w / 2 - 21} y={d - 4} width="42" height="38" rx="11" className="pl-wood" />
     {box('pl-wood')}
     <g transform={`translate(${w * 0.16} 13)`}><rect x="-14" y="0" width="28" height="20" rx="2" className="pl-shade" /><rect x="-14" y="-4" width="28" height="4.5" rx="1.5" className="pl-ink" /><path d="M-10 5H10M-10 9H10M-4 15.5H4" className="pl-crease" /></g>
-    <circle cx={w - 17} cy="16" r="9" className="pl-sheet" /><circle cx={w - 17} cy="16" r="4" className="pl-lamp" />
-    <rect x={w - 34} y={d - 21} width="24" height="16" rx="1.5" className="pl-blanket" /><path d={`M${w - 30} ${d - 21}v16`} className="pl-stitch" />
+    <circle cx={w - 17} cy="16" r="9" className="pl-green" /><circle cx={w - 17} cy="16" r="3" className="pl-lamp" />
+    <rect x={w - 34} y={d - 21} width="24" height="16" rx="1.5" className="pl-rust" /><path d={`M${w - 30} ${d - 21}v16`} className="pl-stitch" />
   </>;
   if (id === 'sink') return <Counter w={w} d={d} />;
   if (id === 'block') return <><rect width={w} height={d} className="pl-block" /><path d={each(Math.floor((w + d) / 12)).map((i) => { const k = (i + 1) * 12; return `M${Math.min(k, w)} ${Math.max(0, k - w)}L${Math.max(0, k - d)} ${Math.min(k, d)}`; }).join('')} className="pl-crease" /></>;
@@ -82,6 +84,13 @@ function Shape({ it }: { it: Item }) {
     <path d={each(6).map((i) => `M2 ${(d / 7) * (i + 1)}H${w - 2}`).join('')} className="pl-line" />
     <rect x={w * 0.08} y="3" width={w * 0.2} height={d - 6} rx="2" className="pl-blanket" /><rect x={w * 0.72} y="6" width={w * 0.2} height={d - 14} rx="2" className="pl-sheet" />
   </>;
+  if (id === 'hanger') { const n = Math.max(1, Math.round((w - 16) / 9.2)); return <>
+    <rect y="2" width={w} height={d - 4} rx="1" className="pl-wood" /><rect x={w * 0.25 - 15} y={d / 2 - 12} width="30" height="24" rx="2" className="pl-green" /><rect x={w * 0.735 - 15} y={d / 2 - 11} width="30" height="22" rx="1" className="pl-shade" />
+    {each(n).map((i) => <rect key={i} x={8 + ((w - 16) * (i + 0.5)) / n - 1.8} y={d / 2 - Math.min(21, d / 2)} width="3.6" height={Math.min(42, d)} rx="1" className={['pl-blanket', 'pl-sheet', 'pl-rust', 'pl-green', 'pl-linen'][i % 5]} />)}
+    <path d={`M4 ${d / 2}H${w - 4}`} className="pl-grip" />
+  </>; }
+  if (id === 'drawer') return <><rect width={w} height={d - 2} rx="1" className="pl-wood" /><path d={`M${w * 0.35} ${d - 0.5}H${w * 0.65}`} className="pl-grip" /></>;
+  if (id === 'gap') return <>{box()}<path d={`M1.5 3H${w - 1.5}M1.5 ${d - 3}H${w - 1.5}`} className="pl-line" />{[0.2, 0.5, 0.8].map((q, i) => <circle key={q} cx={w / 2} cy={d * q} r={Math.min(4.3, w * 0.3)} className={['pl-sheet', 'pl-wood', 'pl-rust'][i]} />)}</>;
   if (id === 'table') return <><rect width={w} height={d} rx={Math.min(w, d) * 0.14} className="pl-wood" /><circle cx={w / 2} cy={d * 0.18} r={d * 0.11} className="pl-sheet" /><circle cx={w / 2} cy={d * 0.82} r={d * 0.11} className="pl-sheet" /></>;
   if (id === 'micro') return <>{box('pl-wood')}<rect x="5" y="4" width={w - 10} height={d - 8} rx="3" className="pl-sheet" /><path d={`M8 ${d - 5}H${w * 0.66}`} className="pl-glassline" /><path d={`M${w * 0.74} ${d - 5}h2M${w * 0.82} ${d - 5}h2`} className="pl-grip" /></>;
   return <>{box()}<rect x="4" y="4" width={w - 8} height={d - 8} rx="2" className="pl-shade" /></>;
@@ -91,15 +100,16 @@ function Shape({ it }: { it: Item }) {
 const Counter = ({ w, d, built }: { w: number; d: number; built?: boolean }) => {
   const s = Math.min(44, w * 0.44), y = d * 0.24, h = d * 0.56, hob = Math.min(48, w - s - 20), r = Math.min(9, hob * 0.24), two = hob > 34;
   return <>
-    <rect width={w} height={d} rx="2" className="pl-paper" />
+    <rect width={w} height={d} rx="2" className="pl-top" />
     <rect x={7} y={y} width={s} height={h} rx="6" className="pl-basin" /><circle cx={7 + s / 2} cy={y + h * 0.56} r="2.6" className="pl-line" />
     <path d={`M${7 + s / 2} ${y - 5}v11`} className="pl-tap" />
     {hob > 16 && <><rect x={w - hob - 6} y={y - 2} width={hob} height={h + 4} rx="4" className="pl-ink" />
       {(two ? [0.29, 0.71] : [0.5]).map((k) => <circle key={k} cx={w - hob - 6 + hob * k} cy={y + h / 2} r={r} className="pl-ring" />)}</>}
     {/* 싱크대 아래 세탁기 문 */}
-    {built && <path d={`M${w - 51} ${d + 1.5}h42`} className="pl-under" />}
+    {built && <><rect x={w - 59.5} y="2" width="58" height={d - 3} rx="2" className="pl-built" /><path d={`M${w - 51} ${d}Q${w - 30} ${d + 9} ${w - 9} ${d}Z`} className="pl-glass" /></>}
   </>;
 };
+const Air = ({ w, d }: { w: number; d: number }) => <g><rect width={w} height={d} rx="3" className="pl-air" /></g>;
 /** 화장실 바닥 타일과 변기, 세면대. 실제 배치가 아니라 화장실이라는 표시다. */
 function Bath({ at, home }: { at: Wet; home: Home }) {
   const { x, y, w, h } = at, { toilet: t, basin: b } = bathSpots(at, home), step = (n: number) => each(Math.floor((n - 1) / 30));
@@ -144,11 +154,13 @@ type Props = {
   home: Home; placed: Placed[]; items: Item[]; zones: Record<string, Rect[]>;
   bad: Rect[]; blocked: string[]; lie: { tall: number; on: 'bed' } | { tall: number; on: Rect } | null;
   doors?: Record<string, Opened[]>; // 열어 둔 문
+  air?: Aircon | null; // 벽에 단 에어컨
+  wins?: Window[]; // 창을 낼 자리. 없으면 여기서 어림한다
   part?: Rect; // 집에서 이 부분만 크게 그린다
 };
 export const Drawing = (p: Props) => <Plan {...p} id={useId()} />; // 한 화면에 그림이 여럿이라 이름이 겹치지 않게 한다
-export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, doors: ajar }: Props & { id: string }) {
-  const floor = `floor${id}`, hatch = `hatch${id}`;
+export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, air, wins, doors: ajar }: Props & { id: string }) {
+  const floor = `floor${id}`, hatch = `hatch${id}`, plank = `plank${id}`, wood = { fill: `url(#${plank})` };
   const { spaces, wet, counter, doors } = home, see = part ?? { x: 0, y: 0, w: home.w, h: home.h };
   const bed = placed.find((p) => p.id === 'bed'), bedItem = items.find((i) => i.id === 'bed');
   const box = hallOf(home), bath = wet.find((x) => x.id === 'bath');
@@ -158,12 +170,15 @@ export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, 
       <defs>
         <clipPath id={floor}>{spaces.map((s) => <path key={s.id} d={outline(s.room)} transform={`translate(${s.x} ${s.y})`} />)}</clipPath>
         <pattern id={hatch} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" className="pl-hatch" /></pattern>
+        {/* 마루널. 폭 12cm에 이음매가 엇갈린다 */}
+        <pattern id={plank} width="48" height="160" patternUnits="userSpaceOnUse"><rect width="48" height="160" className="pl-floor" />
+          <rect x="12" width="12" height="70" className="pl-plank" /><rect x="36" y="40" width="12" height="80" className="pl-plank" /><rect y="110" width="12" height="50" className="pl-plank" />
+          <path d="M0 0V160M12 0V160M24 0V160M36 0V160M0 30h12M0 110h12M12 70h12M12 150h12M24 20h12M24 100h12M36 40h12M36 120h12" className="pl-seam" /></pattern>
       </defs>
       {spaces.map((s) => <g key={s.id} transform={`translate(${s.x} ${s.y})`}>
-        <path d={outline(s.room)} className={s.id === 'balcony' ? 'pl-tile' : 'pl-floor'} />
-        {s.id !== 'balcony' && <path d={Array.from({ length: Math.floor((s.room.w - 1) / 90) }, (_, i) => `M${(i + 1) * 90} ${s.room.notch && (i + 1) * 90 > s.room.w - s.room.notch.w ? s.room.notch.h : 0}V${s.room.h}`).join('')} className="pl-seam" />}
+        {s.id === 'balcony' ? <path d={outline(s.room)} className="pl-tile" /> : <path d={outline(s.room)} style={wood} />}
       </g>)}
-      {box && <rect x={box.x} y={box.y} width={box.w} height={box.h} className="pl-floor" />}
+      {box && <rect x={box.x} y={box.y} width={box.w} height={box.h} style={wood} />}
       {entry && <rect x={entry.x} y={entry.y} width={entry.w} height={entry.h} className="pl-tile" />}
       {bath && <Bath at={bath} home={home} />}
       <g clipPath={`url(#${floor})`}>
@@ -171,9 +186,15 @@ export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, 
       </g>
       {/* 방문은 방마다 왼쪽 아래 구석. 문이 열리는 80cm를 비워 둔다 */}
       {wallsOf(home).map((r, i) => (!r.door || r.door === 'out') && <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} className={r.door ? 'pl-sill' : 'pl-solid'} />)}
+      {/* 창. 벽 속의 유리 두 짝 */}
+      {(wins ?? windowsOf(home, placed, items, air)).map(({ wall: w, at }, i) => <g key={i} transform={w.down ? `translate(${w.x + w.w} ${at}) rotate(90)` : `translate(${at} ${w.y})`}><rect width={WINDOW_W} height={w.down ? w.w : w.h} className="pl-pane" /><path d={`M0 2.4H${WINDOW_W * 0.53}M${WINDOW_W * 0.47} 4.6H${WINDOW_W}`} className="pl-sash" /></g>)}
       {doors.map((d, i) => d.swing && <path key={i} d={swing(d)} className="pl-door" />)}
+      {/* 옆으로 미는 방문. 반쯤 열린 모습 */}
+      {doors.map((d, i) => d.slide && <rect key={i} x={d.x + d.len * 0.5} y={d.y - 1.5} width={d.len * 0.5} height="3" className="pl-paper" />)}
       {/* 베란다로 나가는 미닫이 유리문 두 짝 */}
       {doors.map((d, i) => d.glass && <g key={i} className="pl-paper"><rect x={d.x} y={d.y - 3} width={d.len * 0.54} height="3" /><rect x={d.x + d.len * 0.46} y={d.y} width={d.len * 0.54} height="3" /></g>)}
+      {/* 살림이 바닥에 드리운 그늘 */}
+      {placed.map((p) => <rect key={p.id} x={p.rect.x + 2} y={p.rect.y + 4} width={p.rect.w} height={p.rect.h} rx="4" className="pl-shadow" />)}
       {counter && <g transform={turned(counter, counterTurn(counter))}><Counter w={Math.max(counter.w, counter.h)} d={Math.min(counter.w, counter.h)} built={home.built} /></g>}
       {placed.map((p) => { const it = items.find((i) => i.id === p.id); return it && <g key={p.id} transform={turned(p.rect, p.turn)}><Shape it={it} /></g>; })}
       {ajar && placed.map((p) => { const it = items.find((i) => i.id === p.id), open = ajar[p.id]; return it && open && <g key={p.id} transform={turned(p.rect, p.turn)}>
@@ -188,6 +209,8 @@ export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, 
       </g>; })}
       {lie && lie.on === 'bed' && bed && bedItem && <g transform={`${turned(bed.rect, bed.turn)} translate(${bedItem.w / 2} 12)`}><Person tall={lie.tall} cover /></g>}
       {lie && lie.on !== 'bed' && <g transform={lie.on.w > lie.on.h ? `translate(${lie.on.x + 5} ${lie.on.y + lie.on.h / 2}) rotate(-90)` : `translate(${lie.on.x + lie.on.w / 2} ${lie.on.y + 5})`}><Person tall={lie.tall} /></g>}
+      {/* 벽걸이 에어컨. 머리 위에 있어서 반쯤 비치게 그린다 */}
+      {air && <g transform={turned(air.rect, air.turn)}><Air w={Math.max(air.rect.w, air.rect.h)} d={Math.min(air.rect.w, air.rect.h)} /></g>}
       {bad.map((r, i) => <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} className="pl-bad" />)}
     </svg>
   );

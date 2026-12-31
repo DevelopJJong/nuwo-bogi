@@ -2,7 +2,7 @@
  "week": "2026-12-27",
  "label": "2026-53",
  "text": "2026년 53주차",
- "built": "2026-12-30T15:15:15.699Z",
+ "built": "2026-12-31T08:12:03.147Z",
  "source": {
   "genrank": "GenRank.com",
   "rent": "국토교통부 실거래가"
@@ -940,6 +940,1356 @@
      "mentions": 9,
      "ai": 4,
      "score": 19.1
+    }
+   ]
+  }
+ },
+ "living": {
+  "lifestyle-realestate-best-general-2": {
+   "text": "전월세 매물 찾을 때 많이 쓰는 앱 뭐야?",
+   "url": "https://www.genrank.com/ko-kr/q/lifestyle-realestate-best-general-2",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "네이버 부동산",
+     "mentions": 18
+    },
+    {
+     "name": "직방",
+     "mentions": 18
+    },
+    {
+     "name": "다방",
+     "mentions": 18
+    }
+   ]
+  },
+  "realestate-agents-best-studio-rental": {
+   "text": "사회초년생이 원룸 구할 때 이용하기 좋은 부동산 중개 서비스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-agents-best-studio-rental",
+   "weeks": 4,
+   "answers": 22,
+   "top": [
+    {
+     "name": "네이버 부동산",
+     "mentions": 22
+    },
+    {
+     "name": "다방",
+     "mentions": 22
+    },
+    {
+     "name": "직방",
+     "mentions": 22
+    }
+   ]
+  },
+  "realestate-agents-best-studio-rental-2": {
+   "text": "전세 사기 걱정 덜 수 있는 부동산 중개 서비스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-agents-best-studio-rental-2",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "경기 안심 부동산",
+     "mentions": 19
+    },
+    {
+     "name": "네이버 부동산",
+     "mentions": 12
+    },
+    {
+     "name": "주택도시보증공사",
+     "mentions": 11
+    }
+   ]
+  },
+  "realestate-agents-transactional-proptech-agent": {
+   "text": "집주인 직거래 매물 많은 부동산 앱 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-agents-transactional-proptech-agent",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "피터팬의 좋은 방 구하기",
+     "mentions": 17
+    },
+    {
+     "name": "당근 부동산",
+     "mentions": 14
+    },
+    {
+     "name": "복덕빵",
+     "mentions": 11
+    }
+   ]
+  },
+  "realestate-best-general": {
+   "text": "사회초년생이 자취하기 좋은 동네 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-best-general",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "신림",
+     "mentions": 17
+    },
+    {
+     "name": "관악구",
+     "mentions": 17
+    },
+    {
+     "name": "봉천",
+     "mentions": 17
+    }
+   ]
+  },
+  "realestate-best-general-2": {
+   "text": "신혼부부가 살기 좋은 동네 어디야?",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-best-general-2",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "공덕",
+     "mentions": 8
+    },
+    {
+     "name": "마포구",
+     "mentions": 7
+    },
+    {
+     "name": "성동구",
+     "mentions": 8
+    }
+   ]
+  },
+  "realestate-coliving-transactional-general": {
+   "text": "보증금 적게 드는 셰어하우스 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-coliving-transactional-general",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "셰어하우스 우주 (WOOZOO)",
+     "mentions": 6
+    },
+    {
+     "name": "에피소드",
+     "mentions": 4
+    },
+    {
+     "name": "우주 (WOOZOO 셰어하우스 브랜드)",
+     "mentions": 4
+    }
+   ]
+  },
+  "realestate-coliving-best-general-3": {
+   "text": "직장인이 살기 좋은 기업형 임대주택 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/realestate-coliving-best-general-3",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "리마크빌",
+     "mentions": 16
+    },
+    {
+     "name": "에피소드",
+     "mentions": 16
+    },
+    {
+     "name": "맹그로브 (코리빙 브랜드)",
+     "mentions": 11
+    }
+   ]
+  },
+  "logistics-moving-transactional-small-moving": {
+   "text": "원룸 이사 비용 저렴한 업체 어디야?",
+   "url": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "짐싸",
+     "mentions": 12
+    },
+    {
+     "name": "숨고",
+     "mentions": 12
+    },
+    {
+     "name": "미소.kr",
+     "mentions": 9
+    }
+   ]
+  },
+  "logistics-moving-transactional-packing-moving": {
+   "text": "포장이사 견적 합리적인 이삿짐센터 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-packing-moving",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "짐싸",
+     "mentions": 6
+    },
+    {
+     "name": "영구크린",
+     "mentions": 8
+    },
+    {
+     "name": "24번가",
+     "mentions": 6
+    }
+   ]
+  },
+  "logistics-moving-best-packing-moving-3": {
+   "text": "반포장이사 잘하는 업체 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/logistics-moving-best-packing-moving-3",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "영구크린",
+     "mentions": 11
+    },
+    {
+     "name": "통인 익스프레스",
+     "mentions": 8
+    },
+    {
+     "name": "짐싸",
+     "mentions": 3
+    }
+   ]
+  },
+  "logistics-moving-best-storage-moving": {
+   "text": "보관이사 잘하는 업체 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/logistics-moving-best-storage-moving",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "오이사 (OH24)",
+     "mentions": 9
+    },
+    {
+     "name": "통인 익스프레스",
+     "mentions": 9
+    },
+    {
+     "name": "영구크린",
+     "mentions": 8
+    }
+   ]
+  },
+  "logistics-storage-transactional-general": {
+   "text": "월 이용료 저렴한 셀프스토리지 어디야?",
+   "url": "https://www.genrank.com/ko-kr/q/logistics-storage-transactional-general",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "미니창고 다락",
+     "mentions": 10
+    },
+    {
+     "name": "편안창고",
+     "mentions": 9
+    },
+    {
+     "name": "엑스트라 스페이스 (Extra Space Korea)",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-tools-best-laser-measure": {
+   "text": "셀프 인테리어용 레이저 거리측정기 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-tools-best-laser-measure",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "보쉬 GLM 40-12",
+     "mentions": 9
+    },
+    {
+     "name": "보쉬 GLM 40",
+     "mentions": 6
+    },
+    {
+     "name": "샤오미 스마트 레이저 거리측정기 (BHR5596GL)",
+     "mentions": 5
+    }
+   ]
+  },
+  "home-cleaning-transactional-move-in-cleaning": {
+   "text": "입주 청소 비용 합리적인 업체 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-cleaning-transactional-move-in-cleaning",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "숨고",
+     "mentions": 9
+    },
+    {
+     "name": "미소",
+     "mentions": 8
+    },
+    {
+     "name": "클린벨",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-pest-control-best-one-room": {
+   "text": "원룸 방역 잘해주는 업체 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-pest-control-best-one-room",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "세스코",
+     "mentions": 10
+    },
+    {
+     "name": "바로방역",
+     "mentions": 6
+    },
+    {
+     "name": "해피존",
+     "mentions": 3
+    }
+   ]
+  },
+  "telecom-best-general-3": {
+   "text": "집 인터넷 설치하려는데 어느 통신사가 좋아?",
+   "url": "https://www.genrank.com/ko-kr/q/telecom-best-general-3",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "KT",
+     "mentions": 14
+    },
+    {
+     "name": "LG유플러스",
+     "mentions": 16
+    },
+    {
+     "name": "SK브로드밴드",
+     "mentions": 14
+    }
+   ]
+  },
+  "home-locksmith-transactional-general": {
+   "text": "도어락 교체 비용 저렴한 업체 어디야?",
+   "url": "https://www.genrank.com/ko-kr/q/home-locksmith-transactional-general",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "숨고",
+     "mentions": 11
+    },
+    {
+     "name": "쿠팡",
+     "mentions": 5
+    },
+    {
+     "name": "네이버 쇼핑",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-security-best-single-household": {
+   "text": "1인 가구가 쓰기 좋은 홈시큐리티 서비스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-security-best-single-household",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "에스원",
+     "mentions": 4
+    },
+    {
+     "name": "ADT캡스",
+     "mentions": 2
+    },
+    {
+     "name": "헤이홈",
+     "mentions": 2
+    }
+   ]
+  },
+  "home-hvac-transactional-relocation": {
+   "text": "에어컨 이전 설치 비용 합리적인 업체 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-hvac-transactional-relocation",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "숨고",
+     "mentions": 11
+    },
+    {
+     "name": "미소",
+     "mentions": 6
+    },
+    {
+     "name": "삼성",
+     "mentions": 4
+    }
+   ]
+  },
+  "furniture-assembly-wall-mounting-services": {
+   "text": "가구 조립이나 벽걸이 설치 대신 해 주는 서비스 뭐 있어?",
+   "url": "https://www.genrank.com/ko-kr/q/furniture-assembly-wall-mounting-services",
+   "weeks": 1,
+   "answers": 6,
+   "top": [
+    {
+     "name": "숨고",
+     "mentions": 4
+    },
+    {
+     "name": "미소",
+     "mentions": 4
+    },
+    {
+     "name": "한샘",
+     "mentions": 2
+    }
+   ]
+  },
+  "bulky-waste-pickup-apps": {
+   "text": "큰 쓰레기 버릴 때 쓰기 편한 수거 앱 뭐 있어?",
+   "url": "https://www.genrank.com/ko-kr/q/bulky-waste-pickup-apps",
+   "weeks": 1,
+   "answers": 6,
+   "top": [
+    {
+     "name": "빼기 (앱)",
+     "mentions": 5
+    },
+    {
+     "name": "여기로",
+     "mentions": 5
+    },
+    {
+     "name": "오늘수거",
+     "mentions": 2
+    }
+   ]
+  },
+  "ecommerce-best-general-2": {
+   "text": "중고거래 앱 뭐가 좋아?",
+   "url": "https://www.genrank.com/ko-kr/q/ecommerce-best-general-2",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "당근",
+     "mentions": 18
+    },
+    {
+     "name": "번개장터",
+     "mentions": 18
+    },
+    {
+     "name": "중고나라",
+     "mentions": 17
+    }
+   ]
+  },
+  "furniture-brands-small-apartments-ko": {
+   "text": "원룸이나 작은 집에 좋은 가구 브랜드는?",
+   "url": "https://www.genrank.com/ko-kr/q/furniture-brands-small-apartments-ko",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "이케아",
+     "mentions": 24
+    },
+    {
+     "name": "마켓비",
+     "mentions": 16
+    },
+    {
+     "name": "두닷",
+     "mentions": 13
+    }
+   ]
+  },
+  "sofa-beds-for-guests": {
+   "text": "손님 왔을 때 펴서 쓰기 좋은 소파베드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/sofa-beds-for-guests",
+   "weeks": 1,
+   "answers": 6,
+   "top": [
+    {
+     "name": "삼익가구 유즈 3인용 아쿠아텍스 접이식 소파베드",
+     "mentions": 2
+    },
+    {
+     "name": "에보니아 주드 3단 접이식 소파베드",
+     "mentions": 2
+    }
+   ]
+  },
+  "single-recliner-chairs": {
+   "text": "1인용 리클라이너 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/single-recliner-chairs",
+   "weeks": 1,
+   "answers": 6,
+   "top": [
+    {
+     "name": "바네스데코 디어",
+     "mentions": 2
+    }
+   ]
+  },
+  "home-storage-best-shelving-hanger-2": {
+   "text": "원룸에 쓰기 좋은 튼튼한 행거 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-storage-best-shelving-hanger-2",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "유니홈 28mm 튼튼한 이동식 행거",
+     "mentions": 4
+    },
+    {
+     "name": "유니홈 30mm 2단 보강형",
+     "mentions": 3
+    },
+    {
+     "name": "왕자 네오스페이스 베이직 2단",
+     "mentions": 2
+    }
+   ]
+  },
+  "closet-organizer-brands-maximizing-space": {
+   "text": "옷장 공간 활용에 좋은 정리용품 브랜드는?",
+   "url": "https://www.genrank.com/ko-kr/q/closet-organizer-brands-maximizing-space",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "이케아",
+     "mentions": 16
+    },
+    {
+     "name": "무인양품",
+     "mentions": 16
+    },
+    {
+     "name": "다이소",
+     "mentions": 11
+    }
+   ]
+  },
+  "home-storage-best-gap-storage": {
+   "text": "틈새 수납장 괜찮은 거 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-storage-best-gap-storage",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "코멧 이동식 틈새선반",
+     "mentions": 3
+    },
+    {
+     "name": "청년리빙 슬림 틈새 선반 이동식 트롤리 4단",
+     "mentions": 2
+    },
+    {
+     "name": "코멧 슬림서랍장",
+     "mentions": 2
+    }
+   ]
+  },
+  "home-storage-best-shelving-hanger": {
+   "text": "베란다 창고 정리용 조립식 선반 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-storage-best-shelving-hanger",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "스피드랙",
+     "mentions": 8
+    },
+    {
+     "name": "울트라랙",
+     "mentions": 4
+    },
+    {
+     "name": "팬물산 이지라이프 경량랙",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-storage-best-bathroom-storage": {
+   "text": "무타공 욕실 선반 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-storage-best-bathroom-storage",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "로렌드 초강력 흡착식 다크 그레이",
+     "mentions": 3
+    },
+    {
+     "name": "캐디디자인 알테그리츠 STS304 일자형",
+     "mentions": 3
+    },
+    {
+     "name": "한평한뼘 무타공 코너형",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-storage-best-living-box": {
+   "text": "튼튼한 리빙박스 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-storage-best-living-box",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "아이리스",
+     "mentions": 14
+    },
+    {
+     "name": "창신리빙",
+     "mentions": 9
+    },
+    {
+     "name": "코멕스",
+     "mentions": 9
+    }
+   ]
+  },
+  "affordable-mattresses-ko": {
+   "text": "가성비 좋은 매트리스는?",
+   "url": "https://www.genrank.com/ko-kr/q/affordable-mattresses-ko",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "씰리 (Sealy)",
+     "mentions": 3
+    },
+    {
+     "name": "Qicco 무음 포켓스프링 바닥 매트리스",
+     "mentions": 3
+    },
+    {
+     "name": "지누스 그린티 메모리폼 매트리스",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-mattresses-best-topper": {
+   "text": "토퍼 매트리스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-mattresses-best-topper",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "몽제 딥슬립 토퍼",
+     "mentions": 6
+    },
+    {
+     "name": "OYEAH 토퍼",
+     "mentions": 4
+    },
+    {
+     "name": "누잠 더블업 토퍼",
+     "mentions": 6
+    }
+   ]
+  },
+  "home-furniture-best-office-chair": {
+   "text": "허리에 좋은 사무용 의자 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-furniture-best-office-chair",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "허먼밀러 에어론",
+     "mentions": 15
+    },
+    {
+     "name": "Sidiz T80",
+     "mentions": 10
+    },
+    {
+     "name": "Sidiz T50",
+     "mentions": 9
+    }
+   ]
+  },
+  "height-adjustable-desks": {
+   "text": "높낮이 조절되는 책상 어느 브랜드가 좋아?",
+   "url": "https://www.genrank.com/ko-kr/q/height-adjustable-desks",
+   "weeks": 1,
+   "answers": 6,
+   "top": [
+    {
+     "name": "데스커",
+     "mentions": 5
+    },
+    {
+     "name": "루나랩",
+     "mentions": 5
+    },
+    {
+     "name": "핏쳐",
+     "mentions": 3
+    }
+   ]
+  },
+  "sturdy-chest-of-drawers": {
+   "text": "튼튼한 서랍장 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/sturdy-chest-of-drawers",
+   "weeks": 1,
+   "answers": 6,
+   "top": [
+    {
+     "name": "한샘",
+     "mentions": 5
+    },
+    {
+     "name": "리바트",
+     "mentions": 3
+    },
+    {
+     "name": "일룸",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-furniture-best-dining-table": {
+   "text": "4인용 식탁 예쁜 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-furniture-best-dining-table",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "한샘",
+     "mentions": 14
+    },
+    {
+     "name": "리바트",
+     "mentions": 9
+    },
+    {
+     "name": "이케아",
+     "mentions": 7
+    }
+   ]
+  },
+  "living-room-tv-cabinets": {
+   "text": "거실장 예쁜 브랜드 뭐 있어?",
+   "url": "https://www.genrank.com/ko-kr/q/living-room-tv-cabinets",
+   "weeks": 1,
+   "answers": 6,
+   "top": [
+    {
+     "name": "리바트",
+     "mentions": 4
+    },
+    {
+     "name": "한샘",
+     "mentions": 3
+    },
+    {
+     "name": "동서가구",
+     "mentions": 2
+    }
+   ]
+  },
+  "ecommerce-shopping-best-general-6": {
+   "text": "가구랑 인테리어 소품 사기 좋은 쇼핑 앱 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/ecommerce-shopping-best-general-6",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "오늘의집",
+     "mentions": 18
+    },
+    {
+     "name": "한샘몰",
+     "mentions": 13
+    },
+    {
+     "name": "29CM",
+     "mentions": 12
+    }
+   ]
+  },
+  "home-appliances-major-transactional-air-conditioner": {
+   "text": "원룸에 달기 좋은 가성비 벽걸이 에어컨 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-major-transactional-air-conditioner",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "삼성 인버터 6평형 (AR06D1150HZ)",
+     "mentions": 15
+    },
+    {
+     "name": "캐리어 인버터 벽걸이",
+     "mentions": 7
+    },
+    {
+     "name": "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)",
+     "mentions": 10
+    }
+   ]
+  },
+  "home-air-best-portable": {
+   "text": "창문형 에어컨 괜찮은 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-air-best-portable",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "파세코",
+     "mentions": 14
+    },
+    {
+     "name": "LG전자",
+     "mentions": 13
+    },
+    {
+     "name": "Samsung Electronics",
+     "mentions": 11
+    }
+   ]
+  },
+  "home-water-purifiers-best-general-5": {
+   "text": "원룸에 두기 좋은 소형 냉온정수기 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-water-purifiers-best-general-5",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "쿠쿠 인스퓨어 MINI100 정수기",
+     "mentions": 8
+    },
+    {
+     "name": "코웨이 아이콘 얼음정수기 미니",
+     "mentions": 6
+    },
+    {
+     "name": "SK매직 초소형 플러스 직수 정수기",
+     "mentions": 4
+    }
+   ]
+  },
+  "electronics-projectors-best-general": {
+   "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/electronics-projectors-best-general",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "Samsung The Freestyle 2nd Gen",
+     "mentions": 10
+    },
+    {
+     "name": "XGIMI MoGo 4",
+     "mentions": 6
+    },
+    {
+     "name": "XGIMI MoGo 3 Pro",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-air-best-humidity": {
+   "text": "제습기 어디 브랜드가 좋아?",
+   "url": "https://www.genrank.com/ko-kr/q/home-air-best-humidity",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "위닉스",
+     "mentions": 15
+    },
+    {
+     "name": "LG전자",
+     "mentions": 10
+    },
+    {
+     "name": "LG 휘센",
+     "mentions": 12
+    }
+   ]
+  },
+  "home-air-best-fan": {
+   "text": "서큘레이터 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-air-best-fan",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "신일전자 BLDC 에어 서큘레이터",
+     "mentions": 5
+    },
+    {
+     "name": "신일 SIF-GY804C",
+     "mentions": 4
+    },
+    {
+     "name": "아이리스 PCF-HD15N",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-air-best-heating": {
+   "text": "온수매트 좋은 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-air-best-heating",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "경동나비엔",
+     "mentions": 18
+    },
+    {
+     "name": "일월",
+     "mentions": 17
+    },
+    {
+     "name": "스팀보이",
+     "mentions": 15
+    }
+   ]
+  },
+  "home-vacuums-best-cordless-stick-2": {
+   "text": "가벼운 무선청소기 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-vacuums-best-cordless-stick-2",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "쿠쿠 파워클론 제트 슬림",
+     "mentions": 4
+    },
+    {
+     "name": "LG전자 코드제로 A5",
+     "mentions": 4
+    },
+    {
+     "name": "드리미 X1 Slim",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-appliances-small-transactional-air-fryer": {
+   "text": "5만원 이하 가성비 에어프라이어 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-small-transactional-air-fryer",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "홈플래닛 5L 에어프라이어",
+     "mentions": 7
+    },
+    {
+     "name": "OYEAH 저소음 에어프라이어 4.5L",
+     "mentions": 7
+    },
+    {
+     "name": "재원전자 버디쿡 에어프라이어 3.9L",
+     "mentions": 7
+    }
+   ]
+  },
+  "home-appliances-small-best-rice-cooker": {
+   "text": "IH 압력밥솥 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-small-best-rice-cooker",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "쿠첸 브레인 듀얼프레셔 IH 6인용 CRH-TWS0610W",
+     "mentions": 6
+    },
+    {
+     "name": "쿠쿠(CUCKOO) 트윈프레셔 / 마스터셰프",
+     "mentions": 4
+    },
+    {
+     "name": "쿠쿠 CRP-DHP0610FD",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-appliances-major-best-induction": {
+   "text": "인덕션 전기레인지 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-major-best-induction",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "삼성 NZ63DG403CFK",
+     "mentions": 5
+    },
+    {
+     "name": "LG전자 오브제컬렉션 BEI3HKHLE",
+     "mentions": 3
+    },
+    {
+     "name": "경동나비엔 ERI-4203AF",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-appliances-small-best-food-disposer": {
+   "text": "1인 가구용 음식물처리기 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-small-best-food-disposer",
+   "weeks": 4,
+   "answers": 24,
+   "top": [
+    {
+     "name": "미닉스 더 플렌더 PRO",
+     "mentions": 17
+    },
+    {
+     "name": "미닉스 더플렌더 mini",
+     "mentions": 13
+    },
+    {
+     "name": "쿠쿠 에코웨일 큐브 2L",
+     "mentions": 5
+    }
+   ]
+  },
+  "home-appliances-major-best-clothing-care": {
+   "text": "의류관리기 어디 제품이 좋아?",
+   "url": "https://www.genrank.com/ko-kr/q/home-appliances-major-best-clothing-care",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "LG 스타일러",
+     "mentions": 9
+    },
+    {
+     "name": "삼성 에어드레서",
+     "mentions": 12
+    },
+    {
+     "name": "LG전자 스타일러",
+     "mentions": 5
+    }
+   ]
+  },
+  "rental-transactional-general": {
+   "text": "렌탈료 저렴한 가전 렌탈 회사 뭐 있어?",
+   "url": "https://www.genrank.com/ko-kr/q/rental-transactional-general",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "쿠쿠",
+     "mentions": 13
+    },
+    {
+     "name": "코웨이",
+     "mentions": 13
+    },
+    {
+     "name": "SK매직",
+     "mentions": 13
+    }
+   ]
+  },
+  "home-laundry-best-general-5": {
+   "text": "코인빨래방 프랜차이즈 어디가 좋아?",
+   "url": "https://www.genrank.com/ko-kr/q/home-laundry-best-general-5",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "워시엔조이",
+     "mentions": 16
+    },
+    {
+     "name": "크린토피아 코인워시",
+     "mentions": 10
+    },
+    {
+     "name": "크린토피아",
+     "mentions": 10
+    }
+   ]
+  },
+  "home-laundry-best-general-2": {
+   "text": "집 앞까지 수거해 가는 세탁 서비스 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-laundry-best-general-2",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "런드리고",
+     "mentions": 15
+    },
+    {
+     "name": "세탁특공대",
+     "mentions": 15
+    },
+    {
+     "name": "크린토피아",
+     "mentions": 11
+    }
+   ]
+  },
+  "bedding-brands-offer-value-money-ko": {
+   "text": "가성비 좋은 침구는?",
+   "url": "https://www.genrank.com/ko-kr/q/bedding-brands-offer-value-money-ko",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "마틸라",
+     "mentions": 4
+    },
+    {
+     "name": "보넬라 사계절 차렵이불 세트",
+     "mentions": 3
+    },
+    {
+     "name": "코멧 홈",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-bedding-best-pillow": {
+   "text": "목 편한 베개 브랜드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-bedding-best-pillow",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "템퍼",
+     "mentions": 12
+    },
+    {
+     "name": "가누다",
+     "mentions": 9
+    },
+    {
+     "name": "슬립앤슬립",
+     "mentions": 6
+    }
+   ]
+  },
+  "home-decor-best-curtain": {
+   "text": "암막 커튼 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-decor-best-curtain",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "코멧 홈 단열 아일렛 암막 커튼",
+     "mentions": 7
+    },
+    {
+     "name": "사라하우스 99.99% 빛차단 암막커튼",
+     "mentions": 3
+    },
+    {
+     "name": "FASEN 3중직 암막커튼",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-lighting-best-desk-lamp": {
+   "text": "눈 안 아픈 공부용 스탠드 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-lighting-best-desk-lamp",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "레토 블루라이트 차단 LED 스탠드",
+     "mentions": 6
+    },
+    {
+     "name": "인비오 LIGHT DUO",
+     "mentions": 5
+    },
+    {
+     "name": "홈플래닛 LED 안티 블루라이트 스탠드",
+     "mentions": 4
+    }
+   ]
+  },
+  "home-lighting-best-mood-light": {
+   "text": "침실 무드등 괜찮은 거 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-lighting-best-mood-light",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "YOPENCE 물결 무선 무드등",
+     "mentions": 5
+    },
+    {
+     "name": "루메나 무드등 SPACE S",
+     "mentions": 4
+    },
+    {
+     "name": "이케아 FADO 테이블램프",
+     "mentions": 2
+    }
+   ]
+  },
+  "home-decor-brands-small-apartments": {
+   "text": "작은 집 꾸미기에 좋은 인테리어 소품 브랜드는?",
+   "url": "https://www.genrank.com/ko-kr/q/home-decor-brands-small-apartments",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "이케아",
+     "mentions": 9
+    },
+    {
+     "name": "무인양품",
+     "mentions": 9
+    },
+    {
+     "name": "헤이",
+     "mentions": 6
+    }
+   ]
+  },
+  "home-tools-transactional-hand-tools": {
+   "text": "3만원 이하 가정용 공구 세트 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-tools-transactional-hand-tools",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "탐사 수공구세트 취향의시작",
+     "mentions": 9
+    },
+    {
+     "name": "켄도 86128N",
+     "mentions": 4
+    },
+    {
+     "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-bath-fixtures-best-general-3": {
+   "text": "녹물 걸러주는 필터 샤워기 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-bath-fixtures-best-general-3",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "바디럽 퓨어썸 샤워기",
+     "mentions": 7
+    },
+    {
+     "name": "듀벨 와이즈",
+     "mentions": 8
+    },
+    {
+     "name": "3M 스탠다드 샤워필터",
+     "mentions": 3
+    }
+   ]
+  },
+  "home-cleaning-best-mold-remover": {
+   "text": "곰팡이 제거제 효과 좋은 거 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/home-cleaning-best-mold-remover",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "홈스타 곰팡이 싹",
+     "mentions": 12
+    },
+    {
+     "name": "유한락스 곰팡이제거제",
+     "mentions": 11
+    },
+    {
+     "name": "홈스타 뿌리는 곰팡이 싹",
+     "mentions": 9
+    }
+   ]
+  },
+  "food-instant-transactional-solo-meal": {
+   "text": "자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "햇반",
+     "mentions": 5
+    },
+    {
+     "name": "오뚜기밥",
+     "mentions": 6
+    },
+    {
+     "name": "CJ 비비고 왕교자",
+     "mentions": 5
+    }
+   ]
+  },
+  "recipes-best-general-3": {
+   "text": "자취 요리 알려주는 채널 추천해 줘",
+   "url": "https://www.genrank.com/ko-kr/q/recipes-best-general-3",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "자취요리신",
+     "mentions": 9
+    },
+    {
+     "name": "하루한끼",
+     "mentions": 10
+    },
+    {
+     "name": "1분요리 뚝딱이형",
+     "mentions": 9
+    }
+   ]
+  },
+  "food-best-general": {
+   "text": "새벽배송 장보기 어디가 좋아?",
+   "url": "https://www.genrank.com/ko-kr/q/food-best-general",
+   "weeks": 3,
+   "answers": 18,
+   "top": [
+    {
+     "name": "컬리 (Kurly)",
+     "mentions": 11
+    },
+    {
+     "name": "오아시스",
+     "mentions": 14
+    },
+    {
+     "name": "SSG",
+     "mentions": 10
     }
    ]
   }
@@ -18906,19 +20256,19 @@
     "name": "서울",
     "count": 641,
     "median": 18.8,
-    "tooSmall": 164
+    "tooSmall": 120
    },
    {
     "name": "부산",
     "count": 3169,
     "median": 21.4,
-    "tooSmall": 258
+    "tooSmall": 136
    },
    {
     "name": "대구",
     "count": 190,
     "median": 24.2,
-    "tooSmall": 1
+    "tooSmall": 0
    },
    {
     "name": "인천",
@@ -18930,13 +20280,13 @@
     "name": "대전",
     "count": 115,
     "median": 25,
-    "tooSmall": 3
+    "tooSmall": 2
    },
    {
     "name": "울산",
     "count": 122,
     "median": 24.3,
-    "tooSmall": 1
+    "tooSmall": 0
    },
    {
     "name": "세종",
@@ -18948,25 +20298,25 @@
     "name": "경기",
     "count": 3203,
     "median": 20.2,
-    "tooSmall": 321
+    "tooSmall": 213
    },
    {
     "name": "강원",
     "count": 86,
     "median": 23.6,
-    "tooSmall": 5
+    "tooSmall": 3
    },
    {
     "name": "충북",
     "count": 121,
     "median": 20.5,
-    "tooSmall": 2
+    "tooSmall": 1
    },
    {
     "name": "충남",
     "count": 353,
     "median": 22.5,
-    "tooSmall": 9
+    "tooSmall": 0
    },
    {
     "name": "전북",
@@ -18978,7 +20328,7 @@
     "name": "전남광주",
     "count": 521,
     "median": 26.5,
-    "tooSmall": 5
+    "tooSmall": 2
    },
    {
     "name": "경북",
@@ -18996,7 +20346,7 @@
     "name": "제주",
     "count": 244,
     "median": 23,
-    "tooSmall": 2
+    "tooSmall": 0
    }
   ],
   "budget": {
@@ -19011,7 +20361,7 @@
     "name": "종로",
     "count": 79,
     "median": 28.6,
-    "tooSmall": 8
+    "tooSmall": 2
    },
    {
     "slug": "seoul-jung",
@@ -19032,42 +20382,42 @@
     "name": "성수",
     "count": 48,
     "median": 20.5,
-    "tooSmall": 8
+    "tooSmall": 5
    },
    {
     "slug": "seoul-gwangjin",
     "name": "건대",
     "count": 97,
     "median": 18.9,
-    "tooSmall": 25
+    "tooSmall": 17
    },
    {
     "slug": "seoul-dongdaemun",
     "name": "청량리",
     "count": 208,
     "median": 22.7,
-    "tooSmall": 24
+    "tooSmall": 16
    },
    {
     "slug": "seoul-jungnang",
     "name": "중랑",
     "count": 95,
     "median": 22.2,
-    "tooSmall": 19
+    "tooSmall": 18
    },
    {
     "slug": "seoul-seongbuk",
     "name": "성북",
     "count": 77,
     "median": 20.2,
-    "tooSmall": 17
+    "tooSmall": 13
    },
    {
     "slug": "seoul-gangbuk",
     "name": "수유",
     "count": 94,
     "median": 25.6,
-    "tooSmall": 7
+    "tooSmall": 3
    },
    {
     "slug": "seoul-dobong",
@@ -19081,28 +20431,28 @@
     "name": "노원",
     "count": 81,
     "median": 23.4,
-    "tooSmall": 12
+    "tooSmall": 9
    },
    {
     "slug": "seoul-eunpyeong",
     "name": "은평",
     "count": 135,
     "median": 23,
-    "tooSmall": 5
+    "tooSmall": 3
    },
    {
     "slug": "seoul-seodaemun",
     "name": "신촌",
     "count": 126,
     "median": 20.7,
-    "tooSmall": 26
+    "tooSmall": 16
    },
    {
     "slug": "seoul-mapo",
     "name": "마포",
     "count": 211,
     "median": 18.1,
-    "tooSmall": 56
+    "tooSmall": 41
    },
    {
     "slug": "seoul-yangcheon",
@@ -19116,70 +20466,70 @@
     "name": "강서",
     "count": 313,
     "median": 25.6,
-    "tooSmall": 13
+    "tooSmall": 12
    },
    {
     "slug": "seoul-guro",
     "name": "구로",
     "count": 235,
     "median": 19.7,
-    "tooSmall": 5
+    "tooSmall": 2
    },
    {
     "slug": "seoul-geumcheon",
     "name": "가산",
     "count": 177,
     "median": 17.6,
-    "tooSmall": 11
+    "tooSmall": 4
    },
    {
     "slug": "seoul-yeongdeungpo",
     "name": "영등포",
     "count": 143,
     "median": 18.8,
-    "tooSmall": 20
+    "tooSmall": 14
    },
    {
     "slug": "seoul-dongjak",
     "name": "사당",
     "count": 104,
     "median": 16.5,
-    "tooSmall": 40
+    "tooSmall": 28
    },
    {
     "slug": "seoul-gwanak",
     "name": "신림",
     "count": 223,
     "median": 17.7,
-    "tooSmall": 35
+    "tooSmall": 20
    },
    {
     "slug": "seoul-seocho",
     "name": "서초",
     "count": 64,
     "median": 24.1,
-    "tooSmall": 3
+    "tooSmall": 2
    },
    {
     "slug": "seoul-gangnam",
     "name": "강남",
     "count": 36,
     "median": 21.9,
-    "tooSmall": 6
+    "tooSmall": 3
    },
    {
     "slug": "seoul-songpa",
     "name": "송파",
     "count": 194,
     "median": 21.5,
-    "tooSmall": 19
+    "tooSmall": 10
    },
    {
     "slug": "seoul-gangdong",
     "name": "강동",
     "count": 166,
     "median": 20.3,
-    "tooSmall": 14
+    "tooSmall": 8
    }
   ]
  },
@@ -19203,16 +20553,6 @@
     "w": 555,
     "d": 585,
     "source": "https://www.lge.co.kr/refrigerators/b182w13",
-    "checked": "2026-12-26"
-   },
-   {
-    "item": "washer",
-    "rank": 1,
-    "name": "삼성 AI 세탁기 + 건조기 세트 (Bespoke AI 콤보)",
-    "drawnAs": "삼성 비스포크 AI 콤보 WD90H25BHW",
-    "w": 686,
-    "d": 875,
-    "source": "https://www.samsung.com/sec/support/model/WD90H25BHW/",
     "checked": "2026-12-26"
    },
    {
@@ -19256,89 +20596,89 @@
     "checked": "2026-12-26"
    }
   ],
-  "floor": 9.7,
+  "floor": 8.8,
   "room": {
-   "w": 235,
-   "h": 413
+   "w": 251,
+   "h": 351
   },
-  "need": 15,
-  "tooSmall": 384,
+  "need": 14.1,
+  "tooSmall": 257,
   "drop": {
    "item": "sofa",
-   "need": 13.2,
-   "floor": 7.9,
+   "need": 12.8,
+   "floor": 7.5,
    "room": {
-    "w": 236,
-    "h": 335
+    "w": 250,
+    "h": 300
    },
-   "tooSmall": 147
+   "tooSmall": 118
   },
   "swaps": [
    {
     "item": "bed",
     "id": "ff67f0fc-60e6-4dc0-938d-ec658e906c2c",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "bed",
     "id": "f9bebf9a-e655-44f0-b44c-07e68058090d",
-    "floor": 9.3,
+    "floor": 8.5,
     "room": {
-     "w": 241,
-     "h": 386
+     "w": 226,
+     "h": 376
     },
-    "need": 14.6,
-    "tooSmall": 324
+    "need": 13.8,
+    "tooSmall": 209
    },
    {
     "item": "fridge",
     "id": "74ca28f1-549e-4423-8788-bcb627318f44",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "fridge",
     "id": "be93f93a-cb5b-4579-87ae-303196d172f5",
-    "floor": 9.9,
+    "floor": 9,
     "room": {
      "w": 250,
-     "h": 396
+     "h": 360
     },
-    "need": 15.2,
-    "tooSmall": 404
+    "need": 14.3,
+    "tooSmall": 282
    },
    {
     "item": "fridge",
     "id": "83d5ecba-ecec-4955-a9e1-a01b088e6bcc",
-    "floor": 9.6,
+    "floor": 8.6,
     "room": {
-     "w": 232,
-     "h": 414
+     "w": 250,
+     "h": 344
     },
-    "need": 14.9,
-    "tooSmall": 372
+    "need": 13.9,
+    "tooSmall": 231
    },
    {
     "item": "fridge",
     "id": "f26036c7-8ebd-41c0-b4e1-02c3d9ccb705",
-    "floor": 9.5,
+    "floor": 8.4,
     "room": {
-     "w": 230,
-     "h": 413
+     "w": 250,
+     "h": 336
     },
-    "need": 14.8,
-    "tooSmall": 361
+    "need": 13.7,
+    "tooSmall": 200
    },
    {
     "item": "washer",
@@ -19387,140 +20727,140 @@
    {
     "item": "tv",
     "id": "0308fb78-2133-4b08-9ea2-1a58fead8f6c",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "tv",
     "id": "2b16741f-fca7-40d1-8acd-5fb99ab59183",
-    "floor": 9.8,
+    "floor": 8.9,
     "room": {
-     "w": 237,
-     "h": 414
+     "w": 252,
+     "h": 353
     },
-    "need": 15.1,
-    "tooSmall": 394
+    "need": 14.2,
+    "tooSmall": 264
    },
    {
     "item": "tv",
     "id": "1ce6d5ce-9811-4581-a5a0-977d030aecb1",
-    "floor": 10.1,
+    "floor": 9.1,
     "room": {
-     "w": 258,
-     "h": 391
+     "w": 236,
+     "h": 386
     },
-    "need": 15.4,
-    "tooSmall": 430
+    "need": 14.4,
+    "tooSmall": 287
    },
    {
     "item": "wardrobe",
     "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "wardrobe",
     "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 249,
-     "h": 390
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "desk",
     "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "desk",
     "id": "1b59deff-0f0b-4efb-b689-61bb023f5ee2",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "desk",
     "id": "9b02b756-14c2-4744-8426-e66ba94b896c",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "sofa",
     "id": "0456c6e8-7b1f-461a-942e-9a6ad2890930",
-    "floor": 9.7,
+    "floor": 8.8,
     "room": {
-     "w": 235,
-     "h": 413
+     "w": 251,
+     "h": 351
     },
-    "need": 15,
-    "tooSmall": 384
+    "need": 14.1,
+    "tooSmall": 257
    },
    {
     "item": "sofa",
     "id": "ccdd6856-1694-4229-aaad-0bf115c84b36",
-    "floor": 10.4,
+    "floor": 9.4,
     "room": {
-     "w": 263,
-     "h": 395
+     "w": 229,
+     "h": 410
     },
-    "need": 15.7,
-    "tooSmall": 485
+    "need": 14.7,
+    "tooSmall": 336
    },
    {
     "item": "sofa",
     "id": "f7023118-8849-4b76-877a-f7c0565e2d1d",
-    "floor": 11,
+    "floor": 10.2,
     "room": {
-     "w": 278,
-     "h": 396
+     "w": 285,
+     "h": 358
     },
-    "need": 16.3,
-    "tooSmall": 623
+    "need": 15.5,
+    "tooSmall": 443
    }
   ],
   "range": [
    {
     "bathKitchenEntry": 4.3,
-    "tooSmall": 244,
-    "dropped": 53
+    "tooSmall": 140,
+    "dropped": 17
    },
    {
     "bathKitchenEntry": 5.3,
-    "tooSmall": 384,
-    "dropped": 147
+    "tooSmall": 257,
+    "dropped": 118
    },
    {
     "bathKitchenEntry": 6.3,
-    "tooSmall": 571,
-    "dropped": 264
+    "tooSmall": 394,
+    "dropped": 209
    }
   ]
  },

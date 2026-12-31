@@ -4,7 +4,7 @@ import type { ItemKey } from './furnish.ts';
 import { KINDS, type Dim, type Kind } from './home.ts';
 import { body, type Item, type Placed } from './layout.ts';
 import { SHAPES, type Shape } from './rooms.ts';
-import { itemsFor, type Fix, type FixKind, type Mine, type More, type Pick } from './start.ts';
+import { builtIn, haveAsIs, haveIn, itemsFor, withHave, type Fix, type FixKind, type Mine, type More, type Pick } from './start.ts';
 
 /** 직접 넣는 크기(cm)의 범위 */
 export const OWN = { min: 150, max: 1200 }, BATH = { min: 80, max: 400 }, SINK = { min: 0, max: 400 }, THING = { min: 10, max: 400 }, CEILING = { min: 150, max: 400 }, BALCONY = { min: 80, max: 300 }, FRONT = { min: 0, max: 200 };
@@ -31,14 +31,17 @@ export function encode({ slug, pick, at }: Omit<Shared, 'gone'>, data: PlannerDa
   if (own) q.set('own', [...own.rooms, own.living, own.bath].map(dim).join('_') + `_${own.sink}`);
   const c = data.items.filter((i) => pick.chosen[i.key] !== i.first).map((i) => `${i.key}.${short(i.choices[pick.chosen[i.key]].id)}`);
   if (c.length) q.set('c', c.join('_'));
-  if (pick.off.length) q.set('off', pick.off.join('_'));
+  const off = pick.off.filter((k) => !(pick.built && k === 'washer')); // 싱크대 아래 세탁기가 있으면 늘 빠져 있다
+  if (off.length) q.set('off', off.join('_'));
   if (pick.extras.length) q.set('add', pick.extras.join('_'));
-  const mine = Object.entries(pick.mine).map(([k, m]) => [k, m.w, m.d, m.front, ...(m.h ? [m.h] : [])].join('.'));
+  const usual = haveAsIs(pick, data), mine = Object.entries(pick.mine).filter(([k]) => !usual || !pick.have.some((h) => h === k)).map(([k, m]) => [k, m.w, m.d, m.front, ...(m.h ? [m.h] : [])].join('.'));
   if (mine.length) q.set('mine', mine.join('_'));
   if (pick.more.length) q.set('more', pick.more.map((m) => [m.id, m.name, m.w, m.d, m.front, ...(m.h ? [m.h] : [])].join('.')).join('_'));
   if (pick.fixed.length) q.set('fix', pick.fixed.map((f) => [f.id, f.kind, f.w, f.d, f.front, Math.round(f.x), Math.round(f.y), f.turn, ...(f.h || f.swing ? [f.h ?? data.fixtures[f.kind].h] : []), ...(f.swing ? [1] : [])].join('.')).join('_'));
   if (pick.balcony) q.set('b', String(pick.balcony));
-  if (pick.built) q.set('bw', '1');
+  if (pick.built !== builtIn(pick.kind)) q.set('bw', pick.built ? '1' : '0');
+  if (!usual) q.set('have', pick.have.join('_') || '0');
+  if (!pick.ac) q.set('ac', '0');
   if (pick.ceiling !== data.ceiling) q.set('z', String(pick.ceiling));
   if (at) q.set('at', at.map((p) => [p.id, Math.round(p.rect.x), Math.round(p.rect.y), p.turn].join('.')).join('_'));
   return q.toString();
@@ -72,12 +75,17 @@ export function decode(hash: string, start: Pick, data: PlannerData): Shared | n
     const [id, k, ...n] = p.split('.'), [w, d, front, x, y, turn, h, swing] = n.map(Number), m = sizeOf(h === undefined ? [w, d, front] : [w, d, front, h]);
     if (/^fix\d+$/.test(id) && Object.hasOwn(data.fixtures, k) && okMine(m) && okSpot(x, y, turn) && !fixed.some((f) => f.id === id)) fixed.push({ id, kind: k as FixKind, ...m, ...(swing === 1 ? { swing: true } : {}), x, y, turn: turn as Fix['turn'] });
   }
+  // 적혀 있지 않으면 그 집 종류의 기본값. 원룸과 투룸은 싱크대 아래 세탁기가 있다고 본다
+  const built = q.get('bw') === '1' || (q.get('bw') !== '0' && builtIn(kind));
   const pick: Pick = {
     kind, split: kind === 1 && q.get('sp') === '1', deposit: num('d', data.deposits, start.deposit), monthly: num('m', data.rents, start.monthly),
-    shape: Object.hasOwn(SHAPES, shape) ? shape as Shape : start.shape, own: ownOf(parts('own'), kind), chosen, mine, more, fixed, balcony: within(Number(q.get('b')), BALCONY) ? Number(q.get('b')) : 0, built: q.get('bw') === '1', ceiling: within(Number(q.get('z')), CEILING) ? Number(q.get('z')) : data.ceiling,
-    off: [...new Set(parts('off'))].filter((k) => data.items.some((i) => i.key === k)),
+    shape: Object.hasOwn(SHAPES, shape) ? shape as Shape : start.shape, own: ownOf(parts('own'), kind), chosen, mine, more, fixed, balcony: within(Number(q.get('b')), BALCONY) ? Number(q.get('b')) : 0, built, ac: q.get('ac') !== '0',
+    have: [...new Set(parts('have'))].filter((k): k is ItemKey => k !== 'washer' && !!mine[k] && data.items.some((i) => i.key === k)), ceiling: within(Number(q.get('z')), CEILING) ? Number(q.get('z')) : data.ceiling,
+    off: [...new Set([...parts('off'), ...(built ? ['washer'] : [])])].filter((k) => data.items.some((i) => i.key === k)),
     extras: [...new Set(parts('add'))].filter((k) => data.extras.some((e) => e.key === k)),
   };
+  // 원래 있는 살림이 적혀 있지 않으면 그 집 종류의 기본값. 뺐거나 직접 크기를 넣은 것은 그대로 둔다
+  if (!q.has('have')) Object.assign(pick, withHave(pick, haveIn(kind).filter((k) => !pick.off.includes(k) && !mine[k]), data));
   // 제품이 바뀌었으면 옮긴 자리가 맞지 않으니 자동으로 다시 놓는다
   return { slug, pick, at: q.has('at') && !gone.length ? places(parts('at'), itemsFor(pick, data)) : null, gone };
 }

@@ -2,21 +2,26 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { isSplit, rectOf, roomsOf, spaceOf, tagsOf, type Home, type SpaceId } from '@/lib/home.ts';
 import type { Opened } from '@/lib/doors.ts';
+import type { Aircon, AirconSize } from '@/lib/aircon.ts';
+import type { Window } from '@/lib/windows.ts';
 import type { Issue } from '@/lib/judge.ts';
 import type { Item, Placed, Rect } from '@/lib/layout.ts';
 import type { Shot, Stand } from '@/three/scene.ts';
 import { Alone, Drawing, PAD } from './Drawing.tsx';
 import { Room3D } from './Room3D.tsx';
+import { Icon } from './icons.tsx';
 
 type Props = {
-  home: Home; placed: Placed[]; outside: string[]; items: Item[]; issues: Issue[]; zones: Record<string, Rect[]>;
+  /** air: 벽에 단 에어컨 */
+  home: Home; air: (Aircon & AirconSize) | null; wins: Window[]; placed: Placed[]; outside: string[]; items: Item[]; issues: Issue[]; zones: Record<string, Rect[]>;
   label: (id: string) => string; selected: string | null; lie: { tall: number; on: 'bed' } | { tall: number; on: Rect } | null;
-  onSelect: (id: string | null) => void; onMove: (id: string, x: number, y: number) => void; onTurn: (id: string) => void; onRemove: (id: string) => void; onBring: (id: string) => void; busy: boolean; children: ReactNode; after?: ReactNode;
+  onSelect: (id: string | null) => void; onMove: (id: string, x: number, y: number) => void; onTurn: (id: string) => void; onRemove: (id: string) => void; onBring: (id: string) => void; busy: boolean; /** tools: 그림 바로 아래 단추. result: 다 들어갔는지. after: 바꿔 볼 제품. children: 크기와 출처 */
+  tools: ReactNode; result: ReactNode; children: ReactNode; after?: ReactNode;
+  /** 그림 위에 펼친 옵션이나 가구 추가 칸. 닫혀 있으면 null */
+  panel: ReactNode; opened: 'add' | 'options' | null; onPanel: (id: 'add' | 'options') => void;
   doors: Record<string, Opened[]>; // 열어 둔 문
   /** solid: 3D로 볼 때 쓰는 높이와 받을 곳. first는 처음 열 때의 체험 방법 */
   solid: { first: Stand; ceiling: number; mattress: number; sink: number; shot: RefObject<(() => Shot) | null>; openable: string[]; tall: number; onDoor: (id: string) => void } | null; onMode: (to3d: boolean) => void;
-  /** 곧장 누워 보기. 침대가 없으면 없다 */
-  onLie?: () => void;
 };
 const STEP: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
@@ -31,7 +36,7 @@ function badRects(home: Home, placed: Placed[], issues: Issue[]): Rect[] {
   });
 }
 
-export function RoomPlan({ home, placed, outside, items, issues, zones, label, selected, lie, onSelect, onMove, onTurn, onRemove, onBring, busy, children, after, solid, onMode, onLie, doors }: Props) {
+export function RoomPlan({ home, air, wins, tools, result, placed, outside, items, issues, zones, label, selected, lie, onSelect, onMove, onTurn, onRemove, onBring, busy, children, after, solid, onMode, doors, panel, opened, onPanel }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: string; px: number; py: number; x: number; y: number; scale: number } | null>(null);
   // 방 밖에서 들여온 살림으로 초점을 옮겨 키보드로 바로 움직일 수 있게 한다
@@ -85,14 +90,18 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
   return (<div className={busy ? 'stage stage-busy' : 'stage'} style={{ '--ratio': solid ? 1.12 : W / H } as CSSProperties}>
     <div className="views"><div className="modes" role="radiogroup" aria-label="보는 방법">
       {[false, true].map((x) => <label key={String(x)}><input type="radio" name="mode" checked={!!solid === x} onChange={() => onMode(x)} /><span>{x ? '3D로 체험하기' : '위에서 놓기'}</span></label>)}
-    </div>{onLie && !solid && <button type="button" className="lie-now" disabled={busy} onClick={onLie}><span>이 {many ? '집' : '방'}에 </span>누워 보기</button>}</div>
+    </div>
+      <div className="to-add">{([['options', '옵션', ''], ['add', '가구 추가', '하기']] as const).map(([id, name, rest]) => { const on = opened === id && !!panel;
+        return <button key={id} type="button" className="dt-btn dt-btn--weak" aria-label={id === 'options' ? '방에 있는 옵션 고르기' : name + rest} aria-expanded={on} aria-controls="adder" onClick={() => onPanel(id)}><Icon name={on ? 'less' : id === 'add' ? 'add' : 'check'} /><span>{name}<span className="wide">{rest}</span></span></button>; })}</div>
+    </div>
+    {panel}
     {many && <div className="dt-seg focus" role="radiogroup" aria-label="크게 볼 곳">
       {[null, ...home.spaces].map((s) => <label key={s?.id ?? 'all'}><input type="radio" name="focus" checked={(one?.id ?? null) === (s?.id ?? null)} onChange={() => setFocus(s?.id ?? null)} /><span>{!s ? '전체' : s.name === '거실 겸 주방' ? '거실' : s.name}</span></label>)}
     </div>}
-    {solid ? <Room3D first={solid.first} home={home} part={part} placed={placed} items={items} bad={bad} lie={lie} doors={doors} openable={solid.openable} tall={solid.tall} ceiling={solid.ceiling} mattress={solid.mattress} sink={solid.sink} shot={solid.shot}
+    {solid ? <Room3D first={solid.first} air={air} wins={wins} home={home} part={part} placed={placed} items={items} bad={bad} lie={lie} doors={doors} openable={solid.openable} tall={solid.tall} ceiling={solid.ceiling} mattress={solid.mattress} sink={solid.sink} shot={solid.shot}
       label={label} title={many ? '집 3D 그림' : '방 3D 그림'} onDoor={solid.onDoor} />
-    : <div className="plan" ref={box} style={{ aspectRatio: `${W} / ${H}` }} role="group" aria-label={title}>
-      <Drawing home={home} part={part} placed={shown} items={items} zones={zones} lie={lie} bad={bad} doors={doors}
+    : <><p id="how-to-move" className="solid-how">살림을 눌러 옮겨 보고, 3D로 들어가 보세요.</p><div className="plan" ref={box} style={{ aspectRatio: `${W} / ${H}` }} role="group" aria-label={title}>
+      <Drawing home={home} air={air} wins={wins} part={part} placed={shown} items={items} zones={zones} lie={lie} bad={bad} doors={doors}
         blocked={issues.filter((i) => i.kind === 'front' || i.kind === 'side').map((i) => i.ids[0])} />
       {!one && tagsOf(home, placed).map((t) => <span key={t.id} className={`tag tag-${t.id}`} style={{ left: pct(t.x + PAD, W), top: pct(t.y + PAD, H) }}>{t.name}</span>)}
       {shown.map((p) => (
@@ -103,8 +112,9 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
           <span>{text(p.id)}</span>
         </button>
       ))}
-    </div>}
-    {children}
+    </div></>}
+    {tools}
+    {result}
     {!solid && outside.length > 0 && (
       <div className="outside">
         <p className="sub">{many ? `집 밖에 남았어요. 누르면 ${isSplit(home) ? '주방' : '거실'}에 놓아요.` : '방 밖에 남았어요. 누르면 방 가운데에 놓아요.'}</p>
@@ -113,5 +123,6 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
       </div>
     )}
     {!solid && after}
+    <div className="more-info">{children}</div>
   </div>);
 }

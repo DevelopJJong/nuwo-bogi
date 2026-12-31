@@ -40,7 +40,7 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
         title, lines: [about, `${many ? isSplit(home) ? '방과 주방' : `방 ${kindOf(home)}개와 거실` : `가로 ${(home.spaces[0].room.w / 100).toFixed(1)}m, 세로 ${(home.spaces[0].room.h / 100).toFixed(1)}m`}, 살림 놓을 바닥 ${areaText(m2, unitStore.read())}`],
         labels: solid ? [] : [
           ...tagsOf(home, placed).map((t) => ({ text: [t.name], x: t.x, y: t.y })),
-          ...placed.map((p) => ({ text: label(p.id) === '세탁건조기' ? ['세탁', '건조기'] : [label(p.id)], x: p.rect.x + p.rect.w / 2, y: p.rect.y + (p.id === 'bed' ? p.rect.h - 16 : p.rect.h / 2) })),
+          ...placed.map((p) => ({ text: label(p.id) === '세탁건조기' ? ['세탁', '건조기'] : label(p.id).split(' ').slice(0, 3), x: p.rect.x + p.rect.w / 2, y: p.rect.y + (p.id === 'bed' ? p.rect.h - 16 : p.rect.h / 2) })),
         ].filter((l) => inside(l.x, l.y)).map((l) => ({ ...l, x: l.x - at!.x, y: l.y - at!.y })),
         foot: ['내 보증금으로 누워 보기', `출처: GenRank.com ${data.week}${own ? '' : ', 국토교통부 실거래가'}`],
       });
@@ -59,9 +59,9 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
   return (
     <div className="next">
       <button type="button" className={main ? 'dt-btn dt-btn--primary' : 'dt-btn dt-btn--weak'} onClick={send}><Icon name="send" />같이 볼 사람에게 보내기</button>
-      <button type="button" className="dt-btn dt-btn--ghost" disabled={saved} onClick={() => { setUrl(''); setSaid(onSave()); }}><Icon name="add" />{saved ? '담은 방' : '이 방 담기'}</button>
-      <button type="button" className="dt-btn dt-btn--ghost" disabled={drawing} onClick={save}><Icon name="image" />그림 저장하기</button>
-      <button type="button" className="dt-btn dt-btn--ghost" onClick={onVisit}><Icon name="check" />방 보러 갈 때 잴 것</button>
+      <button type="button" className="dt-btn dt-btn--ghost" aria-label={saved ? '이 방을 담았어요' : '이 방 담기'} disabled={saved} onClick={() => { setUrl(''); setSaid(onSave()); }}><Icon name="add" />{saved ? '담았어요' : '담기'}</button>
+      <button type="button" className="dt-btn dt-btn--ghost" aria-label="그림 저장하기" disabled={drawing} onClick={save}><Icon name="image" />그림 저장</button>
+      <button type="button" className="dt-btn dt-btn--ghost" aria-label="방 보러 갈 때 잴 것 보기" onClick={onVisit}><Icon name="check" />잴 것 보기</button>
       <p role="status" className="sub">{said}</p>
       {url && <input readOnly value={url} aria-label="보낼 주소" onFocus={(e) => e.target.select()} />}
     </div>

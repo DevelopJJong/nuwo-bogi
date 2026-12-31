@@ -30,6 +30,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
         <footer className="foot">
           <nav aria-label="다른 페이지">
+            <h2>자취 준비</h2>
+            <ul className="links"><li><a href="/ready">AI가 추천한 것 {planner.livingCount}가지</a></li></ul>
             <h2>살림별로 보기</h2>
             <ul className="links">{items.map((i) => <li key={i.key}><a href={`/item/${i.key}`}>{i.label}</a></li>)}</ul>
             <h2>지역별로 보기</h2>

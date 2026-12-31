@@ -2,12 +2,12 @@
 import type { ItemKey } from './furnish.ts';
 import type { Dims, Home, Kind } from './home.ts';
 import type { Shape } from './rooms.ts';
-import type { Fix } from './start.ts';
+import type { Fix, Mine } from './start.ts';
 import { makeStore } from './store.ts';
 import { isDay } from './visit.ts';
 
 /** from: 계약 기록으로 그린 집이면 그 조건. own: 직접 잰 집이면 그 치수. fixed: 그 집에 있는 붙박이 */
-export type SavedRoom = { id: string; name: string; home: Home; from: { slug: string; kind: Kind; deposit: number; monthly: number; shape: Shape; split?: boolean } | null; own: Dims | null; fixed: Fix[]; ceiling?: number; balcony?: number; built?: boolean };
+export type SavedRoom = { id: string; name: string; home: Home; from: { slug: string; kind: Kind; deposit: number; monthly: number; shape: Shape; split?: boolean } | null; own: Dims | null; fixed: Fix[]; ceiling?: number; balcony?: number; built?: boolean; have?: ItemKey[]; mine?: Record<string, Mine>; ac?: boolean };
 export const MAX_ROOMS = 6;
 const isRoom = (v: unknown): v is SavedRoom => {
   const r = v as SavedRoom;

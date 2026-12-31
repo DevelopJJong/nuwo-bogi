@@ -39,6 +39,7 @@ export default function How() {
             <p>3가지를 이어요. AI가 무엇을 추천하는지는 GenRank.com, 그 돈으로 어떤 방을 구하는지는 국토교통부 실거래가, 제품이 얼마나 큰지는 제조사와 판매처에서 가져와요.</p>
             <ul className="rows">
               {asked.map((q) => <li key={q.url}><p>“{q.text}”</p><p className="sub">{usesOf(q.url)}에 써요. 답변 {q.answers}개, <a href={q.url}>GenRank {week.text}</a></p></li>)}
+              <li><p>이사 업체, 전월세 앱, 행거, 에어컨처럼 자취를 준비하며 묻는 질문 {planner.livingCount}개</p><p className="sub"><a href="/ready">자취 준비</a>와 추천 칸에 써요. 질문마다 GenRank 링크가 있어요.</p></li>
               <li><p>지역별 부동산 중개업소, 청소, 맛집, 카페, 헬스장, 스터디카페 질문</p><p className="sub">GenRank가 재는 지역에만 보여 줘요. 시군구를 따로 재지 않는 곳은 부산 전체처럼 더 넓은 지역의 값을 쓰고 그렇게 적어요. 링크와 측정 주는 지역 페이지의 순위 옆에 있어요.</p></li>
               <li><p>{months(rent.months)} 전국 {slugs.length}개 시군구 연립다세대와 오피스텔의 월세 계약</p><p className="sub">새 계약만 쓰고 재계약은 뺐어요. 출처 <a href="https://rt.molit.go.kr/">국토교통부 실거래가</a></p></li>
             </ul>
@@ -52,7 +53,9 @@ export default function How() {
             <p>투룸과 쓰리룸은 화장실 <Area v={rules.homes[2].bath} j="와" /> <Area v={rules.homes[3].bath} j="를" /> 빼고, 남은 넓이를 방 두세 개와 거실 겸 주방으로 나눠요. 거실 벽에 길이 {rules.homes[2].sink_cm}cm, {rules.homes[3].sink_cm}cm 싱크대를 놓고 그 앞 {rules.fixtures.sink.front}cm를 비워요.</p>
             <p>분리형 원룸은 방과 주방 사이에 문이 있는 원룸이에요. 계약 기록에는 분리형인지 적혀 있지 않아서 같은 원룸 계약의 크기를 써요. LH 행복주택 평면 {rules.split_plans.length}개의 면적표를 보니 현관을 더한 주방은 전용면적의 {Math.round(rules.split.part * 100)}%가 가운데였고, 욕실은 집이 커져도 <Area v={Math.min(...baths)} />에서 <Area v={Math.max(...baths)} /> 사이였어요. 그래서 주방을 {Math.round(rules.split.part * 100)}%, 욕실을 좁은 쪽인 <Area v={rules.split.bath} j="로" /> 그려요. 민간 원룸은 이와 다를 수 있어요. 냉장고와 세탁건조기를 주방에 먼저 놓아 봐요.</p>
             <p>계약 기록에는 방 모양도 없어요. 네모, 길쭉, ㄱ자는 고른 대로 같은 넓이로 그린 것이고 실제 도면이 아니에요. 방마다 문은 왼쪽 아래 구석에 있다고 봐요. 방, 거실, 화장실, 싱크대 크기는 직접 잰 값으로 바꿀 수 있어요.</p>
-            <p>베란다와 싱크대 아래 세탁기도 계약 기록에 없어서, 있다고 고른 때만 그려요. 베란다는 방 위쪽 벽 너머에 깊이 {rules.balcony.deep}cm로 붙이고 방 크기는 줄이지 않아요. 세탁기가 든 싱크대는 가로를 {rules.built.counter}cm까지 늘리고, 원룸에서는 그만큼 화장실을 줄여요. 두 길이는 어림한 값이에요. 세탁기는 <a href={rules.built.source}>빌트인용 제품</a> 크기인 가로 {rules.built.w}cm, 깊이 {rules.built.d}cm로 봐요.</p>
+            <p>베란다와 싱크대 아래 세탁기도 계약 기록에 없어서, 직접 켜고 꺼요. 방을 구하는 광고 사진 66곳을 보니 세탁기가 보인 원룸과 투룸에는 싱크대 아래에 있는 집이 많았어요. 그래서 원룸과 투룸은 세탁기가 있는 싱크대로 시작해요. 베란다는 방 위쪽 벽 너머에 깊이 {rules.balcony.deep}cm로 붙이고 방 크기는 줄이지 않아요. 세탁기가 든 싱크대는 가로를 {rules.built.counter}cm까지 늘리고, 원룸에서는 그만큼 화장실을 줄여요. 두 길이는 어림한 값이에요. 세탁기는 <a href={rules.built.source}>빌트인용 제품</a> 크기인 가로 {rules.built.w}cm, 깊이 {rules.built.d}cm로 봐요.</p>
+            <p>원룸은 옷장과 책상도 원래 있는 것으로 시작해요. 광고에 적힌 옵션을 본 원룸 32곳 가운데 옷장은 22곳, 책상은 15곳에 있었어요. 직접 고른 광고라 전체 원룸의 비율은 아니에요. 전용면적 <Area v={20} /> 이상이고 벽이 넉넉하면 냉장고를 싱크대 끝에 놓아요.</p>
+            <p>벽걸이 에어컨은 가로 {rules.aircon.w}cm, 높이 {rules.aircon.h}cm, 깊이 {rules.aircon.d}cm인 <a href={rules.aircon.source}>{rules.aircon.name}</a> 크기로 창 옆 벽 위쪽에 그려요. 창과 에어컨 자리는 어림한 것이고, 바닥을 차지하지 않아 살림 자리에는 영향을 주지 않아요.</p>
           </details>
 
           <details className="fold" id="place">
@@ -83,7 +86,7 @@ export default function How() {
 
           <details className="fold" id="narrow">
             <summary><h2>좁은 방 세기</h2><span className="sub">살림 {total}개에 필요한 크기보다 작은 방을 세요</span></summary>
-            <p>품목마다 1위 살림 {total}개를 다 놓은 가장 작은 바닥은 <Area v={fit.floor} j="였어요" />. 여기에 <Area v={B} j="를" /> 더한 전용면적 <Area v={fit.need} />보다 작은 계약을 좁은 방으로 셌어요. 가장 잘 놓이는 방 모양을 기준으로 해서 적게 센 값이에요. 이보다 조금 넓은 방도 모양이 길쭉하면 다 못 놓을 수 있어요.</p>
+            <p>세탁기는 싱크대 아래에 있다고 보고 뺐어요. 나머지 품목마다 1위 살림 {total}개를 다 놓은 가장 작은 바닥은 <Area v={fit.floor} j="였어요" />. 여기에 <Area v={B} j="를" /> 더한 전용면적 <Area v={fit.need} />보다 작은 계약을 좁은 방으로 셌어요. 가장 잘 놓이는 방 모양을 기준으로 해서 적게 센 값이에요. 이보다 조금 넓은 방도 모양이 길쭉하면 다 못 놓을 수 있어요.</p>
             <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건 중 {fit.tooSmall}건이 좁은 방이었어요. {label(fit.drop.item)} 하나를 빼면 <Area v={fit.drop.need} />만 있으면 돼서 {fit.drop.tooSmall}건으로 줄어요.</p>
             <p>화장실, 주방, 현관 몫을 다르게 보면 숫자도 달라져요.</p>
             <div className="scroll-x"><table className="rents">
@@ -109,7 +112,7 @@ export default function How() {
             <h3>크기 확인 전</h3>
             <p className="sub">믿을 만한 크기를 찾지 못해 계산에서 뺐어요. {sizes.pending.map((p) => `${p.name}(${label(p.item)})`).join(', ')}.</p>
             <h3>일반 크기로 그린 것</h3>
-            <p className="sub">AI 추천이 아니라 흔한 크기예요. {planner.extras.map((e) => `${e.label} ${e.place.w} x ${e.place.d}cm`).join(', ')}.</p>
+            <p className="sub">흔한 크기로 그려요. {planner.extras.map((e) => `${e.label} ${e.place.w} x ${e.place.d}cm`).join(', ')}.</p>
           </details>
 
           <details className="fold" id="limits" open>

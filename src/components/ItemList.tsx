@@ -25,20 +25,20 @@ function Row({ info, pick, left, where, onPick }: { info: ItemInfo; pick: Pick; 
         <button type="button" className="item-open" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
           <span className="item-pic" aria-hidden="true"><span style={{ width: big * it.w / long, height: big * it.d / long }}><Alone it={it} /></span></span>
           <span><span className="item-label"><b>{info.label}</b><Icon name={open ? 'up' : 'down'} size={16} /></span>
-            <span>{mine ? '직접 잰 크기' : c.name}</span>
+            <span>{pick.have.includes(info.key) ? '방에 원래 있는 것' : mine ? '직접 잰 크기' : c.name}</span>
             <span className="sub num">{mine ? `${mine.w} x ${mine.d}cm` : about(c)}{left && `, ${where} 밖에 있어요`}</span></span>
         </button>
         <input type="checkbox" role="switch" className="dt-switch-l" checked={on} aria-label={`${info.label} ${where}에 놓기`}
-          onChange={() => onPick({ ...pick, off: on ? [...pick.off, info.key] : lit })} />
+          onChange={() => onPick({ ...pick, ...(info.key === 'washer' && !on ? { built: false } : {}), off: on ? [...pick.off, info.key] : lit, have: on ? pick.have.filter((k) => k !== info.key) : pick.have })} />
       </div>
       {!mine && <p className="item-from"><a href={info.question.url}>GenRank {c.rank}위, AI 답변 {info.question.answers}개 중 {c.mentions}개</a></p>}
       <div id={id} hidden={!open} className="choices">
         {!mine && c.drawnAs && <p className="sub">{BRAND_ONLY.includes(info.key) ? 'AI 추천은 브랜드까지예요. ' : ''}{c.drawnAs} 크기로 그렸어요.</p>}
         <div role="radiogroup" aria-label={`${info.label} 제품`} className="choices">
-          {info.choices.map((x, i) => (x.rank <= 3 || x.place) && (
+          {info.choices.map((x, i) => (
             <label key={x.id}>
               <input type="radio" name={`pick-${info.key}`} checked={!mine && pick.chosen[info.key] === i} disabled={!x.place}
-                onChange={() => onPick({ ...pick, off: lit, mine: without(pick.mine, info.key), chosen: { ...pick.chosen, [info.key]: i } })} />
+                onChange={() => onPick({ ...pick, off: lit, have: pick.have.filter((k) => k !== info.key), mine: without(pick.mine, info.key), chosen: { ...pick.chosen, [info.key]: i } })} />
               <span>{x.rank}위 {x.name}<span className="sub">{about(x)}{x.drawnAs && `. ${x.drawnAs} 크기로 그려요`}</span></span>
             </label>
           ))}
@@ -49,7 +49,7 @@ function Row({ info, pick, left, where, onPick }: { info: ItemInfo; pick: Pick; 
         </div>
         {mine && <SizeFields name={info.label} value={{ ...mine, h: mine.h ?? c.place!.h! }} fields={THING_FIELDS} onChange={(m) => onPick({ ...pick, mine: { ...pick.mine, [info.key]: m } })} />}
         <p className="sub"><a href={`/item/${info.key}`}>{info.label} 1~{info.choices.length}위 크기 비교하기</a></p>
-        <p className="sub">크기 출처: {info.choices.filter((x) => x.source && (x.rank <= 3 || x.place)).map((x, i) => <span key={x.id}>{i > 0 && ', '}<a href={x.source!}>{x.rank}위 {x.sourceBy === '판매처' ? '판매처' : '제조사'}</a></span>)}</p>
+        <p className="sub">크기 출처: {info.choices.filter((x) => x.source).map((x, i) => <span key={x.id}>{i > 0 && ', '}<a href={x.source!}>{x.rank}위 {x.sourceBy === '판매처' ? '판매처' : '제조사'}</a></span>)}</p>
       </div>
     </li>
   );
@@ -76,7 +76,7 @@ export function ItemList({ data, pick, left, where, onPick }: { data: PlannerDat
       <p className="lead">누르면 다른 제품이나 직접 잰 크기로 바꿀 수 있어요. GenRank {data.week} 순위예요.</p>
       <ul className="items">{data.items.map((i) => <Row key={i.key} info={i} pick={pick} left={left.includes(i.key)} where={where} onPick={onPick} />)}</ul>
       <h3 id="extra">더 놓아 보기</h3>
-      <p className="sub">AI 추천이 아니라 흔한 크기예요.</p>
+      <p className="sub">흔한 크기로 놓아요. AI가 추천한 이름도 같이 보여 드려요.</p>
       <div className="chips" role="group" aria-labelledby="extra">
         {data.extras.map((e) => { const has = pick.extras.includes(e.key); return (
           <button key={e.key} type="button" className="dt-chip dt-chip--l" aria-pressed={has} onClick={() => onPick({ ...pick, extras: has ? pick.extras.filter((x) => x !== e.key) : [...pick.extras, e.key], mine: without(pick.mine, e.key) })}>{e.label}</button>); })}
@@ -84,7 +84,8 @@ export function ItemList({ data, pick, left, where, onPick }: { data: PlannerDat
       {added.length + pick.more.length > 0 && (
         <ul className="things">
           {added.map((e) => { const m = { h: e.place.h!, ...(pick.mine[e.key] ?? { w: e.place.w, d: e.place.d, front: e.place.front }) }; return (
-            <li key={e.key}><b>{e.label}</b><SizeFields name={e.label} value={m} fields={THING_FIELDS} onChange={(v) => onPick({ ...pick, mine: { ...pick.mine, [e.key]: v } })} /></li>); })}
+            <li key={e.key}><b>{e.label}</b><SizeFields name={e.label} value={m} fields={THING_FIELDS} onChange={(v) => onPick({ ...pick, mine: { ...pick.mine, [e.key]: v } })} />
+              {e.ask && <p className="sub">AI가 추천한 {e.ask.brand ? '작은 집 가구 브랜드는' : '것은'} {e.ask.top.map((t) => `${t.name}(답변 ${e.ask!.answers}개 중 ${t.mentions}개)`).join(', ')}예요. <a href={e.ask.url}>GenRank {data.week}</a></p>}</li>); })}
           {pick.more.map((m) => (
             <li key={m.id}>
               <div className="thing"><b>{m.name}</b><button type="button" className="dt-btn dt-btn--ghost dt-btn--s" aria-label={`${m.name} 지우기`} onClick={() => onPick({ ...pick, more: pick.more.filter((x) => x.id !== m.id) })}>지우기</button></div>

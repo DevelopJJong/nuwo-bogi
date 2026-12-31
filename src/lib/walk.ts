@@ -76,8 +76,8 @@ const crosses = (r: Rect, a: Point, b: Point) => {
 export function entrance(home: Home, g: Ground, part: Rect, placed: Placed[] = [], tall: Rect[] = []): { spot: Point; look: Point } | null {
   const door = home.doors.find((d) => d.out), all = free(g);
   if (!all.length) return null;
-  const from = closest(g, all, door ? { x: door.x + door.len / 2, y: door.y - 30 } : { x: 40, y: home.h - 40 }), { line } = reach(g, from);
-  const rooms = home.spaces.map((s) => ({ x: s.x, y: s.y, w: s.room.w, h: s.room.h })).filter((r) => r.x < part.x + part.w - 1 && part.x < r.x + r.w - 1 && r.y < part.y + part.h - 1 && part.y < r.y + r.h - 1).sort((a, b) => b.w * b.h - a.w * a.h), room = rooms[0] ?? part; // 여럿이면 넓은 방부터
+  const from = closest(g, all, door ? (door.down ? { x: door.x + 30, y: door.y + door.len / 2 } : { x: door.x + door.len / 2, y: door.y - 30 }) : { x: 40, y: home.h - 40 }), { line } = reach(g, from);
+  const rooms = home.spaces.filter((s) => s.id !== 'nook').map((s) => ({ x: s.x, y: s.y, w: s.room.w, h: s.room.h })).filter((r) => r.x < part.x + part.w - 1 && part.x < r.x + r.w - 1 && r.y < part.y + part.h - 1 && part.y < r.y + r.h - 1).sort((a, b) => b.w * b.h - a.w * a.h), room = rooms[0] ?? part; // 여럿이면 넓은 방부터
   const within = (list: number[]) => list.filter((i) => off(room, at(g, i).x, at(g, i).y) === 0), list = [within(line), within(all), line].find((l) => l.length)!, walls = wallsOf(home).filter((w) => w.door !== 'in');
   // 설 자리는 20cm마다 하나씩만 본다. 좁아서 하나도 안 걸리면 다 본다
   const some = list.filter((i) => !((i % g.cols) % 2) && !(Math.floor(i / g.cols) % 2)), spots = some.length ? some : list;

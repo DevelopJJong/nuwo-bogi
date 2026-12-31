@@ -1,0 +1,45 @@
+import type { Metadata } from 'next';
+import { Crumbs } from '@/components/Crumbs.tsx';
+import { OpenHash } from '@/components/OpenHash.tsx';
+import { living, week } from '@/lib/data.ts';
+import { meta } from '@/lib/site.ts';
+
+const count = living.reduce((n, s) => n + s.asks.length, 0);
+export const metadata: Metadata = meta('/ready', `자취 준비, AI가 추천한 것 ${count}가지`, `원룸 이사 업체, 전월세 앱, 행거, 벽걸이 에어컨, 이불까지. 자취를 시작할 때 묻는 ${count}가지에 AI가 무엇을 가장 많이 말했는지 ${week.text} GenRank 결과로 모았어요.`, 'ready');
+
+export default function Ready() {
+  return (
+    <main className="page flat">
+      <OpenHash />
+      <Crumbs to={[{ name: '자취 준비', path: '/ready' }]} />
+      <div className="ask"><h1>자취를 시작할 때 AI는 무엇을 추천할까요?</h1></div>
+      <div className="split read">
+        <div className="main">
+          <p className="lead ready-lead">방을 구하고, 이사하고, 살림을 채우는 차례로 모았어요. 최근 4주 동안 AI가 자주, 앞쪽에 말한 순서예요.</p>
+          {living.map((s, i) => (
+            <details key={s.id} id={s.id} className="fold" open={i === 0}>
+              <summary><h2>{s.name}</h2><span className="sub">{s.say}</span></summary>
+              <ul className="rows living">
+                {s.asks.map((a) => (
+                  <li key={a.slug}>
+                    <h3>{a.name}</h3>
+                    <ol>{a.top.map((t) => <li key={t.name}><span>{t.name}</span><span className="sub num">{a.answers}개 중 {t.mentions}개</span></li>)}</ol>
+                    <p className="sub">“{a.text}” <a href={a.url}>GenRank {week.text}</a>{a.weeks < 2 && `. 한 주만 잰 결과예요`}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <p>순위는 AI가 자주, 앞쪽에 말한 정도예요. 업체나 제품이 좋다는 보증은 아니에요. 두 번 이상 나온 이름이 없는 질문은 뺐어요. <a href="/how#rank">순위를 매긴 방법</a></p>
+        </div>
+        <div className="side">
+          <section className="block" aria-labelledby="try">
+            <h2 id="try">고른 가구가 방에 들어갈까요?</h2>
+            <p>내 보증금과 월세로 구할 방에 침대, 냉장고, 소파를 실제 크기로 놓아 보세요.</p>
+            <p><a className="dt-btn dt-btn--primary" href="/">내 방에 놓아 보기</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+  );
+}

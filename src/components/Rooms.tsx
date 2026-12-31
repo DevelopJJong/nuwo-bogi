@@ -33,7 +33,7 @@ function useResults(rooms: SavedRoom[], sets: Item[][], known: View | null) {
 }
 
 /** itemsWith: 지금 고른 살림에 그 집의 붙박이를 더한 것 */
-type Props = { rooms: SavedRoom[]; itemsWith: (r: { fixed: Fix[]; built?: boolean }) => Item[]; known: View | null; now: string | null; label: (id: string) => string; onOpen: (r: SavedRoom) => void };
+type Props = { rooms: SavedRoom[]; itemsWith: (r: Pick<SavedRoom, 'fixed' | 'built' | 'have' | 'mine' | 'ac'>) => Item[]; known: View | null; now: string | null; label: (id: string) => string; onOpen: (r: SavedRoom) => void };
 export function Rooms({ rooms, itemsWith, known, now, label, onOpen }: Props) {
   const sets = rooms.map((r) => itemsWith(r)), results = useResults(rooms, sets, known);
   if (!rooms.length) return null;

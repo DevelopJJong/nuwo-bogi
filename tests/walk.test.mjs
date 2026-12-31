@@ -15,7 +15,7 @@ test('분리형 원룸은 방, 주방, 화장실을 더하면 전용면적과 �
     const sum = [...h.spaces.map((s) => s.room), ...h.wet].reduce((s, r) => s + r.w * r.h, 0) / 1e4;
     assert.ok(Math.abs(sum - a) < a * 0.02, `${name}: ${sum}`);
     assert.deepEqual(h.spaces.map((s) => s.name), ['방', '주방'], name);
-    assert.ok(isSplit(h) && kindOf(h) === 1 && h.counter && h.doors[0].swing, name);
+    assert.ok(isSplit(h) && kindOf(h) === 1 && h.counter && h.doors[0].slide, name);
   }
 });
 test('분리형 원룸에 자동으로 놓은 살림은 걸리지 않고, 침대와 소파는 주방에 두지 않는다', () => {

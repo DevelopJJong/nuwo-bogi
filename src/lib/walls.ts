@@ -16,7 +16,7 @@ export const hallOf = (home: Home): Rect | null => {
 /** 벽으로 둘러싸인 곳. 현관과 주방은 한 칸이다. */
 export function zonesOfHome(home: Home): Zone[] {
   const hall = hallOf(home);
-  return [...home.spaces.map((s) => ({ x: s.x, y: s.y, w: s.room.w, h: s.room.h, notch: s.room.notch })), ...(hall ? [hall] : []), ...home.wet.filter((x) => x.id === 'bath')];
+  return [...home.spaces.filter((s) => s.id !== 'nook').map((s) => ({ x: s.x, y: s.y, w: s.room.w, h: s.room.h, notch: s.room.notch })), ...(hall ? [hall] : []), ...home.wet.filter((x) => x.id === 'bath')];
 }
 const inZone = (z: Zone, x: number, y: number) => x > z.x && x < z.x + z.w && y > z.y && y < z.y + z.h
   && !(z.notch && x > z.x + z.w - z.notch.w && y < z.y + z.notch.h);

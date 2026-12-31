@@ -1,9 +1,9 @@
 // 3D에 입히는 무늬와 그늘. 그림 파일을 받지 않고 여기서 그린다. 단위 cm.
 import { BufferAttribute, CanvasTexture, RepeatWrapping, SRGBColorSpace, type BufferGeometry, type Texture } from 'three';
 
-export type Grain = 'wood' | 'floor' | 'paper' | 'tile' | 'cloth';
+export type Grain = 'wood' | 'floor' | 'paper' | 'tile' | 'cloth' | 'metro';
 /** 무늬 한 장이 덮는 길이 */
-const SPAN: Record<Grain, number> = { wood: 80, floor: 180, paper: 70, tile: 60, cloth: 9 };
+const SPAN: Record<Grain, number> = { wood: 80, floor: 180, paper: 70, tile: 60, cloth: 9, metro: 30 };
 
 /** 늘 같은 그림이 나오는 난수 */
 const dice = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -36,6 +36,7 @@ function grainSheet(kind: Grain) {
     }
     if (kind === 'paper') for (let i = 0; i < 5200; i++) { c.fillStyle = grey(r() > 0.5 ? 255 : 222, 0.16); c.fillRect(r() * n, r() * n, 1 + r() * 5, 1 + r() * 1.6); }
     if (kind === 'tile') { c.fillStyle = grey(168); c.fillRect(0, 0, n, n); for (const x of [0, 1]) for (const y of [0, 1]) { c.fillStyle = grey(243 + r() * 10); c.fillRect(x * 256 + 3, y * 256 + 3, 250, 250); } }
+    if (kind === 'metro') { c.fillStyle = grey(192); c.fillRect(0, 0, n, n); for (let y = 0; y < 4; y++) for (let x = -1; x < 2; x++) { c.fillStyle = grey(241 + r() * 12); c.fillRect(x * 256 + (y % 2) * 128 + 3, y * 128 + 3, 250, 122); } }
     if (kind === 'cloth') for (let y = 0; y < n; y += 16) for (let x = 0; x < n; x += 16) { const over = ((x + y) / 16) % 2; c.fillStyle = grey((over ? 247 : 222) + r() * 8); c.fillRect(x, y, 16, 16); c.fillStyle = grey(190, 0.5); if (over) c.fillRect(x, y + 14, 16, 2); else c.fillRect(x + 14, y, 2, 16); }
   });
 }

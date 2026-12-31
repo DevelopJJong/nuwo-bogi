@@ -1,17 +1,23 @@
 // 놓은 집을 입체로 그려서 둘러보고, 안을 걷고, 누워 본다. 살림은 제자리에 있고 문만 여닫는다. 화면 쪽 벽은 낮춰서 안이 보이게 하고, 바뀐 것이 있을 때만 다시 그린다. 단위 cm, 평면의 y가 z다.
 import { BoxGeometry, BufferGeometry, Color, DirectionalLight, Euler, Float32BufferAttribute, Group, HemisphereLight, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, type Object3D } from 'three';
+import { AIR_GAP, type Aircon, type AirconSize } from '@/lib/aircon.ts';
 import type { Home } from '@/lib/home.ts';
 import type { Item, Placed, Rect } from '@/lib/layout.ts';
 import { leavesOf, tipOf, toHome, type Opened } from '@/lib/doors.ts';
 import { entrance, groundOf, pathTo, stepOn, type Ground, type Point } from '@/lib/walk.ts';
-import { bathSpots, counterTurn, hallOf, inPart, wallsOf, within, zonesOfHome, type Wall } from '@/lib/walls.ts';
-import { basin, bedTop, C, counter, cupboards, furniture, Kit, person, slider, toilet } from './furniture.ts';
+import { bathSpots, counterTurn, hallOf, inPart, THICK, wallsOf, within, zonesOfHome, type Spot, type Wall } from '@/lib/walls.ts';
+import { aircon } from './extras.ts';
+import { basin, bedTop, casing, counter, cupboards, DOOR_H, entry, furniture, inner, mirror, outlet, person, shower, slider, toggle, toilet, window as sashes } from './furniture.ts';
+import { WINDOW_W, type Window } from '@/lib/windows.ts';
+import { C, Kit } from './kit.ts';
 import { spread } from './look.ts';
 
 export type Shown = {
   home: Home; part: Rect; placed: Placed[]; items: Item[]; bad: Rect[]; ceiling: number; mattress: number; sink: number;
   doors: Record<string, Opened[]>; // 열어 둔 살림의 문이 열리는 각도
   lie: { tall: number; on: 'bed' } | { tall: number; on: Rect } | null;
+  air: (Aircon & AirconSize) | null; // 벽에 단 에어컨
+  wins: Window[]; // 창을 낼 자리
   openable: string[]; tall: number; // 문이 있는 살림, 걸어 볼 사람의 키
 };
 /** out: 밖에서 집 전체 보기. walk: 안에 서서 걷기. lie: 침대에 누워 보기 */
@@ -27,6 +33,13 @@ const turnTo = (o: Object3D, r: Rect, turn: number) => {
   o.rotation.y = -turn * 90 * deg;
   o.position.set(turn === 1 || turn === 2 ? r.x + r.w : r.x, 0, turn === 2 || turn === 3 ? r.y + r.h : r.y);
 };
+/** 벽에 붙는 것을 놓는다. 왼쪽 끝이 0, 벽의 가운데가 z=0이고 앞(+z)이 방 안쪽이다. inward가 1이면 오른쪽이나 아래쪽 방을 본다. */
+const hang = (o: Object3D, w: Rect & { down: boolean }, inward: 1 | -1) => {
+  const mid = w.down ? w.x + w.w / 2 : w.y + w.h / 2;
+  o.rotation.y = w.down ? inward * 90 * deg : inward > 0 ? 0 : 180 * deg;
+  if (w.down) o.position.set(mid, 0, inward > 0 ? w.y + w.h : w.y); else o.position.set(inward > 0 ? w.x : w.x + w.w, 0, mid);
+  return o;
+};
 const lines = (pts: number[], color: string) => new LineSegments(new BufferGeometry().setAttribute('position', new Float32BufferAttribute(pts, 3)), new LineBasicMaterial({ color }));
 const own = <T extends Object3D>(o: T) => { o.userData.own = true; return o; };
 /** 다시 만들 것을 버린다. 살림은 Kit이 따로 버린다. */
@@ -40,6 +53,7 @@ export class RoomScene {
   private shell = new Group(); private marks = new Group(); private people = new Group(); private things = new Group();
   private walls: { wall: Wall; body: Group; up: number }[] = [];
   private kit = new Kit(); private roomKit = new Kit(); private panes: { pane: Group; on: Group }[] = []; private shade = new Group(); private gate = new Group();
+  private frames: { o: Group; seen: (x: number, z: number) => boolean }[] = []; // 방 안쪽 문틀과 문짝
   private made = new Map<string, { key: string; group: Group; leaves: Group[] }>();
   private now: Shown | null = null; private homeKey = ''; private shownKey = ''; private stale = true; private sharp = 1; private pace = 16; private frame = 0; private last = 0;
   private az = 0.5; private tilt = 40 * deg; private zoom = 1; private goal: { az: number; tilt: number; zoom: number } | null = null; private touched = false;
@@ -49,7 +63,7 @@ export class RoomScene {
   private stand: Stand = 'out'; private mix = 0; // mix: 0이면 밖, 1이면 안
   private eye: Eye = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: WIDE }; private eyeTo: Eye = { ...this.eye };
   private ground: Ground | null = null; private groundKey = ''; private way: Point[] = []; private turning = false;
-  private roof: Mesh | null = null; private wheeled = 0; private hovered = 0; private warm = false; private smooth = 0; private patience = 1000;
+  private roof: Mesh | null = null; private wheeled = 0; private hovered = 0; private warm = false; private smooth = 0; private patience = 1000; private job = 0; private wish: Stand | null = null;
   private off = new AbortController();
   private ray = new Raycaster();
 
@@ -77,10 +91,20 @@ export class RoomScene {
   show(s: Shown) {
     const all = JSON.stringify(s);
     if (all === this.shownKey) return;
-    this.shownKey = all; this.stale = true;
+    this.shownKey = all; this.stale = true; this.now = s;
+    // 처음 열 때는 조금씩 나눠 세운다. 한꺼번에 하면 그동안 화면이 멈춘다
+    const work = this.steps(s), job = ++this.job;
+    if (this.warm) { while (!work.next().done); return; }
+    const go = () => {
+      const end = performance.now() + 8;
+      while (performance.now() < end) { if (job !== this.job || this.off.signal.aborted || work.next().done) return; }
+      setTimeout(go);
+    };
+    go();
+  }
+  private *steps(s: Shown): Generator<void> {
     const key = JSON.stringify([s.home, s.ceiling, s.sink]), fresh = key !== this.homeKey;
-    this.now = s;
-    if (fresh) { this.homeKey = key; this.build(s); }
+    if (fresh) { this.homeKey = ''; yield* this.build(s); this.homeKey = key; }
     const live = new Set(s.placed.map((p) => p.id));
     for (const [id, m] of this.made) if (!live.has(id)) { this.kit.drop(m.group); this.things.remove(m.group); this.made.delete(id); }
     for (const p of s.placed) {
@@ -96,10 +120,11 @@ export class RoomScene {
         this.made.set(p.id, m); this.things.add(m.group);
       }
       turnTo(m.group, p.rect, p.turn);
+      yield;
     }
-    this.mark(s); this.lay(s);
+    this.mark(s); this.lay(s); yield;
     const floor = JSON.stringify([key, s.placed]);
-    if (floor !== this.groundKey) { this.groundKey = floor; this.window(s); this.ground = groundOf(s.home, s.placed); if (this.stand !== 'out') this.enter(this.stand); }
+    if (floor !== this.groundKey) { this.groundKey = ''; yield* this.window(s); this.ground = groundOf(s.home, s.placed); this.groundKey = floor; yield; if (this.wish) { this.enter(this.wish); this.wish = null; } else if (this.stand !== 'out') this.enter(this.stand); }
     if (fresh && !this.touched) this.az = this.best(s);
     // 재질을 미리 준비해 두고 그린다. 그리면서 준비하면 처음 움직일 때 멈칫한다.
     if (!this.warm) { const go = () => { this.warm = true; this.draw(); }; this.gl.compileAsync(this.scene, this.camera).then(go, go); }
@@ -107,9 +132,9 @@ export class RoomScene {
   }
 
   /** 바닥, 벽, 문, 화장실과 싱크대 */
-  private build(s: Shown) {
+  private *build(s: Shown): Generator<void> {
     const k = this.roomKit, { home, ceiling } = s, g = this.shell;
-    k.dispose(); this.panes = []; clear(g); this.roomKit = new Kit();
+    k.dispose(); this.panes = []; this.frames = []; clear(g); this.roomKit = new Kit();
     const kit = this.roomKit, slab = (r: Rect, color: string, top = 0) => { const m = kit.box(r.w, 5, r.h, r.x, top - 5, r.y, color); m.castShadow = false; spread(m.geometry, color === C.floor ? 'floor' : 'tile', { x: r.x + r.w / 2, z: r.y + r.h / 2 }); g.add(m); };
     const wet = home.wet.filter((x) => x.id !== 'kitchen'), hall = hallOf(home);
     for (const z of zonesOfHome(home)) {
@@ -120,28 +145,66 @@ export class RoomScene {
       if (n) { slab({ x: z.x, y: z.y, w: z.w - n.w, h: n.h }, C.floor); slab({ x: z.x, y: z.y + n.h, w: z.w, h: z.h - n.h }, C.floor); } else slab(z, C.floor);
     }
     for (const r of wet) {
-      slab(r, C.tile, r.id === 'entry' ? -4 : -1);
+      slab(r, r.id === 'entry' ? C.slate : C.bath, r.id === 'entry' ? -4 : -1);
     }
     const put = (list: Object3D[], x: number, z: number, turn: number) => { const o = new Group(); o.add(...list); o.position.set(x, 0, z); o.rotation.y = -turn * 90 * deg; g.add(o); };
+    yield;
     for (const r of wet) if (r.id === 'bath') { const a = bathSpots(r, home); put(toilet(kit), a.toilet.x, a.toilet.y, a.toilet.turn); if (a.basin) put(basin(kit), a.basin.x, a.basin.y, a.basin.turn); }
     if (home.counter) { const c = home.counter, o = new Group(); o.add(...counter(kit, { w: Math.max(c.w, c.h), d: Math.min(c.w, c.h), h: s.sink }, home.built)); turnTo(o, c, counterTurn(c)); g.add(o); }
+    yield;
     // 열린 방문이 지나는 자리
     const arcs = home.doors.filter((d) => d.swing).flatMap((d) => Array.from({ length: 20 }, (_, i) => [i, i + 1].flatMap((j) => { const t = (j / 20) * 90 * deg, a = Math.cos(t) * d.len, b = Math.sin(t) * d.len; return d.down ? [d.x + a, 0.25, d.y + b] : [d.x + b, 0.25, d.y - a]; })).flat());
-    kit.merge(g); this.gate = new Group();
+    // 방문과 화장실 문. 틀에 달아 열어 둔 모습이고, 현관이나 주방으로 트인 곳은 틀만 둔다.
+    const bath = home.wet.find((x) => x.id === 'bath');
+    for (const d of home.doors) {
+      if (d.out || d.glass) continue;
+      const o = new Group(), r = d.down ? { x: d.x - THICK / 2, y: d.y, w: THICK, h: d.len, down: true } : { x: d.x, y: d.y - THICK / 2, w: d.len, h: THICK, down: false };
+      o.add(...casing(kit, d.len, THICK));
+      const frame = new Group(); frame.add(hang(o, r, 1)); this.frames.push({ o: frame, seen: () => false });
+      const toBath = !!bath && (d.down ? Math.abs(d.x - bath.x) < 1 && d.y >= bath.y - 1 && d.y < bath.y + bath.h : Math.abs(d.y - bath.y - bath.h) < 1 && d.x >= bath.x - 1 && d.x < bath.x + bath.w);
+      if (!d.swing && !d.slide && !toBath) continue;
+      const wing = new Group(), turn = 88 * deg; wing.add(...inner(kit, d.len - 6.4));
+      if (d.slide) wing.position.set(d.x + d.len - 16, 0, d.y - 1.7); // 벽 속으로 밀어 넣은 문. 끝만 보인다
+      else if (d.down) { wing.position.set(d.x + THICK / 2, 0, d.y + 3.2); wing.rotation.y = 90 * deg - turn; } // 화장실 안쪽, 위쪽 벽을 따라 열린다
+      else if (toBath) { wing.position.set(d.x + d.len - 3.2, 0, d.y - THICK / 2); wing.rotation.y = 180 * deg - turn; }
+      else { wing.position.set(d.x + 3.2, 0, d.y - THICK / 2); wing.rotation.y = turn; }
+      frame.add(wing);
+      // 문틀과 열린 문짝이 살림 앞을 막지 않는 쪽에서 볼 때만 보인다
+      this.frames.at(-1)!.seen = d.down ? (x, z) => x < d.x && z < d.y : toBath ? (x, z) => z > d.y && x > d.x + d.len : (x, z) => z > d.y && x > d.x;
+    }
+    yield; kit.merge(g); this.gate = new Group(); yield;
+    for (const { o } of this.frames) { kit.merge(o); g.add(o); yield; }
     for (const d of home.doors) if (d.glass) { const o = new Group(); o.add(...slider(kit, d.len, ceiling - 1)); o.position.set(d.x, 0, d.y); this.gate.add(o); }
     kit.merge(this.gate); g.add(this.gate); g.add(own(lines(arcs, '#8c7a3c')));
-    this.walls = wallsOf(home).filter((w) => w.door !== 'in').map((wall) => {
-      const body = new Group(), part = (y: number, h: number, color: string) => { const m = kit.box(wall.w, h, wall.h, wall.x, y, wall.y, color); m.castShadow = false; body.add(m); return m; };
-      if (wall.door) { const m = part(-4, 207, C.steel); if (wall.down) { m.scale.x = 0.5; } else m.scale.z = 0.5; part(203, ceiling - 203, C.wall); if (ceiling <= 204) body.children.pop(); }
-      else part(-5, ceiling + 5, C.wall);
-      if (!wall.door) { const base = kit.box(wall.w + (wall.down ? 2 : 0), 7, wall.h + (wall.down ? 0 : 2), wall.x - (wall.down ? 1 : 0), 0, wall.y - (wall.down ? 0 : 1), C.white); base.castShadow = false; body.add(base); }
+    const all = wallsOf(home), inBath = (r: Rect) => bath && r.x < bath.x + bath.w + 1 && r.x + r.w > bath.x - 1 && r.y < bath.y + bath.h + 1 && r.y + r.h > bath.y - 1;
+    this.walls = [];
+    for (const wall of all.filter((w) => w.door !== 'in' || !home.doors.some((d) => d.glass && Math.abs(d.y - w.y - w.h / 2) < THICK && Math.abs(d.x - w.x) < 1))) {
+      const body = new Group(), { down } = wall, len = down ? wall.h : wall.w, part = (y: number, h: number, color: string, out = 0) => { const m = kit.box(wall.w + (down ? out * 2 : 0), h, wall.h + (down ? 0 : out * 2), wall.x - (down ? out : 0), y, wall.y - (down ? 0 : out), color); m.castShadow = false; body.add(m); return m; };
+      const add = (list: Object3D[], inward: 1 | -1) => { const o = new Group(); o.add(...list); body.add(hang(o, wall, inward)); };
+      if (wall.door) { if (ceiling > DOOR_H + 1) part(DOOR_H, ceiling - DOOR_H, C.wall); if (wall.door === 'out') add(entry(kit, len, THICK), wall.high ? 1 : -1); }
+      else { part(-5, ceiling + 5, C.wall); part(0, 7, C.white, 1); }
+      if (ceiling > 215) part(ceiling - 4.5, 4.5, C.white, 1);
+      // 화장실 쪽은 타일을 붙인다
+      if (bath && !wall.door && inBath(wall)) {
+        const a = Math.max(down ? wall.y : wall.x, down ? bath.y : bath.x), b = Math.min(down ? wall.y + wall.h : wall.x + wall.w, down ? bath.y + bath.h : bath.x + bath.w), face = down ? (Math.abs(wall.x + THICK / 2 - bath.x) < THICK ? wall.x + THICK : wall.x - 1.3) : Math.abs(wall.y + THICK / 2 - bath.y) < THICK ? wall.y + THICK : wall.y - 1.3;
+        if (b - a > 2) { const m = down ? kit.box(1.3, ceiling, b - a, face, 0, a, C.tile) : kit.box(b - a, ceiling, 1.3, a, 0, face, C.tile); m.castShadow = false; body.add(m); }
+      }
+      // 문 옆 스위치와 벽 끝 콘센트
+      if (!wall.door && len > 60) for (const inward of [1, -1] as const) {
+        if (!(inward > 0 ? wall.high : wall.low)) continue;
+        const near = (w: Wall, end: boolean) => !!w.door && w.down === down && Math.abs((down ? w.x - wall.x : w.y - wall.y)) < THICK && Math.abs(end ? (down ? w.y - wall.y - wall.h : w.x - wall.x - wall.w) : (down ? w.y + w.h - wall.y : w.x + w.w - wall.x)) < 1;
+        const first = all.some((w) => near(w, false)), last = all.some((w) => near(w, true)), flip = down === inward > 0, at = (v: number) => (flip ? len - v : v), f = THICK / 2;
+        if (first || last) add(toggle(kit, at(first ? 12 : len - 12), f), inward);
+        if (len > 150) add(outlet(kit, at(first ? len - 40 : 40), f + 0.05), inward);
+      }
       kit.merge(body);
       const cap = kit.box(wall.w, 1.2, wall.h, wall.x, ceiling, wall.y, C.ink); cap.castShadow = false; cap.name = 'cap'; body.add(cap);
       g.add(body);
-      return { wall, body, up: -1 };
-    });
+      this.walls.push({ wall, body, up: -1 });
+      yield;
+    }
     this.roof = kit.box(home.w, 2, home.h, 0, ceiling, 0, '#fbfaf7'); this.roof.castShadow = false; this.roof.receiveShadow = false; this.roof.visible = false; g.add(this.roof);
-    for (const p of home.spaces) { const l = kit.box(58, 5, 58, p.x + p.room.w / 2 - 29, -6, p.y + p.room.h / 2 - 29, '#fffdf4', 4); l.position.set(p.x + p.room.w / 2 - home.w / 2, -4, p.y + p.room.h / 2 - home.h / 2); l.castShadow = false; l.material = kit.glow('#fffef8'); this.roof.add(l); }
+    for (const p of home.spaces) if (p.id !== 'nook') { const l = kit.box(58, 5, 58, p.x + p.room.w / 2 - 29, -6, p.y + p.room.h / 2 - 29, '#fffdf4', 4); l.position.set(p.x + p.room.w / 2 - home.w / 2, -4, p.y + p.room.h / 2 - home.h / 2); l.castShadow = false; l.material = kit.glow('#fffef8'); this.roof.add(l); }
     const r = Math.hypot(home.w, home.h) / 2 + 40, cx = home.w / 2, cz = home.h / 2, sc = this.sun.shadow.camera;
     this.sun.target.position.set(cx, 0, cz); this.sun.position.set(cx - r * 0.55, r * 1.9, cz + r * 0.75);
     sc.left = sc.bottom = -r * 1.05; sc.right = sc.top = r * 1.05; sc.near = 10; sc.far = r * 4; sc.updateProjectionMatrix();
@@ -168,7 +231,7 @@ export class RoomScene {
     }
   }
   /** 창문과 바닥에 드는 햇빛, 살림 밑 그늘. 창문은 큰 살림이 가리지 않는 바깥벽에 낸다. 실제 창문 자리가 아니라 방처럼 보이게 하는 그림이다. */
-  private window(s: Shown) {
+  private *window(s: Shown): Generator<void> {
     const kit = this.roomKit;
     for (const { pane } of this.panes) { kit.drop(pane); pane.removeFromParent(); }
     this.panes = []; clear(this.shade);
@@ -177,26 +240,36 @@ export class RoomScene {
     for (const p of s.placed) flat(p.rect.w * 1.45, p.rect.h * 1.45, p.rect.x + p.rect.w / 2, 0.2, p.rect.y + p.rect.h / 2, { map: kit.skin.under(), opacity: 0.3 });
     const c = s.home.counter, back = c && this.walls.find(({ wall: w }) => !w.door && (c.h > c.w ? w.down && Math.abs(w.x + w.w - c.x) < 5 && w.y < c.y + c.h / 2 && w.y + w.h > c.y + c.h / 2 : !w.down && Math.abs(w.y - c.y - c.h) < 5 && w.x < c.x + c.w / 2 && w.x + w.w > c.x + c.w / 2));
     if (c && back && s.ceiling > 200) { const pane = new Group(), o = new Group(); o.add(...cupboards(kit, { w: Math.max(c.w, c.h), d: 33, h: s.ceiling }, s.sink)); turnTo(o, c.h > c.w ? { ...c, w: 33 } : { ...c, y: c.y + c.h - 33, h: 33 }, counterTurn(c)); pane.add(o); kit.merge(pane); back.body.add(pane); this.panes.push({ pane, on: back.body }); }
-    const out = s.home.spaces.find((x) => x.id === 'balcony');
-    for (const room of s.home.spaces) if (!out || room.id !== 'r1') this.sunny(s, { x: room.x, y: room.y, w: room.room.w, h: room.room.h });
+    yield;
+    // 세면대 위 거울장과 샤워기. 등진 벽에 달려서 벽이 낮아지면 같이 사라진다
+    const bath = s.home.wet.find((x) => x.id === 'bath');
+    if (bath && s.ceiling > 205) {
+      const { x, y, w, h } = bath, { basin: at, toilet: seat } = bathSpots(bath, s.home), foot = seat.turn === 0;
+      const pin = (p: Spot, list: Object3D[]) => {
+        const side = [[0, -1], [1, 0], [0, 1], [-1, 0]][p.turn], px = side[0] ? (side[0] > 0 ? x + w : x) : p.x, pz = side[1] ? (side[1] > 0 ? y + h : y) : p.y;
+        const on = this.walls.find(({ wall: v }) => !v.door && v.down === !!side[0] && within({ x: v.x - 2, y: v.y - 2, w: v.w + 4, h: v.h + 4 }, px, pz));
+        if (!on) return;
+        const pane = new Group(), o = new Group(); o.add(...list); o.position.set(px - side[0] * 1.4, 0, pz - side[1] * 1.4); o.rotation.y = -p.turn * 90 * deg; pane.add(o); kit.merge(pane); on.body.add(pane); this.panes.push({ pane, on: on.body });
+      };
+      if (at) pin(at, mirror(kit, 60));
+      if (h > w ? h > 130 : w > 155 || (!at && w > 100)) pin(h > w ? { x: 0, y: foot ? y + h - 32 : y + 40, turn: foot ? 3 : 1 } : { x: x + 30, y: 0, turn: at ? 2 : 0 }, shower(kit));
+    }
+    yield;
+    if (s.air && s.ceiling > 190) {
+      const { rect: r, turn, w, d, h } = s.air, px = turn === 1 ? r.x + r.w : turn === 3 ? r.x : r.x + r.w / 2, pz = turn === 0 ? r.y : r.y + r.h / 2;
+      const on = this.walls.find(({ wall: v }) => !v.door && v.down === (turn !== 0) && within({ x: v.x - 2, y: v.y - 2, w: v.w + 4, h: v.h + 4 }, px, pz));
+      if (on) { const pane = new Group(), o = new Group(); o.add(...aircon(kit, { w, d, h }, s.ceiling - AIR_GAP - h)); o.position.set(px, 0, pz); o.rotation.y = -turn * 90 * deg; pane.add(o); kit.merge(pane); on.body.add(pane); this.panes.push({ pane, on: on.body }); }
+    }
+    for (const at of s.wins) { yield; this.sunny(s, at); }
   }
-  private sunny(s: Shown, R: Rect) {
-    const kit = this.roomKit, pane = new Group(), wide = 110, spots = this.walls.filter(({ wall: w }) => !w.door && w.low !== w.high).flatMap((entry) => {
-      const w = entry.wall, near = w.down ? (w.high ? Math.abs(w.x + w.w - R.x) : Math.abs(w.x - R.x - R.w)) : (w.high ? Math.abs(w.y + w.h - R.y) : Math.abs(w.y - R.y - R.h));
-      if (near > 2) return [];
-      const from = Math.max(w.down ? w.y : w.x, w.down ? R.y : R.x) + 14, to = Math.min(w.down ? w.y + w.h : w.x + w.w, w.down ? R.y + R.h : R.x + R.w) - 14 - wide;
-      return Array.from({ length: Math.max(0, Math.floor((to - from) / 10) + 1) }, (_, i) => {
-        const at = from + i * 10, hidden = s.placed.reduce((n, p) => { const r = p.rect, touch = w.down ? (w.high ? r.x - R.x < 25 : R.x + R.w - r.x - r.w < 25) : (w.high ? r.y - R.y < 25 : R.y + R.h - r.y - r.h < 25), a = w.down ? r.y : r.x, b = a + (w.down ? r.h : r.w); return n + (touch && this.top(p.id) > 95 ? Math.max(0, Math.min(b, at + wide) - Math.max(a, at)) : 0); }, 0);
-        return { entry, at, cost: hidden * 10 + Math.abs(at - (from + to) / 2) / 10 - (w.down ? 0 : 3) };
-      });
-    }).sort((a, b) => a.cost - b.cost);
-    const best = spots[0];
-    if (!best) return;
-    const { wall: w } = best.entry, y = 95, high = Math.min(115, s.ceiling - y - 25), t = 3, box = (a: number, b: number, h: number, up: number, thick: number, color: string) => { const m = w.down ? kit.box(w.w + thick, h, b, w.x - thick / 2, up, a, color) : kit.box(b, h, w.h + thick, a, up, w.y - thick / 2, color); m.castShadow = false; pane.add(m); return m; };
-    const glass = box(best.at + 3, wide - 6, high - 6, y + 3, 1, '#cfe6f7'); glass.material = kit.glow('#d6eaf8');
-    for (const [a, b, h, up] of [[best.at, wide, 4, y], [best.at, wide, 4, y + high - 4], [best.at, 4, high, y], [best.at + wide - 4, 4, high, y], [best.at + wide / 2 - 2, 4, high, y]]) box(a, b, h, up, t, C.white);
-    box(best.at - 4, wide + 8, 3, y - 3, 9, C.white);
-    kit.merge(pane); best.entry.body.add(pane); this.panes.push({ pane, on: best.entry.body });
+  private sunny(s: Shown, best: Window) {
+    const entry = this.walls.find(({ wall: w }) => !w.door && w.down === best.wall.down && Math.abs(w.x - best.wall.x) < 1 && Math.abs(w.y - best.wall.y) < 1);
+    if (!entry) return;
+    const kit = this.roomKit, pane = new Group(), wide = WINDOW_W, R = best.room;
+    const { wall: w } = entry, y = 95, high = Math.min(115, s.ceiling - y - 25), o = new Group();
+    o.add(...sashes(kit, wide, high, y, THICK)); o.traverse((m) => { m.castShadow = false; });
+    pane.add(hang(o, w.down ? { ...w, y: best.at, h: wide } : { ...w, x: best.at, w: wide }, w.high ? 1 : -1));
+    kit.merge(pane); entry.body.add(pane); this.panes.push({ pane, on: entry.body });
     // 바닥에 비스듬히 드는 햇빛
     const deep = Math.min(150, (w.down ? R.w : R.h) * 0.6), g = new PlaneGeometry(1, 1), side = w.high ? 1 : -1, lean = 34, c = [[best.at, 22], [best.at + wide, 22], [best.at + lean, 22 + deep], [best.at + wide + lean, 22 + deep]], pos = g.getAttribute('position');
     c.forEach(([a, d], i) => { const x = w.down ? (w.high ? R.x : R.x + R.w) + d * side : hold(a, R.x, R.x + R.w), z = w.down ? hold(a, R.y, R.y + R.h) : (w.high ? R.y : R.y + R.h) + d * side; pos.setXYZ(i, x, 0.35, z); });
@@ -268,6 +341,7 @@ export class RoomScene {
   enter(to: Stand) {
     const s = this.now, was = this.stand;
     if (!s) return;
+    if (!this.ground) { this.wish = to; return; } // 아직 세우는 중이면 다 세운 뒤에 들어간다
     this.goal = null; this.way = []; this.stand = to;
     if (to === 'walk') {
       const g = this.ground!, tall = hold(s.tall - 12, 80, s.ceiling - 15), here = was === 'walk' && within(s.part, this.eyeTo.x, this.eyeTo.z) && stepOn(g, { x: this.eyeTo.x, y: this.eyeTo.z });
@@ -403,6 +477,8 @@ export class RoomScene {
       w.body.visible = !(wall.door && w.up < 0.02); w.body.scale.y = tall; w.body.position.y = -5 + 5 * tall;
       const cap = w.body.getObjectByName('cap')!; cap.scale.y = 1 / tall; cap.visible = this.mix < 0.5;
     }
+    // 밖에서 볼 때는 살림을 가리는 문을 숨긴다. 트인 곳의 틀은 안에서만 보인다.
+    for (const { o, seen } of this.frames) { const on = this.mix > 0.5 || seen(x, z); if (o.visible !== on) { o.visible = on; this.stale = true; } }
     for (const [id, m] of this.made) for (const g of m.leaves) {
       const { i, side, len, slide } = g.userData.leaf, open = this.now.doors[id]?.[i], to = open ? (slide ? (side > 0 && g.parent!.children.some((o) => o.userData.leaf?.i === i + 1) ? 1 : 0) : open.angle / 90) : 0;
       if (calm()) g.userData.open = to; else if (g.userData.open !== to) { this.stale = true; g.userData.open += (to - g.userData.open) * k * 0.6; if (Math.abs(to - g.userData.open) < 0.004) g.userData.open = to; else more = true; }

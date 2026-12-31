@@ -14,7 +14,7 @@ export function toMeasure(home: Home, items: Item[], placed: Placed[], left: str
     one ? `방 가로와 세로. 그림은 ${m(rooms[0].room.w)}, ${m(rooms[0].room.h)}로 그렸어요.` : `${isSplit(home) ? '방과 주방' : '방마다'} 가로와 세로. 그림에서 가장 큰 방은 ${m(Math.max(...rooms.map((r) => r.room.w)))} 폭이에요.`,
     ...(top ? [`천장 높이. ${josa(label(top.id), '이/가')} ${top.h}cm로 가장 높아요.`] : []),
     ...on.filter((i) => DOORS.includes(i.id)).map((i) => `${label(i.id)} 자리. 폭 ${Math.ceil(i.w)}cm, 문 열 자리까지 앞뒤로 ${Math.ceil(i.d + i.front)}cm가 필요해요.`),
-    ...mine.filter((i) => left.includes(i.id)).map((i) => `${label(i.id)} 자리. 그림에서는 못 찾았어요. 폭 ${Math.ceil(i.w)}cm, 앞뒤로 ${Math.ceil(i.d)}cm가 되는 곳이 있는지 보세요.`),
+    ...mine.filter((i) => left.includes(i.id)).map((i) => `${label(i.id)} 자리. 그림에서는 못 찾았어요. 폭 ${Math.ceil(i.w)}cm, 앞 공간까지 앞뒤로 ${Math.ceil(i.d + i.front)}cm가 되는 곳이 있는지 보세요.`),
     '붙박이장이나 세탁기처럼 이미 있는 것과 그 자리.',
   ];
 }

@@ -21,7 +21,7 @@ export function Tabs({ tabs, now, result, onTab }: { tabs: Tab[]; now: string; r
     const next = tabs[(to + tabs.length) % tabs.length].id;
     onTab(next); document.getElementById(`tab-${next}`)?.focus();
   };
-  const show = () => { const h = document.querySelector<HTMLElement>('.result h2'); h?.scrollIntoView({ block: 'start' }); h?.focus({ preventScroll: true }); };
+  const show = () => { const m = document.querySelector('.modes'); m?.scrollIntoView({ block: 'start' }); m?.querySelector<HTMLElement>('input:checked')?.focus({ preventScroll: true }); };
   return (
     <div className="panel" ref={box}>
       <div className="menu" role="tablist" aria-label="메뉴">

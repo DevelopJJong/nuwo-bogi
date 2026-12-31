@@ -10,7 +10,7 @@ type Props = Shown & { first: Stand; label: (id: string) => string; title: strin
 type Key = [Parameters<typeof Icon>[0]['name'], string, (s: RoomScene) => void];
 
 const LOOK: Record<Stand, { name: string; how: string }> = {
-  out: { name: '밖에서 보기', how: '옷장이나 냉장고를 누르면 문이 열려요.' },
+  out: { name: '밖에서 보기', how: '옷장이나 냉장고를 누르면 문이 열려요. 들어가 보기를 고르면 바닥을 눌러 걸어 다닐 수 있어요.' },
   walk: { name: '들어가 보기', how: '바닥을 누르면 거기까지 걸어가요.' },
   lie: { name: '누워 보기', how: '밀면 천장과 옆을 둘러볼 수 있어요.' },
 };
@@ -92,6 +92,7 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
       <div className="stands" role="radiogroup" aria-label="체험하는 방법">
         {(Object.keys(LOOK) as Stand[]).map((s) => <label key={s}><input type="radio" name="stand" checked={stand === s} disabled={state !== 'ready' || (s === 'lie' && !hasBed)} onChange={() => setWant(s)} /><span>{LOOK[s].name}</span></label>)}
       </div>
+      {state !== 'none' && <p className="solid-how" role="status">{stand !== 'lie' || tilt === 'off' ? <>{LOOK[stand].how}<span className="by-keys"> 그림을 누른 뒤 방향키로도 {stand === 'walk' ? '걸을' : '둘러볼'} 수 있어요.</span></> : tilt === 'on' ? '휴대폰을 움직이는 쪽이 보여요. 손으로 밀어도 돼요.' : NO_TILT[tilt]}</p>}
       <div className="solid-view" role="group" aria-label={title}>
         <canvas key={again} ref={canvas} tabIndex={0} onKeyDown={press} role="img" aria-label={`${title}. ${shown.placed.map((p) => label(p.id)).join(', ')}`} />
         {/* 그림에서 문을 누르지 못하는 키보드와 화면 낭독기용. 초점이 갔을 때만 보인다 */}
@@ -111,7 +112,6 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
       {phone && stand === 'lie' && <div className="keys solid-keys">
         <button type="button" className="dt-btn dt-btn--weak" disabled={state !== 'ready'} onClick={() => { if (tilt === 'on') setTilt('off'); else void askTilt().then(setTilt); }}><Icon name="phone" />{tilt === 'on' ? '손으로만 둘러보기' : '휴대폰을 움직여 둘러보기'}</button>
       </div>}
-      {state !== 'none' && <p className="sub" role="status">{stand !== 'lie' || tilt === 'off' ? <>{LOOK[stand].how}<span className="by-keys"> 그림을 누른 뒤 방향키로도 {stand === 'walk' ? '걸을' : '둘러볼'} 수 있어요.</span></> : tilt === 'on' ? '휴대폰을 움직이는 쪽이 보여요. 손으로 밀어도 돼요.' : NO_TILT[tilt]}</p>}
     </div>
   );
 }

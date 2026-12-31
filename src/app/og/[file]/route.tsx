@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { PAD, Plan } from '@/components/Drawing.tsx';
-import { items, pageSlugs, region, rent, week } from '@/lib/data.ts';
+import { items, pageSlugs, planner, region, rent, week } from '@/lib/data.ts';
 import type { ItemKey } from '@/lib/furnish.ts';
 import { base, DEPOSIT, fits, floorOf, HOME, itemStory, label, nameOf, products, still, storyOf, total, withProduct, type Still } from '@/lib/pages.ts';
 import { tagsOf } from '@/lib/home.ts';
@@ -20,6 +20,7 @@ const count = `좁은 방이 ${fit.tooSmall}건에서 ${fit.drop.tooSmall}건으
 const cards: Record<string, () => Card> = {
   home: () => ({ title: 'AI가 추천한 살림, 내 방에 다 들어갈까요?', lines: [`${drop} 하나를 빼면 ${count}`], view: still(typical) }),
   how: () => ({ title: '방 크기와 살림 자리를 이렇게 계산했어요', lines: ['실제 계약의 방 크기에 AI 추천 살림을 실제 치수로 놓아요'], view: still(fit.floor) }),
+  ready: () => ({ title: '자취를 시작할 때 AI는 무엇을 추천할까요?', lines: [`방 구하기부터 이사, 살림까지 ${planner.livingCount}가지`], view: still(typical) }),
   region: () => {
     const l = week.rent.sidos.filter((s) => s.count >= 10 && s.median != null).sort((a, b) => b.median! - a.median!), a = l[0], b = l.at(-1)!;
     return { title: '같은 월세로 구하는 원룸, 지역마다 얼마나 다를까요?', lines: [`월세 ${manwon(week.rent.sidoBudget.monthly)} 원룸의 가운데 크기`, `${a.name} ${areaText(a.median!, 'py')}, ${b.name} ${areaText(b.median!, 'py')}`], view: still(floorOf(b.median!)) };

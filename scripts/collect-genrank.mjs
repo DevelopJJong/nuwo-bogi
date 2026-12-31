@@ -4,6 +4,7 @@
 import { mkdir, writeFile, access } from 'node:fs/promises';
 import { createClient, QuotaExceeded } from './lib/genrank.mjs';
 import { ITEM_QUESTIONS, REGION_LEAVES, WINDOW } from './lib/questions.mjs';
+import { LIVING_SLUGS } from '../src/lib/living.ts';
 import { weekLabel } from './lib/week.mjs';
 import { pool } from './lib/pool.mjs';
 import { readWeek } from './lib/tally.mjs';
@@ -30,7 +31,9 @@ await writeFile(`${ROOT}/regions.json`, JSON.stringify(places));
 
 // 새 주부터, 전국부터 받는다. 하루 한도가 끊겨도 첫 화면에 쓸 것이 먼저 모인다.
 const jobs = [];
-for (const week of national) for (const slug of Object.values(ITEM_QUESTIONS)) jobs.push({ week, slug });
+const main = Object.values(ITEM_QUESTIONS), living = LIVING_SLUGS.filter((s) => !main.includes(s));
+for (const week of national) for (const slug of main) jobs.push({ week, slug });
+for (const week of national) for (const slug of living) jobs.push({ week, slug });
 regional.forEach((week, i) => {
   for (const r of places) for (const l of r.leaves) if (l.weeks_measured > i) jobs.push({ week, slug: `${l.key}--${r.slug}` });
 });

@@ -5,7 +5,7 @@ import { ItemChecks } from '@/components/ItemChecks.tsx';
 import { Still } from '@/components/Still.tsx';
 import { planner, region, sizes, week } from '@/lib/data.ts';
 import type { ItemKey } from '@/lib/furnish.ts';
-import { BRAND_ONLY, fits, HOME, nameOf, planHref, productPath, products, productsOf, still, total, withProduct } from '@/lib/pages.ts';
+import { BRAND_ONLY, fits, HOME, nameOf, planHref, productPath, products, floorOf, productsOf, still, totalOf, withProduct } from '@/lib/pages.ts';
 import { meta } from '@/lib/site.ts';
 import { homeFor } from '@/lib/start.ts';
 import { josa, manwon, sizeText } from '@/lib/words.ts';
@@ -15,16 +15,16 @@ export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ key: p.info.key, product: p.choice.slug }));
 const find = async (params: Props['params']) => { const { key, product } = await params, slug = decodeURIComponent(product).normalize('NFC'); return products.find((p) => p.info.key === key && p.choice.slug === slug)!; };
 /** 1위 살림일 때와 견준 말 */
-const change = (n: number) => { const now = week.fit.tooSmall; return n < now ? `좁은 방이 ${now}건에서 ${n}건으로 줄어요` : n > now ? `좁은 방이 ${now}건에서 ${n}건으로 늘어요` : `좁은 방은 ${now}건으로 1위 살림과 같아요`; };
+const change = (key: ItemKey, n: number) => { const now = productsOf(key)[0].tooSmall; return n < now ? `좁은 방이 ${now}건에서 ${n}건으로 줄어요` : n > now ? `좁은 방이 ${now}건에서 ${n}건으로 늘어요` : `좁은 방은 ${now}건으로 1위 살림과 같아요`; };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params), { choice: c, info } = p, name = nameOf(p);
-  return meta(productPath(p), `${name} 크기 ${sizeText(c.w, c.d)}, 원룸에 들어갈까요`, `AI 추천 ${c.rank}위 ${info.label} ${name}의 가로와 깊이는 ${sizeText(c.w, c.d)}예요. AI 추천 살림 ${total}개와 함께 놓아 봤더니 ${change(p.tooSmall)}.`, `item-${info.key}-${c.id.slice(0, 8)}`);
+  return meta(productPath(p), `${name} 크기 ${sizeText(c.w, c.d)}, 원룸에 들어갈까요`, `AI 추천 ${c.rank}위 ${info.label} ${name}의 가로와 깊이는 ${sizeText(c.w, c.d)}예요. AI 추천 살림 ${totalOf(info.key)}개와 함께 놓아 봤더니 ${info.first === p.index ? `다 놓기에 좁은 방이 서울 계약 ${week.rent.count.toLocaleString('ko')}건 중 ${p.tooSmall}건이에요` : change(info.key, p.tooSmall)}.`, `item-${info.key}-${c.id.slice(0, 8)}`);
 }
 
 export default async function ProductPage({ params }: Props) {
   const p = await find(params), { choice: c, info } = p, { key, question } = info, name = nameOf(p), pick = withProduct(p), first = info.first === p.index;
-  const here = region(HOME), cond = homeFor(here, pick, planner)!, view = still(cond.m2, pick), size = sizes.products.find((s) => s.item === key && s.id === c.id)!;
+  const here = region(HOME), cond = homeFor(here, pick, planner)!, view = still(floorOf(cond.median!), pick), size = sizes.products.find((s) => s.item === key && s.id === c.id)!;
   const rows: [string, React.ReactNode][] = [
     ...(c.drawnAs ? [['크기를 잰 제품', c.drawnAs] as [string, string]] : []), ...(c.variant ? [['규격', c.variant] as [string, string]] : []),
     ['가로', `${c.w / 10}cm`], ['깊이', `${c.d / 10}cm`], ...(size.h ? [['높이', `${size.h / 10}cm`] as [string, string]] : []),
@@ -39,13 +39,13 @@ export default async function ProductPage({ params }: Props) {
         <div className="main">
           <section className="room" aria-labelledby="plan">
             <div className="result">
-              <p>{here.name}에서 보증금 {manwon(pick.deposit)}, 월세 {manwon(pick.monthly)}으로 구하는 가운데 크기 방이에요. 나머지 살림은 AI 추천 1위로 놓았어요.</p>
+              <p>{here.name}에서 보증금 {manwon(pick.deposit)}, 월세 {manwon(pick.monthly)}으로 구하는 가운데 크기 방이에요. 나머지 살림은 AI 추천 1위로 놓았어요.{key === 'washer' && ' 싱크대 아래 세탁기가 없는 방으로 봤어요.'}</p>
             </div>
             <Still view={view}>전용면적 <Area v={cond.median!} />, 살림 놓을 바닥 <Area v={view.m2} />. 실제 도면이 아니에요.</Still>
             <a className="dt-btn dt-btn--primary" href={planHref(HOME, pick)}>이 제품으로 내 방에 놓아 보기</a>
           </section>
           <section className="block" aria-labelledby="narrow">
-            <h2 id="narrow">{first ? `이 제품을 놓으면 좁은 방이 ${p.tooSmall}건이에요` : `이 제품으로 바꾸면 ${change(p.tooSmall)}`}</h2>
+            <h2 id="narrow">{first ? `이 제품을 놓으면 좁은 방이 ${p.tooSmall}건이에요` : `이 제품으로 바꾸면 ${change(key, p.tooSmall)}`}</h2>
             <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건 가운데 전용면적이 <Area v={p.need} />보다 작은 방이에요. 가장 잘 놓이는 모양을 기준으로 셌으니, 이보다 넓어도 위 그림처럼 다 못 놓을 수 있어요. <a href="/how#narrow">어떻게 셌는지 보기</a></p>
           </section>
         </div>

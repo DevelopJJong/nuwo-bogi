@@ -5,10 +5,12 @@ import { candidates, ITEM_KEYS, ITEMS, toItem, type ItemKey, type Question, type
 import type { Shares } from './home.ts';
 import type { Item } from './layout.ts';
 import type { FixKind } from './start.ts';
+import { LIVING } from './living.ts';
 
+type Asked = { text: string; url: string; weeks: number; answers: number; top: { name: string; mentions: number }[] };
 type Pick = Question & { provisional: boolean; categoryUrl: string };
 type Week = {
-  week: string; label: string; text: string; built: string; items: Record<string, Question>;
+  week: string; label: string; text: string; built: string; items: Record<string, Question>; living: Record<string, Asked>;
   regions: Record<string, { name: string; sido: string; gu: string; alias: string | null; wide: string | null; contracts: number; area: string | null }>;
   /** GenRank가 재는 지역의 추천. 시군구를 따로 재지 않으면 여러 시군구가 같은 것을 쓴다 */
   areas: Record<string, Record<string, Pick>>;
@@ -23,7 +25,7 @@ type Week = {
   checks: { id: string; q: string; needs: string[]; title: string; about: string; answers: number; said: number }[];
 };
 type Extra = { label: string; w: number; d: number; h: number; front: number };
-type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_cm: number; ceiling: number; mattress: number; plain_height: number; extras: Record<string, Extra>; fixtures: Record<FixKind, Extra>; balcony: { deep: number }; built: { counter: number; w: number; d: number; h: number; source: string }; split: Shares['split']; split_plans: [string, number, number | null, number, number][]; homes: { [K in 1 | 2 | 3]: Shares[K] & { to_m2: number | null } } };
+type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_cm: number; ceiling: number; mattress: number; plain_height: number; aircon: { label: string; name: string; w: number; d: number; h: number; source: string; ask: string }; extras: Record<string, Extra>; fixtures: Record<FixKind, Extra>; balcony: { deep: number }; built: { counter: number; w: number; d: number; h: number; source: string }; split: Shares['split']; split_plans: [string, number, number | null, number, number][]; homes: { [K in 1 | 2 | 3]: Shares[K] & { to_m2: number | null } } };
 type Rent = { months: string[]; deposits: number[]; rents: number[]; cells: Record<string, Record<string, Cell[]>>; lows: { deposit: number; cells: Record<string, (number | null)[]> } };
 
 const read = <T,>(...p: string[]) => JSON.parse(readFileSync(join(process.cwd(), 'data', ...p), 'utf8')) as T;
@@ -45,7 +47,10 @@ export type RegionData = {
   picks: { key: string; label: string; provisional: boolean; url: string; answers: number; top: { rank: number; name: string; mentions: number }[] }[];
 };
 export type PlannerData = {
-  week: string; items: ItemInfo[]; extras: { key: string; label: string; place: Item }[];
+  /** 방에 따라 먼저 보여 줄 수 있는 질문만. 나머지는 /ready에 있다 */
+  living: Record<string, Omit<Asked, 'text' | 'weeks'>>; livingCount: number;
+  week: string; items: ItemInfo[]; /** ask: 그 살림을 물은 AI 질문의 답. brand면 가구 브랜드만 추천한 질문이다 */
+  extras: { key: string; label: string; place: Item; ask: (Omit<Asked, 'text' | 'weeks'> & { brand: boolean }) | null }[]; aircon: { w: number; d: number; h: number };
   checks: { id: string; needs: string[]; title: string; about: string; answers: number; said: number; url: string }[];
   /** first: 시도를 바꿨을 때 처음 보여 줄 곳(계약이 가장 많은 곳) */
   sidos: { name: string; first: string }[]; regions: { slug: string; sido: string; gu: string; alias: string | null; name: string }[]; deposits: number[]; rents: number[]; months: string[]; bathKitchenEntry: number;
@@ -87,10 +92,20 @@ export function region(slug: string): RegionData {
   };
 }
 
+const plain = (name: string) => name.replace(/\s*[·—]\s*/g, ' ');
+/** 자취 준비 질문. 결과가 있는 것만 */
+export const living = LIVING.map((s) => ({ ...s, asks: s.asks.flatMap((a) => { const r = week.living[a.slug]; return r ? [{ slug: a.slug, name: a.name, now: !!a.now, ...r, top: r.top.map((t) => ({ ...t, name: plain(t.name) })) }] : []; }) })).filter((s) => s.asks.length);
+const asks = living.flatMap((s) => s.asks);
+
+// 더 놓아 보는 살림마다 맞는 질문. 딱 맞는 질문이 없으면 원룸 가구 브랜드 질문을 쓰고, 그것도 맞지 않으면 비운다
+const BRANDS = 'furniture-brands-small-apartments-ko', EXTRA_ASK: Record<string, string> = { hanger: 'home-storage-best-shelving-hanger-2', gap: 'home-storage-best-gap-storage', drawer: 'sturdy-chest-of-drawers', table: BRANDS, shelf: BRANDS, micro: BRANDS };
+const askOf = (key: string) => { const a = asks.find((x) => x.slug === EXTRA_ASK[key]); return a ? { url: a.url, answers: a.answers, top: a.top, brand: a.slug === BRANDS } : null; };
+
 export const planner: PlannerData = {
+  living: Object.fromEntries(asks.filter((a) => a.now).map(({ slug, url, answers, top }) => [slug, { url, answers, top }])), livingCount: asks.length,
   week: week.text, items, months: rent.months, deposits: rent.deposits, rents: rent.rents, bathKitchenEntry: rules.bathKitchenEntry_m2,
   bedSide: rules.items.bed.side!, shares: { ...rules.homes, split: rules.split }, limits: { 1: rules.homes[1].to_m2!, 2: rules.homes[2].to_m2! }, fixtures: rules.fixtures, balcony: rules.balcony, built: rules.built, ceiling: rules.ceiling, mattress: rules.mattress, plainHeight: rules.plain_height,
-  extras: Object.entries(rules.extras).map(([key, e]) => ({ key, label: e.label, place: { id: key, w: e.w, d: e.d, h: e.h, front: e.front } })),
+  extras: Object.entries(rules.extras).map(([key, e]) => ({ key, label: e.label, place: { id: key, w: e.w, d: e.d, h: e.h, front: e.front }, ask: askOf(key) })), aircon: { w: rules.aircon.w, d: rules.aircon.d, h: rules.aircon.h },
   checks: week.checks.map(({ q, ...c }) => ({ ...c, url: week.items[q].url })),
   sidos: [...new Set(slugs.map((s) => week.regions[s].sido))].map((name) => ({ name, first: slugs.filter((s) => week.regions[s].sido === name).reduce((a, b) => (week.regions[b].contracts > week.regions[a].contracts ? b : a)) })),
   regions: slugs.map((slug) => { const { sido, gu, alias, name } = week.regions[slug]; return { slug, sido, gu, alias: alias && !gu.startsWith(alias) ? alias : null, name }; }).sort((a, b) => a.gu.localeCompare(b.gu, 'ko')),
