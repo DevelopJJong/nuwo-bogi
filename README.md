@@ -1,59 +1,65 @@
-![내 보증금으로 누워 보기. AI가 추천한 침대, 냉장고, 소파가 내가 구할 방에 다 들어가는지 실제 치수로 놓아 봐요](.github/readme/hero.png)
+![내 보증금으로 누워 보기. AI가 추천한 살림, 내가 구할 방에 다 들어갈까요?](.github/readme/cover.png)
 
 # 내 보증금으로 누워 보기
 
 **AI가 추천한 살림 한 벌이 내 보증금으로 구할 방에 다 들어가는지, 사기 전에 놓아 보는 서비스예요.**
 
+첫 자취방을 구하는 사람은 AI에게 침대, 냉장고, 소파를 추천받아 장바구니에 담아요. 하나씩 보면 다 좋은데, 한 방에 같이 놓으면 어떨까요? 결제하기 전에 실제 크기로 놓고, 3D 방에 들어가 누워 봐요.
+
 ### [바로 써 보기: nuwo-bogi.vercel.app](https://nuwo-bogi.vercel.app)
 
-첫 자취방을 구하는 사람은 AI에게 냉장고, 침대, 소파를 추천받아 장바구니에 담아요. 하나씩 보면 다 좋은데, 한 방에 같이 놓으면 어떨까요? 이 서비스는 지역과 보증금, 월세로 방 크기를 찾고, AI가 추천한 살림을 실제 치수로 놓아 봐요. 다 안 놓이면 무엇을 빼거나 바꾸면 되는지 알려 주고, 다 놓으면 3D 방에 들어가 걷고 누워 볼 수 있어요.
+<br>
 
-## 이렇게 써요
+![GenRank에서 받아온 내용. 침대 추천 순위, 이 방이라면 이어서 볼 것, 자취 준비 질문](.github/readme/genrank.png)
 
-![1 지역과 월세를 골라요. 2 살림을 놓아 봐요. 3 하나를 바꿔 봐요. 4 3D로 들어가 봐요](.github/readme/steps.png)
+GenRank는 매주 여러 AI에게 같은 질문을 하고 답변을 모아요. 그 답변을 [GenRank API](https://www.genrank.com/ko-kr)로 받아와 이렇게 써요.
 
-신림에서 보증금 1,000만 원, 월세 40만 원으로 구하는 원룸을 예로 들면 이래요.
-
-1. 같은 조건으로 맺은 계약 51건의 가운데 크기는 전용 4.4평(14.5㎡)이에요. 싱크대 아래 세탁기, 에어컨, 옷장, 책상은 원래 있는 방으로 시작하고, 옵션에서 켜고 끌 수 있어요.
-2. AI가 1위로 꼽은 침대, 냉장고, TV, 소파를 놓으면 소파가 남아요.
-3. 침대를 1위(120 × 215cm)에서 3위(110 × 203cm)로 바꾸면 소파까지 다 들어가요.
-4. 3D로 체험하기를 누르면 놓은 그대로 방이 세워져요. 창과 에어컨도 바닥 그림과 같은 자리에 있어요.
-
-## 놓은 방에 들어가 누워 봐요
-
-![밖에서 돌려 보기, 방 안을 걸어 보기, 침대에 누워 보기](.github/readme/inside.png)
-
-살림은 위에서 본 그림에서 놓고, 3D에서는 놓은 그대로 체험해요.
-
-- **밖에서 보기**: 옆으로 밀어 돌리고, 휠이나 두 손가락으로 확대해요.
-- **들어가 보기**: 내 키의 눈높이로 서서, 바닥을 누른 자리까지 살림을 돌아 걸어가요.
-- **누워 보기**: 침대에 누웠을 때 보이는 방과 천장을 둘러봐요. 휴대폰에서는 휴대폰을 움직인 쪽이 보이게 할 수 있어요.
-
-첫 화면 맨 위의 "누워서 둘러보기"를 누르면 지금 고른 방에 바로 누워 볼 수 있어요.
-
-## 문도 열어 봐요
-
-![왼쪽은 문이 모두 열린 방, 오른쪽은 침대를 옮겨 옷장 문이 걸린 방](.github/readme/doors.png)
-
-자리에 놓이기만 하면 끝이 아니에요. 3D에서 옷장, 냉장고, 세탁건조기, 붙박이장을 누르면 문이 열려요. 무엇에 걸리는지, 몇 도까지 열리는지도 알려 줘요.
-
-## 할 수 있는 것
-
-![넓은 화면에서는 방이 왼쪽에, 가구, 방 설정, 추천, 확인, 비교 메뉴가 오른쪽에 있어요](.github/readme/desktop.png)
-
-| 메뉴 | 할 수 있는 일 |
+| GenRank에서 받아온 것 | 이 서비스에서 쓰는 곳 |
 |---|---|
-| **가구** | AI 추천 다른 순위로 바꾸기, 가진 살림을 재서 넣기, 빼거나 더하기 |
-| **방 설정** | 직접 잰 방 크기와 천장 높이, 방에 있는 옵션(빌트인 세탁기, 에어컨, 냉장고, 옷장, 침대, 책상, TV, 베란다), 붙박이장과 기둥 넣기, 내 키로 누워 보기 |
-| **추천** | 이 지역에서 AI가 꼽은 부동산과 가게, 좁은 방이 얼마나 되는지 |
-| **확인** | 방 보러 가는 날 잴 것을 달력에 넣기, AI 답변에 자주 나온 사기 전과 계약 전에 볼 것 |
-| **비교** | 담아 둔 방 여섯 개까지 나란히 보기 |
+| 침대, 냉장고, TV 같은 살림 추천 | 방에 처음 놓는 살림과, 자리가 모자랄 때 바꿔 놓을 제품 |
+| 답변에 나온 주의할 점 | 확인 칸과 살림 페이지의 "사기 전에 확인할 것" |
+| 이사, 매물 앱, 수납 같은 자취 질문 68개 | 자취 준비 페이지와, 놓은 방에 맞춘 추천 |
+| 지역별 중개업소, 청소, 카페 추천 | 지역 페이지 |
 
-원룸, 분리형 원룸, 투룸, 쓰리룸을 모두 그리고, 주소로 같이 볼 사람에게 보내거나 그림으로 저장할 수 있어요. 고른 조건은 주소의 `#` 뒤에만 담겨서 서버로 가지 않아요.
+순서는 받아온 답변에 [GenRank가 공개한 식](https://www.genrank.com/methodology?hl=ko)을 그대로 써서 매겼어요. 순위 옆에는 몇 번째 주 자료인지 적고, 누르면 GenRank의 그 질문으로 가요. 받은 값과 계산한 방법은 [아래](#받아온-자료와-쓴-방법)에 모두 적었어요. 출처: [GenRank.com](https://www.genrank.com/ko-kr) 2026년 53주차
 
-## 방 보러 가는 날에도 써요
+<br>
 
-놓아 본 살림에서 그날 잴 것만 뽑아 줘요. 냉장고 자리는 폭 56cm에 문 열 자리까지 앞뒤로 115cm, 하는 식이에요. 날을 정하면 잴 것과 이 방 주소를 달력에 넣을 수 있고, 그날 다시 열면 잰 크기를 넣는 곳으로 바로 데려다줘요. 넣은 크기로 살림을 다시 놓아 봐요. 정한 날은 이 기기에만 남아요.
+![01 방 찾기. 첫 화면과, 지역과 월세를 고르는 화면](.github/readme/01-room.png)
+
+지역, 보증금, 월세를 고르면 그 돈으로 실제 계약된 방의 가운데 크기로 바닥을 그려요. 신림에서 보증금 1,000만 원, 월세 40만 원이면 계약 51건의 가운데 크기인 전용 4.4평(14.5㎡)이에요. 원룸, 분리형 원룸, 투룸, 쓰리룸을 고를 수 있어요.
+
+<br>
+
+![02 놓아 보기. AI 추천 살림 목록, 소파가 남은 결과, 침대를 바꿔 다 들어간 방](.github/readme/02-place.png)
+
+AI가 1위로 꼽은 침대, 냉장고, TV, 소파를 놓으면 이 방에서는 소파가 남아요. 침대를 1위(120 × 215cm)에서 3위(110 × 203cm)로 바꾸면 소파까지 들어가요. 살림마다 GenRank의 해당 질문으로 가는 링크가 있어요.
+
+<br>
+
+![03 3D로 체험하기. 밖에서 본 방, 걸어 들어간 방, 침대에 누워 본 방](.github/readme/03-walk.png)
+
+밖에서 돌려 보고, 내 키의 눈높이로 걸어 다니고, 침대에 누워 천장과 옆을 둘러봐요. 휴대폰을 움직인 쪽이 보이게 할 수도 있어요.
+
+<br>
+
+![04 문 열어 보기. 문이 다 열린 방, 침대를 옮긴 바닥 그림, 옷장 문이 걸린 방](.github/readme/04-door.png)
+
+옷장과 냉장고를 누르면 문이 열려요. 침대를 옮겨 문이 걸리면 빨갛게 보이고, 무엇에 걸려 몇 도까지 열리는지 알려 줘요.
+
+<br>
+
+![05 옵션. 방에 있는 옵션, 베란다가 붙은 원룸, 투룸](.github/readme/05-option.png)
+
+빌트인 세탁기, 옷장, 책상, 에어컨처럼 집에 원래 있는 것은 체크하고, 없는 것은 풀어요. 행거, 서랍장, 틈새 수납장도 더 놓을 수 있고, 가진 살림과 방은 직접 잰 크기로 바꿀 수 있어요.
+
+<br>
+
+![06 이어서 할 일. 이 방에 맞춰 더 볼 것과 방 보러 가는 날 잴 것](.github/readme/06-visit.png)
+
+놓아 본 방에서 그날 잴 것만 뽑아 줘요. 날을 정하면 달력에 넣을 수 있고, 그날 잰 크기로 다시 놓아 봐요. 방은 여섯 개까지 담아 견주고, 주소나 그림으로 같이 볼 사람에게 보낼 수 있어요.
+
+<br>
 
 ## 자료를 엮어 찾은 것
 
@@ -72,26 +78,212 @@
 
 AI 추천 순위는 [GenRank](https://www.genrank.com/ko-kr) 2026년 53주차 기준이에요. 순위나 계약 자료를 새로 받으면 이 숫자도 다시 계산돼요.
 
-## 자료가 화면이 되기까지
+## 받아온 자료와 쓴 방법
+
+자료 세 가지를 이어요. **AI가 무엇을 추천하는지**는 GenRank, **그 돈으로 어떤 방을 구하는지**는 국토교통부 실거래가, **그 제품이 얼마나 큰지**는 제조사와 판매처에서 가져와요. 숫자는 2026년 53주차에 만든 자료 기준이에요.
 
 ```mermaid
 flowchart LR
-  A["GenRank API<br>AI 추천 순위와 답변"] --> D["주마다 집계<br>data/weeks"]
-  B["국토교통부 실거래가<br>최근 6개월 월세 계약"] --> D
-  C["제조사와 판매처<br>제품 크기"] --> D
-  D --> E["정적 페이지 189개"]
-  E --> F["브라우저에서<br>자리 찾기, 3D 체험"]
+  A["GenRank API<br>AI 답변에 나온 이름과 차례"] --> D["순위 계산<br>최근 4주"]
+  B["국토교통부 실거래가<br>최근 6개월 월세 계약"] --> E["예산별 방 크기"]
+  C["제조사와 판매처<br>제품 크기"] --> F["살림의 실제 크기"]
+  D --> G["방에 놓아 보기<br>2D, 3D, 문 열기"]
+  E --> G
+  F --> G
+  D --> H["확인할 것, 자취 준비,<br>지역 추천"]
 ```
 
-| 자료 | 쓰는 곳 |
-|---|---|
-| [GenRank API v2](https://www.genrank.com/ko-kr) | 품목별 추천 순위, 지역별 추천, 답변에서 센 확인할 것. `/questions/results`, `/questions/{질문}/results`, `/runs`, `/models`, `/regions`를 써요 |
-| [국토교통부 실거래가](https://rt.molit.go.kr/) | 전국 시군구 256곳의 연립다세대와 오피스텔 월세 계약 |
-| 제조사와 판매처의 제품 크기 | 가로, 깊이, 높이. 제품마다 출처와 확인한 날짜를 [`data/sizes.json`](data/sizes.json)에 적어요 |
+### 1. GenRank
 
-- 순위는 코드에 적지 않고 주별 파일에서 읽어요. 순위나 답변 수를 보여 주는 곳에는 GenRank 링크와 측정한 주를 함께 적어요.
-- GenRank 답변 원문은 저장소에 올리지 않고, 집계한 값만 올려요.
-- API 키는 자료를 모을 때만 써요. 화면과 브라우저 코드에는 들어가지 않아요.
+**받아온 것**
+
+| API 경로 | 받은 값 |
+|---|---|
+| `/runs` | 측정이 끝난 주. 새 주가 나왔는지 볼 때 써요 |
+| `/models` | 답변한 AI와 가중치. 전국 질문과 지역 질문이 달라요 |
+| `/regions` | GenRank가 재는 지역과, 지역마다 잰 질문 |
+| `/questions/results` | 가장 새 주의 질문별 답변. 한 번에 50개까지 묶어 받아요 |
+| `/questions/{질문}/results` | 지난 주의 답변을 질문 하나씩 |
+
+답변마다 어떤 AI가 어떤 이름을 몇 번째로 말했는지와 답변 글을 받아요. 질문마다 최근 4주, AI 6개의 답변이라 많으면 24개예요.
+
+**계산한 방법**
+
+1. 한 답변에서 r번째로 나온 이름에 `1 / (1 + log10 r) × AI 가중치 × 100`점을 줘요. [GenRank가 공개한 식](https://www.genrank.com/methodology?hl=ko) 그대로예요.
+2. 전국 질문의 가중치는 GPT-6 Luna 25%, Naver AI Briefing 23%, Claude Haiku 5.5 19%, Gemini 3.5 Flash-Lite 16%, Google AI Overviews 9%, Naver AI Tab 8%예요.
+3. 최근 4주를 평균해서 순서를 매겨요. 화면에는 순위와 함께 "AI 답변 24개 중 4개"처럼 몇 번 나왔는지 적어요.
+4. 답변 글에서는 "배수", "나사", "등기" 같은 낱말이 나온 답변을 세어 확인할 것을 만들어요. 한 번도 안 나온 것은 넣지 않아요.
+5. 답변 글은 저장소에 올리지 않아요. 누가 무엇을 몇 번째로 말했는지만 [`data/tally`](data/tally)에, 계산한 결과는 [`data/weeks`](data/weeks)에 둬요.
+
+**쓴 곳: 살림과 확인할 것**
+
+| GenRank 질문 | 쓰는 곳 |
+|---|---|
+| [튼튼하고 삐걱거리지 않는 침대 프레임 추천해 줘](https://www.genrank.com/ko-kr/q/home-furniture-best-bed-mattress) | 침대. 1위를 놓고, 5위 안에서 바꿔요 |
+| [1인 가구용 소형 냉장고 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-major-best-refrigerator) | 냉장고 |
+| [이동식 TV나 스마트 모니터 추천해 줘](https://www.genrank.com/ko-kr/q/electronics-tvs-best-general-4) | TV |
+| [패브릭 소파 좋은 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/home-furniture-best-sofa) | 소파 |
+| [원룸이나 작은 집에 좋은 가구 브랜드는?](https://www.genrank.com/ko-kr/q/furniture-brands-small-apartments-ko) | 옷장, 책상 브랜드 |
+| [세탁기 건조기 일체형 괜찮은 제품 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-major-best-washing-machine) | 세탁건조기. 빌트인 세탁기가 없는 방에 놓아요 |
+| [원룸에 달기 좋은 가성비 벽걸이 에어컨 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-major-transactional-air-conditioner) | 벽걸이 에어컨의 크기를 고른 근거 |
+| [사회초년생이 자취하기 좋은 동네 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-best-general) | 서울 지역 페이지의 "자취하기 좋은 동네" 순위 |
+| [사회초년생이 원룸 구할 때 이용하기 좋은 부동산 중개 서비스 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-agents-best-studio-rental) | 계약 전에 확인할 것 |
+| [원룸 이사 비용 저렴한 업체 어디야?](https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving) | 이사 견적에서 확인할 것 |
+
+옷장과 책상, 소파는 AI가 브랜드까지만 말해요. 그 브랜드의 제품 하나를 골라 실제 치수로 그리고, 화면에 그렇게 적어요.
+
+<details>
+<summary><b>AI 답변에서 센 확인할 것 13가지</b></summary>
+
+| 확인할 것 | 이야기한 답변 |
+|---|---|
+| 냉장고 문이 열릴 자리까지 재기 | 24개 중 11개 |
+| 냉장고 뒤와 옆에 띄울 간격 보기 | 24개 중 4개 |
+| 침대 옆이면 냉장고 소음 후기 읽기 | 24개 중 10개 |
+| 세탁기 배수구 위치 재기 | 24개 중 7개 |
+| 세탁기 놓을 자리의 폭과 깊이 재기 | 24개 중 9개 |
+| 침대를 조립한 뒤 나사 조이기 | 24개 중 16개 |
+| 책상과 옷장을 직접 조립하는지 보기 | 24개 중 18개 |
+| 가구가 엘리베이터에 실리는지 재기 | 24개 중 6개 |
+| 소파 커버를 벗겨 빨 수 있는지 보기 | 24개 중 9개 |
+| TV 근처에 콘센트가 있는지 보기 | 24개 중 18개 |
+| 계약 전에 등기부등본 떼어 보기 | 22개 중 17개 |
+| 관리비에 무엇이 들어 있는지 묻기 | 22개 중 13개 |
+| 이사 견적에 추가 비용이 들어 있는지 묻기 | 24개 중 21개 |
+
+놓은 살림에 맞는 것만 확인 칸에 보여 줘요. 냉장고를 빼면 냉장고 이야기는 나오지 않아요.
+
+</details>
+
+**쓴 곳: 자취 준비와 이 방에 맞춘 추천**
+
+자취를 준비하며 AI에게 묻는 질문 68개를 받아 [자취 준비](https://nuwo-bogi.vercel.app/ready) 페이지에 차례대로 모았어요. 두 번 이상 나온 이름만 3개까지 적어요. 추천 칸에서는 지금 놓은 방에 맞는 질문을 먼저 보여 줘요. 소파 자리를 못 찾으면 소파베드, 베란다가 있으면 베란다용 선반이 나와요.
+
+<details>
+<summary><b>자취 질문 68개 모두 보기</b></summary>
+
+**방 구하기**
+
+- 전월세 매물 앱: [전월세 매물 찾을 때 많이 쓰는 앱 뭐야?](https://www.genrank.com/ko-kr/q/lifestyle-realestate-best-general-2)
+- 원룸 중개 서비스: [사회초년생이 원룸 구할 때 이용하기 좋은 부동산 중개 서비스 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-agents-best-studio-rental)
+- 전세 사기 걱정을 덜어 주는 중개 서비스: [전세 사기 걱정 덜 수 있는 부동산 중개 서비스 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-agents-best-studio-rental-2)
+- 집주인 직거래 앱: [집주인 직거래 매물 많은 부동산 앱 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-agents-transactional-proptech-agent)
+- 사회초년생이 자취하기 좋은 동네: [사회초년생이 자취하기 좋은 동네 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-best-general)
+- 신혼부부가 살기 좋은 동네: [신혼부부가 살기 좋은 동네 어디야?](https://www.genrank.com/ko-kr/q/realestate-best-general-2)
+- 보증금이 적게 드는 셰어하우스: [보증금 적게 드는 셰어하우스 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-coliving-transactional-general)
+- 직장인이 살기 좋은 기업형 임대주택: [직장인이 살기 좋은 기업형 임대주택 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/realestate-coliving-best-general-3)
+
+**이사하기**
+
+- 원룸 이사 업체: [원룸 이사 비용 저렴한 업체 어디야?](https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving)
+- 포장이사 업체: [포장이사 견적 합리적인 이삿짐센터 추천해 줘](https://www.genrank.com/ko-kr/q/logistics-moving-transactional-packing-moving)
+- 반포장이사 업체: [반포장이사 잘하는 업체 추천해 줘](https://www.genrank.com/ko-kr/q/logistics-moving-best-packing-moving-3)
+- 보관이사 업체: [보관이사 잘하는 업체 추천해 줘](https://www.genrank.com/ko-kr/q/logistics-moving-best-storage-moving)
+- 짐 맡기는 창고: [월 이용료 저렴한 셀프스토리지 어디야?](https://www.genrank.com/ko-kr/q/logistics-storage-transactional-general)
+- 방 재는 레이저 거리측정기: [셀프 인테리어용 레이저 거리측정기 추천해 줘](https://www.genrank.com/ko-kr/q/home-tools-best-laser-measure)
+- 입주 청소 업체: [입주 청소 비용 합리적인 업체 추천해 줘](https://www.genrank.com/ko-kr/q/home-cleaning-transactional-move-in-cleaning)
+- 원룸 방역 업체: [원룸 방역 잘해주는 업체 추천해 줘](https://www.genrank.com/ko-kr/q/home-pest-control-best-one-room)
+- 집 인터넷 통신사: [집 인터넷 설치하려는데 어느 통신사가 좋아?](https://www.genrank.com/ko-kr/q/telecom-best-general-3)
+- 도어락 교체 업체: [도어락 교체 비용 저렴한 업체 어디야?](https://www.genrank.com/ko-kr/q/home-locksmith-transactional-general)
+- 1인 가구 보안 서비스: [1인 가구가 쓰기 좋은 홈시큐리티 서비스 추천해 줘](https://www.genrank.com/ko-kr/q/home-security-best-single-household)
+- 에어컨 옮겨 다는 업체: [에어컨 이전 설치 비용 합리적인 업체 추천해 줘](https://www.genrank.com/ko-kr/q/home-hvac-transactional-relocation)
+- 가구 조립을 대신 해 주는 서비스: [가구 조립이나 벽걸이 설치 대신 해 주는 서비스 뭐 있어?](https://www.genrank.com/ko-kr/q/furniture-assembly-wall-mounting-services)
+- 큰 쓰레기 수거 앱: [큰 쓰레기 버릴 때 쓰기 편한 수거 앱 뭐 있어?](https://www.genrank.com/ko-kr/q/bulky-waste-pickup-apps)
+- 중고거래 앱: [중고거래 앱 뭐가 좋아?](https://www.genrank.com/ko-kr/q/ecommerce-best-general-2)
+
+**가구 더 고르기**
+
+- 작은 집에 좋은 가구 브랜드: [원룸이나 작은 집에 좋은 가구 브랜드는?](https://www.genrank.com/ko-kr/q/furniture-brands-small-apartments-ko)
+- 소파베드: [손님 왔을 때 펴서 쓰기 좋은 소파베드 추천해 줘](https://www.genrank.com/ko-kr/q/sofa-beds-for-guests)
+- 1인용 리클라이너: [1인용 리클라이너 추천해 줘](https://www.genrank.com/ko-kr/q/single-recliner-chairs)
+- 원룸 행거: [원룸에 쓰기 좋은 튼튼한 행거 추천해 줘](https://www.genrank.com/ko-kr/q/home-storage-best-shelving-hanger-2)
+- 옷장 정리용품: [옷장 공간 활용에 좋은 정리용품 브랜드는?](https://www.genrank.com/ko-kr/q/closet-organizer-brands-maximizing-space)
+- 틈새 수납장: [틈새 수납장 괜찮은 거 추천해 줘](https://www.genrank.com/ko-kr/q/home-storage-best-gap-storage)
+- 베란다용 조립식 선반: [베란다 창고 정리용 조립식 선반 추천해 줘](https://www.genrank.com/ko-kr/q/home-storage-best-shelving-hanger)
+- 벽을 안 뚫는 욕실 선반: [무타공 욕실 선반 추천해 줘](https://www.genrank.com/ko-kr/q/home-storage-best-bathroom-storage)
+- 리빙박스: [튼튼한 리빙박스 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/home-storage-best-living-box)
+- 가성비 매트리스: [가성비 좋은 매트리스는?](https://www.genrank.com/ko-kr/q/affordable-mattresses-ko)
+- 토퍼: [토퍼 매트리스 추천해 줘](https://www.genrank.com/ko-kr/q/home-mattresses-best-topper)
+- 허리에 좋은 의자: [허리에 좋은 사무용 의자 추천해 줘](https://www.genrank.com/ko-kr/q/home-furniture-best-office-chair)
+- 높낮이 조절 책상: [높낮이 조절되는 책상 어느 브랜드가 좋아?](https://www.genrank.com/ko-kr/q/height-adjustable-desks)
+- 서랍장: [튼튼한 서랍장 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/sturdy-chest-of-drawers)
+- 4인용 식탁: [4인용 식탁 예쁜 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/home-furniture-best-dining-table)
+- 거실장: [거실장 예쁜 브랜드 뭐 있어?](https://www.genrank.com/ko-kr/q/living-room-tv-cabinets)
+- 가구와 소품 쇼핑 앱: [가구랑 인테리어 소품 사기 좋은 쇼핑 앱 추천해 줘](https://www.genrank.com/ko-kr/q/ecommerce-shopping-best-general-6)
+
+**가전 더 고르기**
+
+- 원룸 벽걸이 에어컨: [원룸에 달기 좋은 가성비 벽걸이 에어컨 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-major-transactional-air-conditioner)
+- 창문형 에어컨: [창문형 에어컨 괜찮은 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/home-air-best-portable)
+- 원룸용 소형 정수기: [원룸에 두기 좋은 소형 냉온정수기 추천해 줘](https://www.genrank.com/ko-kr/q/home-water-purifiers-best-general-5)
+- 자취방 빔프로젝터: [자취방에서 쓰기 좋은 빔프로젝터 추천해 줘](https://www.genrank.com/ko-kr/q/electronics-projectors-best-general)
+- 제습기: [제습기 어디 브랜드가 좋아?](https://www.genrank.com/ko-kr/q/home-air-best-humidity)
+- 서큘레이터: [서큘레이터 추천해 줘](https://www.genrank.com/ko-kr/q/home-air-best-fan)
+- 온수매트: [온수매트 좋은 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/home-air-best-heating)
+- 가벼운 무선청소기: [가벼운 무선청소기 추천해 줘](https://www.genrank.com/ko-kr/q/home-vacuums-best-cordless-stick-2)
+- 5만 원 이하 에어프라이어: [5만원 이하 가성비 에어프라이어 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-small-transactional-air-fryer)
+- 압력밥솥: [IH 압력밥솥 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-small-best-rice-cooker)
+- 인덕션: [인덕션 전기레인지 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-major-best-induction)
+- 1인 가구 음식물처리기: [1인 가구용 음식물처리기 추천해 줘](https://www.genrank.com/ko-kr/q/home-appliances-small-best-food-disposer)
+- 의류관리기: [의류관리기 어디 제품이 좋아?](https://www.genrank.com/ko-kr/q/home-appliances-major-best-clothing-care)
+- 가전 렌탈 회사: [렌탈료 저렴한 가전 렌탈 회사 뭐 있어?](https://www.genrank.com/ko-kr/q/rental-transactional-general)
+
+**살면서 쓸 것**
+
+- 코인빨래방: [코인빨래방 프랜차이즈 어디가 좋아?](https://www.genrank.com/ko-kr/q/home-laundry-best-general-5)
+- 집 앞까지 오는 세탁 서비스: [집 앞까지 수거해 가는 세탁 서비스 추천해 줘](https://www.genrank.com/ko-kr/q/home-laundry-best-general-2)
+- 가성비 이불과 침구: [가성비 좋은 침구는?](https://www.genrank.com/ko-kr/q/bedding-brands-offer-value-money-ko)
+- 목이 편한 베개: [목 편한 베개 브랜드 추천해 줘](https://www.genrank.com/ko-kr/q/home-bedding-best-pillow)
+- 암막 커튼: [암막 커튼 추천해 줘](https://www.genrank.com/ko-kr/q/home-decor-best-curtain)
+- 책상 스탠드: [눈 안 아픈 공부용 스탠드 추천해 줘](https://www.genrank.com/ko-kr/q/home-lighting-best-desk-lamp)
+- 침실 무드등: [침실 무드등 괜찮은 거 추천해 줘](https://www.genrank.com/ko-kr/q/home-lighting-best-mood-light)
+- 작은 집 소품 브랜드: [작은 집 꾸미기에 좋은 인테리어 소품 브랜드는?](https://www.genrank.com/ko-kr/q/home-decor-brands-small-apartments)
+- 3만 원 이하 공구 세트: [3만원 이하 가정용 공구 세트 추천해 줘](https://www.genrank.com/ko-kr/q/home-tools-transactional-hand-tools)
+- 필터 샤워기: [녹물 걸러주는 필터 샤워기 추천해 줘](https://www.genrank.com/ko-kr/q/home-bath-fixtures-best-general-3)
+- 곰팡이 제거제: [곰팡이 제거제 효과 좋은 거 추천해 줘](https://www.genrank.com/ko-kr/q/home-cleaning-best-mold-remover)
+- 자취생 간편식: [자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘](https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal)
+- 자취 요리 채널: [자취 요리 알려주는 채널 추천해 줘](https://www.genrank.com/ko-kr/q/recipes-best-general-3)
+- 새벽배송 장보기: [새벽배송 장보기 어디가 좋아?](https://www.genrank.com/ko-kr/q/food-best-general)
+
+</details>
+
+**쓴 곳: 지역 페이지**
+
+부동산 중개업소, 청소, 맛집, 카페, 헬스장, 스터디카페 질문 6가지를 GenRank가 재는 지역 75곳에서 받아요. 시군구 256곳 가운데 57곳은 그 지역의 값을, 80곳은 부산 전체처럼 더 넓은 지역의 값을 쓰고 그렇게 적어요. 잰 값이 없는 119곳에는 추천을 보여 주지 않아요.
+
+### 2. 국토교통부 실거래가
+
+**받아온 것.** 공공데이터포털의 연립다세대, 오피스텔 전월세 자료를 전국 시군구 256곳에서 2026년 7월부터 12월까지 받았어요. 모두 234,187건이고, 전용면적, 보증금, 월세를 써요.
+
+**계산한 방법**
+
+1. 재계약은 새로 방을 구하는 값이 아니라서 빼요. 남은 계약은 184,694건이에요.
+2. 고른 보증금 이하이고, 월세가 고른 값에서 10만 원 아래까지인 계약을 모아요. 월세 40만 원이면 30만 원 초과 40만 원 이하예요.
+3. 계약 기록에는 방 개수가 없어서 전용 33㎡까지를 원룸, 50㎡까지를 투룸, 그보다 크면 쓰리룸으로 봐요.
+4. 전용면적을 줄 세워 가운데 값을 구하고, 화장실, 주방, 현관 몫을 뺀 바닥을 그려요.
+5. 살림을 다 놓는 데 필요한 가장 작은 크기를 구해서, 그보다 작은 계약을 "좁은 방"으로 세요.
+
+**쓴 곳.** 첫 화면의 방 크기, 지역 페이지의 월세별 크기, "51건 중 적어도 24건은 다 놓기에 좁아요" 같은 문장에 써요. 계약이 10건보다 적으면 적다고 알려요. 공개한 [계약 목록](data/contracts.json.gz)에는 동 이름과 계약 날짜를 넣지 않았어요.
+
+### 3. 제품 크기
+
+**받아온 것.** GenRank에서 AI가 추천한 제품과, 추천한 브랜드에서 고른 제품의 가로, 깊이, 높이, 문을 연 깊이를 제조사나 판매처 페이지에서 하나씩 확인했어요. 확인한 제품은 23개이고, 출처 주소와 확인한 날짜를 [`data/sizes.json`](data/sizes.json)에 함께 적었어요.
+
+**쓴 곳.** 2D와 3D 그림, 문을 여는 자리, 제품끼리 크기 비교에 써요. 믿을 만한 크기를 못 찾은 13개는 짐작해서 넣지 않고 "크기 확인 전"이라고 적은 뒤 계산에서 빼요.
+
+### 4. 방을 그릴 때 참고한 자료
+
+| 참고한 것 | 쓴 곳 |
+|---|---|
+| LH 행복주택 평면 12개의 면적표 | 분리형 원룸의 주방과 욕실 넓이 |
+| 방을 구하는 광고 사진 66곳 | 싱크대 아래 세탁기를 기본으로 두기. 사진은 저장소에 없어요 |
+| 광고에 적힌 옵션을 본 원룸 32곳 | 옷장(22곳), 책상(15곳)을 처음부터 있는 것으로 두기 |
+
+직접 고른 광고라 전체 방의 비율은 아니에요. 옵션은 화면에서 켜고 끌 수 있어요. 화장실, 주방, 천장 높이처럼 어림한 값은 모두 [`data/assumptions.json`](data/assumptions.json)과 [계산 방법](https://nuwo-bogi.vercel.app/how) 페이지에 적었어요.
+
+### 5. 새 자료로 바꾸는 방법
+
+매일 아침 6시 17분쯤 GitHub Actions가 GenRank에 새 주가 나왔는지 봐요. 나왔으면 답변과 계약을 새로 받아 다시 계산하고, 시험과 점검을 모두 통과할 때만 올려요. 계약을 새로 받지 못하면 저장해 둔 목록으로 계산하고, 시험이나 점검이 하나라도 실패하면 지난주 결과가 그대로 남아요. API 키는 자료를 모을 때만 쓰고, 화면과 브라우저 코드에는 들어가지 않아요.
 
 ## 자리를 찾는 방법
 
@@ -101,21 +293,6 @@ flowchart LR
 4. 문은 경첩에서 1도씩 돌려 다른 살림이나 벽에 처음 닿는 각도를 찾아요.
 
 계산은 화면이 멈추지 않게 따로 돌려요. 3D는 처음 열 때만 받아요. 기준값은 모두 [`data/assumptions.json`](data/assumptions.json)과 서비스의 `/how` 페이지에 공개해요.
-
-## 재 본 값
-
-2026년 12월 31일에 빌드한 화면을 Chrome으로 쟀어요. 휴대폰은 폭 390px 흉내 화면이고, 실제 휴대폰에서 잰 값은 아니에요.
-
-| 잰 것 | 값 |
-|---|---|
-| 폭 320, 390, 820, 1280px에서 가로 넘침 | 없음 |
-| 폭 390px에서 손가락으로 누르는 단추의 높이 | 44px 이상 |
-| 폭 390px 첫 화면에 함께 보이는 것 | 살림을 놓은 3D 방, 고른 조건, 위에서 본 바닥 그림 |
-| 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 2.9초 |
-| 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 미만 |
-| PC 3D를 화면 가득 돌릴 때 한 장면(Intel UHD 620, 1920 x 1080) | 16.7ms, 초당 60번 |
-
-밝은 화면과 어두운 화면을 고를 수 있고, 처음에는 기기 설정을 따라요. 3D를 못 여는 브라우저에서는 까닭과 다시 여는 방법을 알려 주고, 위에서 본 그림은 그대로 쓸 수 있어요.
 
 ## 실행하기
 
@@ -153,6 +330,24 @@ npm run collect:rent
 npm run facts
 npm run build
 ```
+
+</details>
+
+<details>
+<summary><b>화면을 재 본 값</b></summary>
+
+2026년 12월 31일에 빌드한 화면을 Chrome으로 쟀어요. 휴대폰은 폭 390px 흉내 화면이고, 실제 휴대폰에서 잰 값은 아니에요.
+
+| 잰 것 | 값 |
+|---|---|
+| 폭 320, 390, 820, 1280px에서 가로 넘침 | 없음 |
+| 폭 390px에서 손가락으로 누르는 단추의 높이 | 44px 이상 |
+| 폭 390px 첫 화면에 함께 보이는 것 | 살림을 놓은 3D 방, 고른 조건, 위에서 본 바닥 그림 |
+| 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 2.9초 |
+| 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 미만 |
+| PC 3D를 화면 가득 돌릴 때 한 장면(Intel UHD 620, 1920 x 1080) | 16.7ms, 초당 60번 |
+
+밝은 화면과 어두운 화면을 고를 수 있고, 처음에는 기기 설정을 따라요. 3D를 못 여는 브라우저에서는 까닭과 다시 여는 방법을 알려 주고, 위에서 본 그림은 그대로 쓸 수 있어요.
 
 </details>
 
