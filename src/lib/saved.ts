@@ -4,6 +4,7 @@ import type { Dims, Home, Kind } from './home.ts';
 import type { Shape } from './rooms.ts';
 import type { Fix } from './start.ts';
 import { makeStore } from './store.ts';
+import { isDay } from './visit.ts';
 
 /** from: 계약 기록으로 그린 집이면 그 조건. own: 직접 잰 집이면 그 치수. fixed: 그 집에 있는 붙박이 */
 export type SavedRoom = { id: string; name: string; home: Home; from: { slug: string; kind: Kind; deposit: number; monthly: number; shape: Shape; split?: boolean } | null; own: Dims | null; fixed: Fix[]; ceiling?: number; balcony?: number; built?: boolean };
@@ -17,6 +18,10 @@ export const savedRooms = makeStore<SavedRoom[]>('nuwo-bogi:homes', [], (v): v i
 
 export type Last = { week: string; picks: Partial<Record<ItemKey, { id: string; name: string; rank: number }>> };
 export const lastPicks = makeStore<Last | null>('nuwo-bogi:last', null, (v): v is Last | null => v === null || (typeof (v as Last)?.week === 'string' && typeof (v as Last).picks === 'object'));
+
+/** 방 보러 가는 날. code: 그때 보던 방의 주소, list: 그날 잴 것 */
+export type VisitDay = { date: string; name: string; code: string; list: string[] };
+export const visitStore = makeStore<VisitDay | null>('nuwo-bogi:visit', null, (v): v is VisitDay | null => { const d = v as VisitDay; return v === null || (isDay(d?.date) && typeof d.name === 'string' && typeof d.code === 'string' && Array.isArray(d.list) && d.list.every((x) => typeof x === 'string')); });
 
 export type Unit = 'm2' | 'py';
 /** 화면 밝기. auto는 기기 설정을 따른다. */

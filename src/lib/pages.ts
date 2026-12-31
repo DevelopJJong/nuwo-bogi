@@ -62,6 +62,16 @@ export function storyOf(slug: string) {
   return { rows, main, tight, easy, contracts: rows.reduce((s, r) => s + r.count, 0), town: rank ? { rank: rank.rank, name: rank.name, url: week.items.town.url, text: week.items.town.text } : null };
 }
 
+const NARROW_FEW = 30;
+/** 서울에서 좁은 방 비율이 높은 동네. 동네마다 가장 높은 월세 하나, 다섯 곳까지 */
+export const narrow = {
+  few: NARROW_FEW,
+  list: pageSlugs.filter((s) => week.regions[s].sido === '서울').flatMap((slug) => {
+    const top = rowsOf(slug).filter((r) => r.count >= NARROW_FEW && r.small > 0).sort((a, b) => b.small / b.count - a.small / a.count)[0];
+    return top ? [{ slug, name: week.regions[slug].alias ?? week.regions[slug].name, ...top }] : [];
+  }).sort((a, b) => b.small / b.count - a.small / a.count).slice(0, 5),
+};
+
 /** 지역 목록 페이지. 시도마다 지역 페이지가 있는 시군구 */
 export const regionIndex = planner.sidos.map(({ name: sido }) => {
   const list = pageSlugs.filter((s) => week.regions[s].sido === sido).map((slug) => ({ slug, ...week.regions[slug] })).sort((x, y) => x.gu.localeCompare(y.gu, 'ko'));

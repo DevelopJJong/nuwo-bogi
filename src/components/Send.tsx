@@ -11,13 +11,13 @@ import { Icon } from './icons.tsx';
 
 type Props = {
   data: PlannerData; view: View; title: string; about: string; own: boolean; main: boolean; saved: boolean;
-  label: (id: string) => string; link: () => string; onSave: () => string; shot: RefObject<(() => Shot) | null>;
+  label: (id: string) => string; link: () => string; onSave: () => string; onVisit: () => void; shot: RefObject<(() => Shot) | null>;
 };
 const touch = () => matchMedia('(pointer: coarse)').matches;
 const quit = (e: unknown) => e instanceof DOMException && e.name === 'AbortError'; // 보내기 창을 그냥 닫음
 
 /** 보고 있는 방으로 이어서 할 일: 보내기, 담기, 그림 저장 */
-export function Send({ data, view, title, about, own, main, saved, label, link, onSave, shot }: Props) {
+export function Send({ data, view, title, about, own, main, saved, label, link, onSave, onVisit, shot }: Props) {
   const [said, setSaid] = useState(''), [url, setUrl] = useState(''), [drawing, setDrawing] = useState(false);
 
   const send = async () => {
@@ -61,6 +61,7 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
       <button type="button" className={main ? 'dt-btn dt-btn--primary' : 'dt-btn dt-btn--weak'} onClick={send}><Icon name="send" />같이 볼 사람에게 보내기</button>
       <button type="button" className="dt-btn dt-btn--ghost" disabled={saved} onClick={() => { setUrl(''); setSaid(onSave()); }}><Icon name="add" />{saved ? '담은 방' : '이 방 담기'}</button>
       <button type="button" className="dt-btn dt-btn--ghost" disabled={drawing} onClick={save}><Icon name="image" />그림 저장하기</button>
+      <button type="button" className="dt-btn dt-btn--ghost" onClick={onVisit}><Icon name="check" />방 보러 갈 때 잴 것</button>
       <p role="status" className="sub">{said}</p>
       {url && <input readOnly value={url} aria-label="보낼 주소" onFocus={(e) => e.target.select()} />}
     </div>

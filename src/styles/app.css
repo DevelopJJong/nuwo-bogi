@@ -265,6 +265,7 @@ h3 { font-size: var(--fs-body); font-weight: var(--fw-semibold); }
 .next > * { min-width: 0; }
 .next > :first-child, .next > p, .next > input { grid-column: 1 / -1; }
 .next p:empty { display: none; }
+@media (max-width: 743px) { .next > .dt-btn:nth-of-type(4) { grid-column: 1 / -1; } }
 .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-4); }
 .rooms li { display: grid; grid-template-rows: subgrid; grid-row: span 7; gap: var(--sp-1); min-width: 0; }
 .rooms input { width: 100%; min-width: 0; font-weight: var(--fw-semibold); padding-inline: var(--sp-2); }
@@ -400,7 +401,7 @@ summary { min-height: var(--touch); display: list-item; align-content: center; f
 .panel-body > div[hidden] { display: none; }
 .now { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); margin-inline: calc(var(--page-x) * -1); padding: var(--sp-2) var(--page-x); background: var(--surface); border-block: 1px solid var(--line); }
 .now .dt-btn { flex: none; height: var(--touch); }
-.panel :focus-visible, .result h2 { scroll-margin-top: 5rem; }
+.panel :focus-visible, .panel h2, .result h2 { scroll-margin-top: 5.5rem; }
 /* 휴대폰에서는 글 묶음을 둥근 상자에 넣지 않고 화면 끝까지 붙인다 */
 @media (max-width: 743px) { .panel .block { margin-inline: calc(var(--page-x) * -1); padding-inline: var(--page-x); border-radius: 0; } }
 @media (max-width: 1023px) { html:has(.menu) { scroll-padding-bottom: 5rem; } }
@@ -444,7 +445,7 @@ body:has(.menu) .foot { padding-bottom: calc(var(--sp-8) + 3.5rem + env(safe-are
 .checks li > a { flex: none; display: inline-flex; align-items: center; justify-content: flex-end; min-width: var(--touch); min-height: var(--touch); font-size: var(--fs-small); color: var(--text-muted); }
 
 @media (min-width: 744px) {
-  .next { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .next > .dt-btn:first-child { grid-column: auto; }
   .ask, .split { max-width: var(--content-max); margin-inline: auto; }
   .top > *, .foot > * { display: block; max-width: var(--content-max); margin-inline: auto; }
@@ -482,3 +483,22 @@ body:has(.menu) .foot { padding-bottom: calc(var(--sp-8) + 3.5rem + env(safe-are
 .tools .keys > .dt-btn--ghost:first-child { margin-left: -1rem; }
 .tools:not(.tools-on) { min-height: 0; }
 .undo > .dt-btn--ghost { margin: -4px 0 -4px -0.875rem; }
+
+/* 처음 방에서 침대에 누운 모습. 왼쪽 벽과 오른쪽 옷장처럼 빈 자리에 글을 얹는다. */
+.photo { position: relative; display: block; width: calc(100% + var(--sp-5) * 2); margin: calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) var(--sp-4); padding: 0; border: 0; border-radius: var(--r-card) var(--r-card) 0 0; overflow: hidden; background: #cfc6b6; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 3; min-height: 8.25rem; object-fit: cover; object-position: 60% 50%; }
+.photo b { position: absolute; left: var(--sp-5); top: var(--sp-4); font-size: var(--fs-body); line-height: 1.35; }
+.photo small { display: block; font-size: .75rem; font-weight: var(--fw-medium); }
+.photo span { position: absolute; right: var(--sp-4); bottom: var(--sp-3); display: flex; align-items: center; height: 2.5rem; padding-inline: var(--sp-3); border-radius: var(--r-control); background: var(--floor); font-size: .875rem; font-weight: var(--fw-bold); }
+.photo:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+@media (min-width: 744px) { .photo img { aspect-ratio: 3.6; } .photo b { font-size: var(--fs-title); left: var(--sp-6); top: var(--sp-6); } }
+.tight b { color: var(--text-strong); }
+
+/* 방 보러 가는 날 */
+.measure { display: grid; gap: var(--sp-3); padding: 0; margin: 0; list-style: none; counter-reset: m; }
+.measure li { position: relative; display: grid; padding-left: 2rem; color: var(--text); counter-increment: m; }
+.measure li::before { content: counter(m); position: absolute; left: 0; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.measure b { color: var(--text-strong); font-weight: var(--fw-semibold); }
+.day { display: grid; gap: var(--sp-1); font-size: var(--fs-caption); color: var(--text-muted); }
+.day input { width: 100%; min-width: 0; min-height: var(--touch); font-size: 1rem; }
+.visit-note { display: grid; gap: var(--sp-2); }
