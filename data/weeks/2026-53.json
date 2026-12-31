@@ -2,7 +2,7 @@
  "week": "2026-12-27",
  "label": "2026-53",
  "text": "2026년 53주차",
- "built": "2026-12-31T08:12:03.147Z",
+ "built": "2026-12-31T10:20:11.106Z",
  "source": {
   "genrank": "GenRank.com",
   "rent": "국토교통부 실거래가"
@@ -963,6 +963,91 @@
      "name": "다방",
      "mentions": 18
     }
+   ],
+   "more": [
+    {
+     "name": "네이버 부동산",
+     "mentions": 18,
+     "ai": 6
+    },
+    {
+     "name": "직방",
+     "mentions": 18,
+     "ai": 6
+    },
+    {
+     "name": "다방",
+     "mentions": 18,
+     "ai": 6
+    },
+    {
+     "name": "호갱노노",
+     "mentions": 12,
+     "ai": 5
+    },
+    {
+     "name": "피터팬의 좋은 방 구하기",
+     "mentions": 6,
+     "ai": 5
+    }
+   ],
+   "before": [
+    "네이버 부동산",
+    "직방",
+    "다방",
+    "호갱노노",
+    "피터팬의 좋은 방 구하기"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "네이버 부동산",
+      "직방",
+      "다방"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "네이버 부동산",
+      "직방",
+      "다방"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "네이버 부동산",
+      "직방",
+      "다방"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "네이버 부동산",
+      "직방",
+      "다방"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "직방",
+      "다방",
+      "네이버 부동산"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "직방",
+      "다방",
+      "네이버 부동산"
+     ]
+    }
    ]
   },
   "realestate-agents-best-studio-rental": {
@@ -982,6 +1067,83 @@
     {
      "name": "직방",
      "mentions": 22
+    }
+   ],
+   "more": [
+    {
+     "name": "네이버 부동산",
+     "mentions": 22,
+     "ai": 6
+    },
+    {
+     "name": "다방",
+     "mentions": 22,
+     "ai": 6
+    },
+    {
+     "name": "직방",
+     "mentions": 22,
+     "ai": 6
+    },
+    {
+     "name": "피터팬의 좋은 방 구하기",
+     "mentions": 15,
+     "ai": 6
+    },
+    {
+     "name": "HUG 안심전세앱",
+     "mentions": 9,
+     "ai": 4
+    }
+   ],
+   "before": [
+    "네이버 부동산",
+    "직방",
+    "다방",
+    "피터팬의 좋은 방 구하기",
+    "HUG 안심전세앱"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "네이버 부동산",
+      "직방",
+      "다방"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "다방",
+      "직방",
+      "네이버 부동산"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "직방",
+      "다방",
+      "네이버 부동산"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "네이버 부동산",
+      "다방",
+      "직방"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "다방",
+      "직방",
+      "네이버 부동산"
+     ]
     }
    ]
   },
@@ -1003,6 +1165,83 @@
      "name": "주택도시보증공사",
      "mentions": 11
     }
+   ],
+   "more": [
+    {
+     "name": "경기 안심 부동산",
+     "mentions": 19,
+     "ai": 6
+    },
+    {
+     "name": "네이버 부동산",
+     "mentions": 12,
+     "ai": 5
+    },
+    {
+     "name": "주택도시보증공사",
+     "mentions": 11,
+     "ai": 4
+    },
+    {
+     "name": "직방",
+     "mentions": 9,
+     "ai": 5
+    },
+    {
+     "name": "한국주택금융공사",
+     "mentions": 9,
+     "ai": 4
+    }
+   ],
+   "before": [
+    "경기 안심 부동산",
+    "주택도시보증공사",
+    "네이버 부동산",
+    "직방",
+    "한국주택금융공사"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "한방",
+      "HUG 안심전세앱",
+      "주택도시보증공사"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "경기 안심 부동산",
+      "지킴중개",
+      "내집스캔"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "경기 안심 부동산",
+      "HUG 안심전세앱",
+      "홈큐"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "HUG 안심전세앱",
+      "국토교통부 실거래가 공개시스템",
+      "안전집사"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "세이프홈즈 (전세 위험 분석 서비스)",
+      "경기 안심 부동산",
+      "집토스"
+     ]
+    }
    ]
   },
   "realestate-agents-transactional-proptech-agent": {
@@ -1022,6 +1261,91 @@
     {
      "name": "복덕빵",
      "mentions": 11
+    }
+   ],
+   "more": [
+    {
+     "name": "피터팬의 좋은 방 구하기",
+     "mentions": 17,
+     "ai": 6
+    },
+    {
+     "name": "당근 부동산",
+     "mentions": 14,
+     "ai": 5
+    },
+    {
+     "name": "복덕빵",
+     "mentions": 11,
+     "ai": 5
+    },
+    {
+     "name": "집판다",
+     "mentions": 13,
+     "ai": 5
+    },
+    {
+     "name": "다방",
+     "mentions": 6,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "피터팬의 좋은 방 구하기",
+    "당근 부동산",
+    "복덕빵",
+    "집판다",
+    "다방"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "당근 부동산",
+      "피터팬의 좋은 방 구하기",
+      "복덕빵"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "피터팬의 좋은 방 구하기",
+      "집판다",
+      "당근 부동산"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "복덕빵",
+      "피터팬의 좋은 방 구하기",
+      "네이버 부동산"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "피터팬의 좋은 방 구하기",
+      "당근 (앱)",
+      "집판다"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "당근 부동산",
+      "피터팬의 좋은 방 구하기",
+      "집판다"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "피터팬의 좋은 방 구하기",
+      "당근 부동산",
+      "집판다"
+     ]
     }
    ]
   },
@@ -1043,6 +1367,83 @@
      "name": "봉천",
      "mentions": 17
     }
+   ],
+   "more": [
+    {
+     "name": "신림",
+     "mentions": 17,
+     "ai": 5
+    },
+    {
+     "name": "관악구",
+     "mentions": 17,
+     "ai": 5
+    },
+    {
+     "name": "봉천",
+     "mentions": 17,
+     "ai": 5
+    },
+    {
+     "name": "노원구",
+     "mentions": 11,
+     "ai": 4
+    },
+    {
+     "name": "강서구",
+     "mentions": 12,
+     "ai": 4
+    }
+   ],
+   "before": [
+    "신림",
+    "봉천",
+    "관악구",
+    "노원구",
+    "강서구"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "봉천",
+      "신림",
+      "관악구"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "신림",
+      "봉천",
+      "관악구"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "노원구",
+      "공릉동",
+      "관악구"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "관악구",
+      "마포구",
+      "망원동"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "관악구",
+      "봉천",
+      "낙성대"
+     ]
+    }
    ]
   },
   "realestate-best-general-2": {
@@ -1062,6 +1463,83 @@
     {
      "name": "성동구",
      "mentions": 8
+    }
+   ],
+   "more": [
+    {
+     "name": "공덕",
+     "mentions": 8,
+     "ai": 5
+    },
+    {
+     "name": "마포구",
+     "mentions": 7,
+     "ai": 3
+    },
+    {
+     "name": "성동구",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "강동구",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "왕십리",
+     "mentions": 5,
+     "ai": 3
+    }
+   ],
+   "before": [
+    "공덕",
+    "마포구",
+    "성동구",
+    "강동구",
+    "아현"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "서울 강서구 가양3동",
+      "송파2동",
+      "청주시 흥덕구"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "서초 내곡지구",
+      "강남구 세곡지구",
+      "하남 미사"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "마포구",
+      "공덕",
+      "아현"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "마포구",
+      "성동구",
+      "강동구"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "가양3동",
+      "송파2동",
+      "경기 광명시 철산4동"
+     ]
     }
    ]
   },
@@ -1083,6 +1561,83 @@
      "name": "우주 (WOOZOO 셰어하우스 브랜드)",
      "mentions": 4
     }
+   ],
+   "more": [
+    {
+     "name": "셰어하우스 우주 (WOOZOO)",
+     "mentions": 6,
+     "ai": 5
+    },
+    {
+     "name": "에피소드",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "우주 (WOOZOO 셰어하우스 브랜드)",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "맹그로브 (코리빙 브랜드)",
+     "mentions": 5,
+     "ai": 3
+    },
+    {
+     "name": "로컬스티치",
+     "mentions": 4,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "에피소드",
+    "우주 (WOOZOO 셰어하우스 브랜드)",
+    "로컬스티치",
+    "맹그로브 (코리빙 브랜드)",
+    "보더리스 하우스"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "쉐어니도",
+      "에브리스페이스",
+      "셰어하우스 우주 (WOOZOO)"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "SharedHomies",
+      "셀립",
+      "홈즈스튜디오"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "셰어하우스 우주 (WOOZOO)",
+      "노마드하우스",
+      "SharedHomies"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "우주 (WOOZOO 셰어하우스 브랜드)",
+      "고방",
+      "컴앤스테이"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "셰어하우스 우주 (WOOZOO)",
+      "동거동락 (셰어하우스 브랜드)",
+      "보더리스 하우스"
+     ]
+    }
    ]
   },
   "realestate-coliving-best-general-3": {
@@ -1102,6 +1657,91 @@
     {
      "name": "맹그로브 (코리빙 브랜드)",
      "mentions": 11
+    }
+   ],
+   "more": [
+    {
+     "name": "리마크빌",
+     "mentions": 16,
+     "ai": 6
+    },
+    {
+     "name": "에피소드",
+     "mentions": 16,
+     "ai": 6
+    },
+    {
+     "name": "맹그로브 (코리빙 브랜드)",
+     "mentions": 11,
+     "ai": 4
+    },
+    {
+     "name": "위브스위트 (위브리빙)",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "지웰홈스",
+     "mentions": 3,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "리마크빌",
+    "에피소드",
+    "맹그로브 (코리빙 브랜드)",
+    "위브스위트 (위브리빙)",
+    "지웰홈스"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "리마크빌",
+      "에피소드",
+      "맹그로브 (코리빙 브랜드)"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "에피소드",
+      "리마크빌",
+      "셀립"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "리마크빌",
+      "맹그로브 (코리빙 브랜드)",
+      "홈즈"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "에피소드",
+      "리마크빌",
+      "힐스테이트"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "에피소드",
+      "리마크빌",
+      "맹그로브 (코리빙 브랜드)"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "에피소드",
+      "리마크빌",
+      "맹그로브 (코리빙 브랜드)"
+     ]
     }
    ]
   },
@@ -1123,6 +1763,83 @@
      "name": "미소.kr",
      "mentions": 9
     }
+   ],
+   "more": [
+    {
+     "name": "짐싸",
+     "mentions": 12,
+     "ai": 3
+    },
+    {
+     "name": "숨고",
+     "mentions": 12,
+     "ai": 4
+    },
+    {
+     "name": "미소.kr",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "당근",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "센디",
+     "mentions": 5,
+     "ai": 3
+    }
+   ],
+   "before": [
+    "짐싸",
+    "숨고",
+    "미소.kr",
+    "센디",
+    "당근"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "당근",
+      "짐싸",
+      "숨고"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "다이사",
+      "짐카",
+      "짐싸"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "짐싸",
+      "센디",
+      "미소.kr"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "미소.kr",
+      "숨고",
+      "센디"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "용달이사참잘하는집",
+      "스테이박스",
+      "국가대표로지스"
+     ]
+    }
    ]
   },
   "logistics-moving-transactional-packing-moving": {
@@ -1142,6 +1859,74 @@
     {
      "name": "24번가",
      "mentions": 6
+    }
+   ],
+   "more": [
+    {
+     "name": "짐싸",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "영구크린",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "24번가",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "통인 익스프레스",
+     "mentions": 6,
+     "ai": 4
+    },
+    {
+     "name": "미소.kr",
+     "mentions": 6,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "영구크린",
+    "짐싸",
+    "24번가",
+    "통인 익스프레스",
+    "이사몰"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "짐싸",
+      "숨고"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "서경석 이사방",
+      "24번가",
+      "다이사"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "짐싸",
+      "미소.kr",
+      "영구크린"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "미소.kr",
+      "숨고",
+      "이사몰"
+     ]
     }
    ]
   },
@@ -1163,6 +1948,74 @@
      "name": "짐싸",
      "mentions": 3
     }
+   ],
+   "more": [
+    {
+     "name": "영구크린",
+     "mentions": 11,
+     "ai": 4
+    },
+    {
+     "name": "통인 익스프레스",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "짐싸",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "숨고",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "미소.kr",
+     "mentions": 5,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "영구크린",
+    "통인 익스프레스",
+    "짐싸",
+    "숨고",
+    "미소.kr"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "여운",
+      "KGB 강동북부점"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "영구크린",
+      "이청잘",
+      "숨고"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "미소.kr",
+      "다이사",
+      "이사몰"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "센디",
+      "착한이사",
+      "미소.kr"
+     ]
+    }
    ]
   },
   "logistics-moving-best-storage-moving": {
@@ -1182,6 +2035,83 @@
     {
      "name": "영구크린",
      "mentions": 8
+    }
+   ],
+   "more": [
+    {
+     "name": "오이사 (OH24)",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "통인 익스프레스",
+     "mentions": 9,
+     "ai": 5
+    },
+    {
+     "name": "영구크린",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "스테이박스",
+     "mentions": 8,
+     "ai": 3
+    },
+    {
+     "name": "통인스토리지",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "오이사 (OH24)",
+    "스테이박스",
+    "통인 익스프레스",
+    "영구크린",
+    "통인스토리지"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "통인스토리지",
+      "KGB 보이사(BO24)",
+      "국민트랜스"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "오이사 (OH24)",
+      "스테이박스",
+      "통인 익스프레스"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "오이사 (OH24)",
+      "24해요",
+      "통인 익스프레스"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "통인 익스프레스",
+      "영구크린",
+      "로젠 이사"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "영구크린",
+      "오이사 (OH24)",
+      "로젠 이사"
+     ]
     }
    ]
   },
@@ -1203,6 +2133,90 @@
      "name": "엑스트라 스페이스 (Extra Space Korea)",
      "mentions": 4
     }
+   ],
+   "more": [
+    {
+     "name": "미니창고 다락",
+     "mentions": 10,
+     "ai": 4
+    },
+    {
+     "name": "편안창고",
+     "mentions": 9,
+     "ai": 5
+    },
+    {
+     "name": "엑스트라 스페이스 (Extra Space Korea)",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "엑스트라 스페이스 코리아",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "스토어허브",
+     "mentions": 3,
+     "ai": 3
+    }
+   ],
+   "before": [
+    "미니창고 다락",
+    "편안창고",
+    "엑스트라 스페이스 코리아",
+    "알파박스",
+    "엑스트라 스페이스 (Extra Space Korea)"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "충무로 박스풀",
+      "알파박스 해운대센텀2점"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "스토어허브",
+      "편안창고",
+      "미니창고 다락"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "미니창고 다락",
+      "엑스트라 스페이스 (Extra Space Korea)",
+      "편안창고"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "미니창고 다락",
+      "엑스트라 스페이스 (Extra Space Korea)",
+      "편안창고"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "편안창고",
+      "미니창고 다락",
+      "LG유플러스"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "편안창고 종로점",
+      "셀프스토리지 빅박스",
+      "큐스토리지 광화문 1호점"
+     ]
+    }
    ]
   },
   "home-tools-best-laser-measure": {
@@ -1222,6 +2236,90 @@
     {
      "name": "샤오미 스마트 레이저 거리측정기 (BHR5596GL)",
      "mentions": 5
+    }
+   ],
+   "more": [
+    {
+     "name": "보쉬 GLM 40-12",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "보쉬 GLM 40",
+     "mentions": 6,
+     "ai": 2
+    },
+    {
+     "name": "샤오미 스마트 레이저 거리측정기 (BHR5596GL)",
+     "mentions": 5,
+     "ai": 3
+    },
+    {
+     "name": "보쉬 GLM 50-27 CG",
+     "mentions": 7,
+     "ai": 4
+    },
+    {
+     "name": "Solid S-CM40 laser distance meter",
+     "mentions": 6,
+     "ai": 3
+    }
+   ],
+   "before": [
+    "보쉬 GLM 40-12",
+    "보쉬 GLM 40",
+    "보쉬 GLM 50-27 CG",
+    "Solid S-CM40 laser distance meter",
+    "샤오미 스마트 레이저 거리측정기 (BHR5596GL)"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "보쉬 GLM 40-12",
+      "샤오미 스마트 레이저 거리측정기 (BHR5596GL)"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "이엑스파워 ELM-60",
+      "솔리드 50M 레이저 거리측정기",
+      "맥파이 SABER X"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "보쉬 GLM 시리즈",
+      "보쉬 GLM 40",
+      "보쉬 GLM 40-23"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "샤오미 스마트 레이저 거리측정기 (BHR5596GL)",
+      "샤오미 미지아",
+      "샤오미 HOTO"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "보쉬 GLM 40-12",
+      "샤오미 스마트 레이저 거리측정기 (BHR5596GL)",
+      "디월트 DW055PL"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "맥파이 세이버",
+      "신콘 SD-60A",
+      "보쉬 GLM 50-27 CG"
+     ]
     }
    ]
   },
@@ -1243,6 +2341,80 @@
      "name": "클린벨",
      "mentions": 4
     }
+   ],
+   "more": [
+    {
+     "name": "숨고",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "미소",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "클린벨",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "청소한날n홈케어",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "오늘의집",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "미소",
+    "숨고",
+    "클린벨",
+    "아정당"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "숨고",
+      "반달클리닝"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "청소한날n홈케어",
+      "미소",
+      "숨고"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "네이버 지도",
+      "카카오맵"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "미소",
+      "숨고",
+      "다이사"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "미소",
+      "숨고",
+      "우아한정리"
+     ]
+    }
    ]
   },
   "home-pest-control-best-one-room": {
@@ -1262,6 +2434,81 @@
     {
      "name": "해피존",
      "mentions": 3
+    }
+   ],
+   "more": [
+    {
+     "name": "세스코",
+     "mentions": 10,
+     "ai": 4
+    },
+    {
+     "name": "바로방역",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "해피존",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "숨고",
+     "mentions": 7,
+     "ai": 3
+    },
+    {
+     "name": "미소",
+     "mentions": 6,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "세스코",
+    "바로방역",
+    "숨고",
+    "해피존",
+    "벌레자비"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "세스코",
+      "한국방역협회"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "해피존",
+      "바로방역",
+      "방역수사대 (해충 방제업체)"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "세스코",
+      "해충크리닉"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "세스코",
+      "숨고",
+      "미소"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "세스코",
+      "해방플러스",
+      "세이클"
+     ]
     }
    ]
   },
@@ -1283,6 +2530,75 @@
      "name": "SK브로드밴드",
      "mentions": 14
     }
+   ],
+   "more": [
+    {
+     "name": "KT",
+     "mentions": 14,
+     "ai": 6
+    },
+    {
+     "name": "LG유플러스",
+     "mentions": 16,
+     "ai": 6
+    },
+    {
+     "name": "SK브로드밴드",
+     "mentions": 14,
+     "ai": 6
+    },
+    {
+     "name": "SK텔레콤",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "KT스카이라이프",
+     "mentions": 3,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "KT",
+    "LG유플러스",
+    "SK브로드밴드",
+    "SK텔레콤",
+    "KT스카이라이프"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "KT",
+      "SK브로드밴드",
+      "LG유플러스"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "KT",
+      "SK브로드밴드",
+      "LG유플러스"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "LG유플러스",
+      "KT스카이라이프",
+      "헬로비전"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "SK브로드밴드",
+      "KT",
+      "LG유플러스"
+     ]
+    }
    ]
   },
   "home-locksmith-transactional-general": {
@@ -1302,6 +2618,67 @@
     {
      "name": "네이버 쇼핑",
      "mentions": 4
+    }
+   ],
+   "more": [
+    {
+     "name": "숨고",
+     "mentions": 11,
+     "ai": 5
+    },
+    {
+     "name": "쿠팡",
+     "mentions": 5,
+     "ai": 2
+    },
+    {
+     "name": "네이버 쇼핑",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "당근",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "미소",
+     "mentions": 5,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "숨고",
+    "쿠팡",
+    "당근",
+    "YouTube",
+    "홈체크 (견적·수리 플랫폼)"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "네이버 쇼핑",
+      "쿠팡",
+      "직방 스마트홈"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "네이버 쇼핑",
+      "쿠팡",
+      "숨고"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "들락날락컴퍼니",
+      "영원이엔씨",
+      "피플비"
+     ]
     }
    ]
   },
@@ -1323,6 +2700,70 @@
      "name": "헤이홈",
      "mentions": 2
     }
+   ],
+   "more": [
+    {
+     "name": "에스원",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "ADT캡스",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "헤이홈",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "Xiaomi",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "KT텔레캅",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "에스원",
+    "ADT캡스",
+    "KT텔레캅",
+    "서울특별시청"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "T&캡스"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "경찰청"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "Xiaomi",
+      "타포 (Tapo)",
+      "헤이홈"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "SK shieldus",
+      "Aqara",
+      "Xiaomi"
+     ]
+    }
    ]
   },
   "home-hvac-transactional-relocation": {
@@ -1342,6 +2783,81 @@
     {
      "name": "삼성",
      "mentions": 4
+    }
+   ],
+   "more": [
+    {
+     "name": "숨고",
+     "mentions": 11,
+     "ai": 5
+    },
+    {
+     "name": "미소",
+     "mentions": 6,
+     "ai": 2
+    },
+    {
+     "name": "삼성",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "LG전자",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "캐리어",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "숨고",
+    "미소",
+    "캐리어",
+    "삼성",
+    "에닥"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "삼성 케어플러스",
+      "LG 베스트케어",
+      "에어아이"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "숨고"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "삼성",
+      "LG전자",
+      "캐리어"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "숨고",
+      "미소",
+      "영구크린"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "숨고",
+      "미소",
+      "아정당"
+     ]
     }
    ]
   },
@@ -1363,6 +2879,62 @@
      "name": "한샘",
      "mentions": 2
     }
+   ],
+   "more": [
+    {
+     "name": "숨고",
+     "mentions": 4,
+     "ai": 4
+    },
+    {
+     "name": "미소",
+     "mentions": 4,
+     "ai": 4
+    },
+    {
+     "name": "한샘",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "당근",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "숨고",
+      "미소"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "숨고",
+      "미소"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "숨고",
+      "미소",
+      "위시홈"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "숨고",
+      "미소",
+      "오늘의집"
+     ]
+    }
    ]
   },
   "bulky-waste-pickup-apps": {
@@ -1382,6 +2954,82 @@
     {
      "name": "오늘수거",
      "mentions": 2
+    }
+   ],
+   "more": [
+    {
+     "name": "빼기 (앱)",
+     "mentions": 5,
+     "ai": 5
+    },
+    {
+     "name": "여기로",
+     "mentions": 5,
+     "ai": 5
+    },
+    {
+     "name": "오늘수거",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "커버링 (수거 서비스)",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "가져가",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "빼기 (앱)",
+      "여기로"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "분리쏙",
+      "오늘수거",
+      "커버링 (수거 서비스)"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "빼기 (앱)",
+      "여기로",
+      "지구하다"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "빼기 (앱)",
+      "여기로"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "빼기 (앱)",
+      "여기로"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "빼기 (앱)",
+      "여기로",
+      "오늘수거"
+     ]
     }
    ]
   },
@@ -1403,6 +3051,91 @@
      "name": "중고나라",
      "mentions": 17
     }
+   ],
+   "more": [
+    {
+     "name": "당근",
+     "mentions": 18,
+     "ai": 6
+    },
+    {
+     "name": "번개장터",
+     "mentions": 18,
+     "ai": 6
+    },
+    {
+     "name": "중고나라",
+     "mentions": 17,
+     "ai": 6
+    },
+    {
+     "name": "KREAM",
+     "mentions": 7,
+     "ai": 3
+    },
+    {
+     "name": "후루츠패밀리",
+     "mentions": 5,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "당근",
+    "번개장터",
+    "중고나라",
+    "KREAM",
+    "헬로마켓"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "당근",
+      "번개장터",
+      "중고나라"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "당근",
+      "번개장터",
+      "중고나라"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "당근",
+      "번개장터",
+      "중고나라"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "당근",
+      "번개장터",
+      "중고나라"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "당근",
+      "번개장터",
+      "중고나라"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "당근",
+      "번개장터",
+      "중고나라"
+     ]
+    }
    ]
   },
   "furniture-brands-small-apartments-ko": {
@@ -1423,6 +3156,89 @@
      "name": "두닷",
      "mentions": 13
     }
+   ],
+   "more": [
+    {
+     "name": "이케아",
+     "mentions": 24,
+     "ai": 6
+    },
+    {
+     "name": "마켓비",
+     "mentions": 16,
+     "ai": 6
+    },
+    {
+     "name": "두닷",
+     "mentions": 13,
+     "ai": 6
+    },
+    {
+     "name": "일룸",
+     "mentions": 11,
+     "ai": 4
+    },
+    {
+     "name": "먼데이하우스",
+     "mentions": 13,
+     "ai": 5
+    }
+   ],
+   "before": [
+    "이케아",
+    "두닷",
+    "마켓비",
+    "먼데이하우스",
+    "일룸"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "이케아",
+      "한샘",
+      "일룸"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "이케아",
+      "두닷",
+      "마켓비"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "이케아",
+      "에코홈",
+      "까사미아"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "소프시스",
+      "마켓비",
+      "두닷"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "이케아",
+      "두닷",
+      "마켓비"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "이케아"
+     ]
+    }
    ]
   },
   "sofa-beds-for-guests": {
@@ -1439,6 +3255,69 @@
      "name": "에보니아 주드 3단 접이식 소파베드",
      "mentions": 2
     }
+   ],
+   "more": [
+    {
+     "name": "삼익가구 유즈 3인용 아쿠아텍스 접이식 소파베드",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "에보니아 주드 3단 접이식 소파베드",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "이케아 LYCKSELE MURBO(뤽셀레 무르보)",
+      "NYKIL(뉘킬)",
+      "SALTSJÖBADEN(살트셰바덴)"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "이케아 토른스보리",
+      "이케아 셰나베크"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "나가다 4단 접이식 소파베드 N4 (13cm 매트)",
+      "선시홈 접이식 소파베드",
+      "남쪽나무 접이식 소파베드 (쿠션 포함)"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "삼익가구 베르아",
+      "삼익가구 유즈 3인용 아쿠아텍스 접이식 소파베드",
+      "레이디가구 주피 패브릭 소파베드"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "IKEA FRIHETEN 프리헤텐 수납코너소파베드",
+      "IKEA NYHAMN 뉘함 3인용 소파베드 + 포켓스프링 매트리스",
+      "델브스 접이식 소파베드 시리즈 매트리스 1인 2인 3인 베이직"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "우아미가구 콜모",
+      "브리즈 데이비스",
+      "루카 조야"
+     ]
+    }
    ]
   },
   "single-recliner-chairs": {
@@ -1450,6 +3329,57 @@
     {
      "name": "바네스데코 디어",
      "mentions": 2
+    }
+   ],
+   "more": [
+    {
+     "name": "바네스데코 디어",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "장인가구 코모아",
+      "바네스데코 디어",
+      "일룸 볼케"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "웰퍼니쳐 리우 1인용 패브릭 원터치 전동 리클라이너",
+      "삼익가구 클로디 프리미엄 1인용 전동 원터치 리클라이너",
+      "삼익가구 휴이 프리미엄"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "스칸디아 포근 1인용 기능성 패브릭 리클라이너 소파",
+      "클렙튼 모션라운지",
+      "클렙튼 수동 리클라이너 시리즈"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "에콜순드 리클라이너",
+      "룰레룸 전동 리클라이너",
+      "도무스 IMG 노르딕85 1인 리클라이너"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "클렙튼 K05M",
+      "클렙튼 7001",
+      "클라우드 리클라이너"
+     ]
     }
    ]
   },
@@ -1471,6 +3401,82 @@
      "name": "왕자 네오스페이스 베이직 2단",
      "mentions": 2
     }
+   ],
+   "more": [
+    {
+     "name": "유니홈 28mm 튼튼한 이동식 행거",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "유니홈 30mm 2단 보강형",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "왕자 네오스페이스 베이직 2단",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "FODOSS 접이식 행거",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "투에스리빙 이동식 철제 수납 행거",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "유니홈 28mm 튼튼한 이동식 행거",
+    "유니홈 30mm 2단 보강형",
+    "왕자 네오스페이스 베이직 2단",
+    "FODOSS 접이식 행거",
+    "BILIMO 철제 2단 선반 이동식 행거"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "왕자 뉴컬러 폴행거 38mm",
+      "IKEA 그로피엘레트",
+      "IKEA 리가"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "유니홈 28mm 튼튼한 이동식 행거",
+      "유니홈 30mm 2단 보강형",
+      "투에스리빙 튼튼한 이동식 철제 행거"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "가화홈시스 기본형/왕창 2단·3단 행거",
+      "이지온 EF 시리즈",
+      "Zuge 튼튼한 이동식 행거"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "이지온 레몬 드레스룸 행거 EL-201W1M1 튼튼한 고정식 시스템 옷걸이 행거",
+      "유코스 올다 철제 스탠드 이동식 1단 행거 중"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "지엔 철제 이동식",
+      "파워행거",
+      "브루그 스탠드행거 KS1002/LDR"
+     ]
+    }
    ]
   },
   "closet-organizer-brands-maximizing-space": {
@@ -1490,6 +3496,91 @@
     {
      "name": "다이소",
      "mentions": 11
+    }
+   ],
+   "more": [
+    {
+     "name": "이케아",
+     "mentions": 16,
+     "ai": 6
+    },
+    {
+     "name": "무인양품",
+     "mentions": 16,
+     "ai": 6
+    },
+    {
+     "name": "다이소",
+     "mentions": 11,
+     "ai": 5
+    },
+    {
+     "name": "한샘",
+     "mentions": 5,
+     "ai": 3
+    },
+    {
+     "name": "올리빙",
+     "mentions": 6,
+     "ai": 4
+    }
+   ],
+   "before": [
+    "이케아",
+    "무인양품",
+    "다이소",
+    "아이리스",
+    "한샘"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "이케아",
+      "무인양품",
+      "한샘"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "이케아",
+      "무인양품",
+      "다이소"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "이케아",
+      "무인양품",
+      "다이소"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "이케아",
+      "한샘",
+      "리빙숲"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "다이소",
+      "이케아",
+      "무인양품"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "아이리스",
+      "이케아",
+      "무인양품"
+     ]
     }
    ]
   },
@@ -1511,6 +3602,83 @@
      "name": "코멧 슬림서랍장",
      "mentions": 2
     }
+   ],
+   "more": [
+    {
+     "name": "코멧 이동식 틈새선반",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "청년리빙 슬림 틈새 선반 이동식 트롤리 4단",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "코멧 슬림서랍장",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "이동식 슬림 틈새 선반 3단",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "아이리스 코리아 200 UB 2단",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "코멧 이동식 틈새선반",
+    "퍼니브라운",
+    "이동식 슬림 틈새 선반 3단",
+    "다하미가구 돌로미티 슬라이딩 틈새 수납장",
+    "티어 스몰 틈새수납장 400"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "창신리빙 슬림핏 13cm 5단",
+      "창신리빙 18cm 4단",
+      "퍼니브라운 슬라이딩형"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "코멧 슬림서랍장",
+      "청년리빙 슬림 틈새 선반 이동식 트롤리 4단",
+      "위시 슬라이딩 틈새 수납장 200"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "다하미가구 슬라이딩 틈새 수납장",
+      "트리니홈 슬라이딩 틈새수납장",
+      "피크 슬라이딩 틈새수납장"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "한샘 모로 3단 트롤리 화이트",
+      "도아르 낮은 이동식 세탁실 틈새 수납장 선반 트롤리",
+      "공간애 틈새수납장 슬림서랍장"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "아이리스 코리아 200 UB 2단",
+      "구공가게 철제 5단 수납장",
+      "동화속나무 4단 플라스틱 수납장"
+     ]
+    }
    ]
   },
   "home-storage-best-shelving-hanger": {
@@ -1530,6 +3698,90 @@
     {
      "name": "팬물산 이지라이프 경량랙",
      "mentions": 3
+    }
+   ],
+   "more": [
+    {
+     "name": "스피드랙",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "울트라랙",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "팬물산 이지라이프 경량랙",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "랙셈블",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "코멧 무볼트 철재 선반",
+     "mentions": 3,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "스피드랙",
+    "울트라랙",
+    "코멧 무볼트 철재 선반",
+    "팬물산 이지라이프 경량랙",
+    "MF매직하우스 듀라랙 철제선반"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "스피드랙 600×400×1500mm, 4단",
+      "팬물산 이지라이프 900×350×1500mm, 5단"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "영진랙/철제선반",
+      "도디스 중량랙",
+      "랙셈블"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "스피드랙",
+      "제이큐 고릴라랙 철제 선반",
+      "팬물산 이지라이프 경량랙"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "스피드랙",
+      "울트라랙 (ULTRARACK)",
+      "피피랙 (PP RACK)"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "스피드랙 철제선반 800x300x1800 5단 베란다 팬트리",
+      "베란다 선반 무볼트 조립식 철제 앵글 선반 영진랙 900x450x1800 5단 블랙",
+      "IKEA VESKEN 베스켄 선반유닛"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "블랙 슈퍼맨 대용량 앵글 선반",
+      "정춘에몰 무볼트 앵글 선반",
+      "깡지공간셀렉트 스테인리스 랙"
+     ]
     }
    ]
   },
@@ -1551,6 +3803,82 @@
      "name": "한평한뼘 무타공 코너형",
      "mentions": 3
     }
+   ],
+   "more": [
+    {
+     "name": "로렌드 초강력 흡착식 다크 그레이",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "캐디디자인 알테그리츠 STS304 일자형",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "한평한뼘 무타공 코너형",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "올지 무타공 SUS304 스테인리스 욕실선반",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "스파이더락 스마트 접착 스텐 선반",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "스파이더락 스마트 접착 스텐 선반",
+    "로렌드 초강력 흡착식 다크 그레이",
+    "올지 무타공 SUS304 스테인리스 욕실선반",
+    "한평한뼘 무타공 코너형",
+    "로렌드 초강력 흡착식 무타공 욕실선반"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "스파이더락 강력흡착 스텐 선반 250",
+      "무타공마켓 접착식 욕실선반",
+      "무타공마켓 접착식 코너형"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "캐디디자인 알테그리츠 STS304 일자형",
+      "로렌드 초강력 흡착식 다크 그레이",
+      "NUNUHANA 접착식 일자형 선반"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "올지 SUS304 스텐선반",
+      "리치덕",
+      "메이썬"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "올지 무타공 SUS304 스테인리스 욕실선반",
+      "무타공일상 간편설치 무타공 욕실 선반 30cm"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "헴마픽스 스텐304",
+      "무타공마켓 코너형/일자형 접착식 선반",
+      "퓨어셀 올스텐 선반"
+     ]
+    }
    ]
   },
   "home-storage-best-living-box": {
@@ -1570,6 +3898,90 @@
     {
      "name": "코멕스",
      "mentions": 9
+    }
+   ],
+   "more": [
+    {
+     "name": "아이리스",
+     "mentions": 14,
+     "ai": 6
+    },
+    {
+     "name": "창신리빙",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "코멕스",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "코멧 홈",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "한샘",
+     "mentions": 5,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "아이리스",
+    "코멕스",
+    "창신리빙",
+    "코멧 홈",
+    "무인양품"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "창신리빙",
+      "라이피스트"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "창신리빙",
+      "코멕스",
+      "아이리스"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "아이리스",
+      "코멧",
+      "가쯔"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "코멕스 (COMEX)",
+      "창신리빙",
+      "아이리스"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "아이리스",
+      "창신리빙",
+      "코멧"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "한샘",
+      "코멕스",
+      "올리빙"
+     ]
     }
    ]
   },
@@ -1591,6 +4003,91 @@
      "name": "지누스 그린티 메모리폼 매트리스",
      "mentions": 4
     }
+   ],
+   "more": [
+    {
+     "name": "씰리 (Sealy)",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "Qicco 무음 포켓스프링 바닥 매트리스",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "지누스 그린티 메모리폼 매트리스",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "Tempur-Pedic",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "KURUA 독립스프링",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "씰리 (Sealy)",
+    "Qicco 무음 포켓스프링 바닥 매트리스",
+    "지누스 그린티 메모리폼 매트리스",
+    "지누스 그린티 에어 하이브리드",
+    "지누스"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "그린티 플러스 하이브리드",
+      "한샘 노뜨 라텍스탑",
+      "베스트슬립 M2"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "베개나라",
+      "리빙스톤",
+      "베스트슬립"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "KURUA 간편 설치 25cm 매트리스",
+      "KURUA 독립스프링 20cm",
+      "KURUA 프리미엄 20cm"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "지누스 (Zinus) 베이직/그린티 메모리폼",
+      "퀵슬립 Q4",
+      "퀵슬립 (Quicksleep) V3"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "지누스 (Zinus) 베이직/그린티 메모리폼",
+      "이케아 포켓스프링 라인",
+      "VESTERÖY"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "엘라비아 척추케어 뉴C3",
+      "이편한침대 꿀잠 롤팩 매트리스",
+      "리보아 호텔식 독립 스프링 매트리스"
+     ]
+    }
    ]
   },
   "home-mattresses-best-topper": {
@@ -1610,6 +4107,91 @@
     {
      "name": "누잠 더블업 토퍼",
      "mentions": 6
+    }
+   ],
+   "more": [
+    {
+     "name": "몽제 딥슬립 토퍼",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "OYEAH 토퍼",
+     "mentions": 4,
+     "ai": 1
+    },
+    {
+     "name": "누잠 더블업 토퍼",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "삼분의일 바닥 토퍼",
+     "mentions": 5,
+     "ai": 2
+    },
+    {
+     "name": "리보아 메모리폼 토퍼 7cm",
+     "mentions": 4,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "몽제 딥슬립 토퍼",
+    "OYEAH 토퍼",
+    "삼분의일 바닥 토퍼",
+    "누잠 더블업 토퍼",
+    "지누스 그린티 메모리폼 토퍼 10cm"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "슬로우베드 올라운드 밸런스 5cm",
+      "슬로우베드 더 뉴 맥시멈 메모리폼 토퍼 매트리스",
+      "퀵슬립 V4 폴더블 양면 매트리스"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "몽제 딥슬립 토퍼",
+      "잠스쿨 3단 토퍼",
+      "프로젝트 슬립 토퍼"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "OYEAH 토퍼",
+      "리보아 사계절 요매트 10cm",
+      "리보아 메모리폼 토퍼 7cm"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "누잠 스프링 토퍼",
+      "누잠 토퍼 (오리지널)",
+      "삼분의일 침대 토퍼"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "럭스나인",
+      "프로젝트슬립",
+      "에스슬립"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "슬로우베드 더 뉴 맥시멈 메모리폼 토퍼 매트리스",
+      "스너그홈 천연 라텍스 토퍼",
+      "더릭스홈 7존 토퍼"
+     ]
     }
    ]
   },
@@ -1631,6 +4213,91 @@
      "name": "Sidiz T50",
      "mentions": 9
     }
+   ],
+   "more": [
+    {
+     "name": "허먼밀러 에어론",
+     "mentions": 15,
+     "ai": 4
+    },
+    {
+     "name": "Sidiz T80",
+     "mentions": 10,
+     "ai": 4
+    },
+    {
+     "name": "Sidiz T50",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "시디즈 T50 2세대",
+     "mentions": 4,
+     "ai": 1
+    },
+    {
+     "name": "시디즈 T20 탭플러스",
+     "mentions": 5,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "허먼밀러 에어론",
+    "시디즈 T50 2세대",
+    "Sidiz T50",
+    "Sidiz T80",
+    "시디즈 T20 탭플러스"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "시디즈 T50 2세대",
+      "에르고휴먼 i2",
+      "허먼밀러 에어론"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "Sidiz T50",
+      "Sidiz T80",
+      "클라우드백 마이사이즈체어 M900MQ"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "허먼밀러 에어론",
+      "Sidiz T50",
+      "Sidiz T80"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "허먼밀러 에어론",
+      "Herman Miller Embody",
+      "Steelcase Gesture"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "시디즈 T50 Air",
+      "듀오백 브라보 200M",
+      "Sidiz T80"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "일해라의자 풀메쉬",
+      "노바디체어 K-55",
+      "듀오백 DX3-C"
+     ]
+    }
    ]
   },
   "height-adjustable-desks": {
@@ -1650,6 +4317,85 @@
     {
      "name": "핏쳐",
      "mentions": 3
+    }
+   ],
+   "more": [
+    {
+     "name": "데스커",
+     "mentions": 5,
+     "ai": 5
+    },
+    {
+     "name": "루나랩",
+     "mentions": 5,
+     "ai": 5
+    },
+    {
+     "name": "핏쳐",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "카멜마운트",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "롱코",
+     "mentions": 3,
+     "ai": 3
+    }
+   ],
+   "before": [],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "데스커",
+      "이케아",
+      "에렉투스"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "핏쳐",
+      "카멜마운트",
+      "데스커"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "데스커",
+      "루나랩",
+      "제닉스"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "데스커",
+      "루나랩",
+      "FlexiSpot"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "데스커",
+      "루나랩",
+      "리바트"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "롱코",
+      "루나랩",
+      "에이픽스"
+     ]
     }
    ]
   },
@@ -1671,6 +4417,77 @@
      "name": "일룸",
      "mentions": 3
     }
+   ],
+   "more": [
+    {
+     "name": "한샘",
+     "mentions": 5,
+     "ai": 5
+    },
+    {
+     "name": "리바트",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "일룸",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "삼익가구",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "얼라이브즈",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "한샘",
+      "리바트",
+      "모뜨"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "한샘",
+      "장인가구",
+      "리바트"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "한샘",
+      "삼익가구",
+      "리바트"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "일룸",
+      "한샘",
+      "웰리스가구"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "동서가구",
+      "한샘",
+      "일룸"
+     ]
+    }
    ]
   },
   "home-furniture-best-dining-table": {
@@ -1690,6 +4507,91 @@
     {
      "name": "이케아",
      "mentions": 7
+    }
+   ],
+   "more": [
+    {
+     "name": "한샘",
+     "mentions": 14,
+     "ai": 6
+    },
+    {
+     "name": "리바트",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "이케아",
+     "mentions": 7,
+     "ai": 3
+    },
+    {
+     "name": "일룸",
+     "mentions": 6,
+     "ai": 4
+    },
+    {
+     "name": "보니애가구",
+     "mentions": 6,
+     "ai": 5
+    }
+   ],
+   "before": [
+    "한샘",
+    "리바트",
+    "이케아",
+    "보니애가구",
+    "일룸"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "일룸",
+      "리바트",
+      "아르보"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "리바트",
+      "한샘",
+      "보니애가구"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "리바트",
+      "이케아",
+      "삼익가구"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "플랫포인트",
+      "몽키우드",
+      "피아바"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "한샘",
+      "리바트",
+      "BoConcept"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "앤틀러스 (가구 브랜드)",
+      "세렌",
+      "라움에스알"
+     ]
     }
    ]
   },
@@ -1711,6 +4613,85 @@
      "name": "동서가구",
      "mentions": 2
     }
+   ],
+   "more": [
+    {
+     "name": "리바트",
+     "mentions": 4,
+     "ai": 4
+    },
+    {
+     "name": "한샘",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "동서가구",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "로포텐",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "까사미아",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "일룸",
+      "한샘",
+      "리바트"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "로포텐",
+      "페데스탈",
+      "동서가구"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "보니애가구",
+      "동서가구",
+      "삼익가구"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "까사미아",
+      "한샘",
+      "리바트"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "오트 (거실장 라인)",
+      "모노디",
+      "굳닷컴"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "리빙인도무스",
+      "리바트",
+      "로포텐"
+     ]
+    }
    ]
   },
   "ecommerce-shopping-best-general-6": {
@@ -1730,6 +4711,91 @@
     {
      "name": "29CM",
      "mentions": 12
+    }
+   ],
+   "more": [
+    {
+     "name": "오늘의집",
+     "mentions": 18,
+     "ai": 6
+    },
+    {
+     "name": "한샘몰",
+     "mentions": 13,
+     "ai": 5
+    },
+    {
+     "name": "29CM",
+     "mentions": 12,
+     "ai": 5
+    },
+    {
+     "name": "이케아",
+     "mentions": 10,
+     "ai": 4
+    },
+    {
+     "name": "리바트",
+     "mentions": 5,
+     "ai": 3
+    }
+   ],
+   "before": [
+    "오늘의집",
+    "한샘몰",
+    "29CM",
+    "이케아",
+    "리바트"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "오늘의집",
+      "이케아",
+      "한샘몰"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "리바트",
+      "오늘의집",
+      "HPIX"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "오늘의집",
+      "한샘몰",
+      "문고리닷컴"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "오늘의집",
+      "이케아",
+      "29CM"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "오늘의집",
+      "집꾸미기",
+      "이케아"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "오늘의집",
+      "집꾸미기",
+      "아르템"
+     ]
     }
    ]
   },
@@ -1751,6 +4817,91 @@
      "name": "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)",
      "mentions": 10
     }
+   ],
+   "more": [
+    {
+     "name": "삼성 인버터 6평형 (AR06D1150HZ)",
+     "mentions": 15,
+     "ai": 5
+    },
+    {
+     "name": "캐리어 인버터 벽걸이",
+     "mentions": 7,
+     "ai": 3
+    },
+    {
+     "name": "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)",
+     "mentions": 10,
+     "ai": 4
+    },
+    {
+     "name": "캐리어 DARB-0061GAWSD",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "캐리어 (Carrier) 인버터 6평형",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "삼성 인버터 6평형 (AR06D1150HZ)",
+    "캐리어 인버터 벽걸이",
+    "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)",
+    "캐리어 DARB-0061GAWSD",
+    "LG 휘센 SQ06FJ1WFS"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "캐리어 OARB-0061GAWSD",
+      "삼성 인버터 6평형 (AR06D1150HZ)",
+      "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "LG 휘센 SQ06FJ1WFS",
+      "삼성 인버터 6평형 (AR06D1150HZ)",
+      "LG 휘센 6평형 (SQ06FA1WDS)"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "캐리어 인버터 벽걸이",
+      "삼성 인버터 6평형 (AR06D1150HZ)",
+      "윈세이 위니아 인버터 8평형"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "캐리어 벽걸이 에어컨 DARB 시리즈",
+      "캐리어 벽걸이 에어컨 KARB 시리즈",
+      "LG전자 휘센 기본형 (SQ06 시리즈)"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "LG 휘센 6평형 (SQ06FA1WDS)",
+      "삼성 인버터 6평형 (AR06D1150HZ)",
+      "캐리어 인버터 벽걸이"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "캐리어 DARB-0062FAWSD",
+      "삼성 인버터 6평형 (AR06D1150HZ)",
+      "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)"
+     ]
+    }
    ]
   },
   "home-air-best-portable": {
@@ -1770,6 +4921,91 @@
     {
      "name": "Samsung Electronics",
      "mentions": 11
+    }
+   ],
+   "more": [
+    {
+     "name": "파세코",
+     "mentions": 14,
+     "ai": 5
+    },
+    {
+     "name": "LG전자",
+     "mentions": 13,
+     "ai": 6
+    },
+    {
+     "name": "Samsung Electronics",
+     "mentions": 11,
+     "ai": 4
+    },
+    {
+     "name": "위닉스",
+     "mentions": 14,
+     "ai": 6
+    },
+    {
+     "name": "캐리어",
+     "mentions": 11,
+     "ai": 5
+    }
+   ],
+   "before": [
+    "파세코",
+    "Samsung Electronics",
+    "위닉스",
+    "LG전자",
+    "캐리어"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "LG전자",
+      "파세코",
+      "쿠쿠"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "파세코",
+      "Samsung Electronics",
+      "LG전자"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "위닉스",
+      "파세코",
+      "LG전자"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "Samsung Electronics",
+      "SmartThings",
+      "LG전자"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "Samsung Electronics",
+      "LG전자",
+      "파세코"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "Samsung Electronics",
+      "캐리어",
+      "위닉스"
+     ]
     }
    ]
   },
@@ -1791,6 +5027,90 @@
      "name": "SK매직 초소형 플러스 직수 정수기",
      "mentions": 4
     }
+   ],
+   "more": [
+    {
+     "name": "쿠쿠 인스퓨어 MINI100 정수기",
+     "mentions": 8,
+     "ai": 5
+    },
+    {
+     "name": "코웨이 아이콘 얼음정수기 미니",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "SK매직 초소형 플러스 직수 정수기",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "SK매직 초소형 플러스",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "코웨이 아이콘 2 정수기",
+     "mentions": 3,
+     "ai": 3
+    }
+   ],
+   "before": [
+    "쿠쿠 인스퓨어 MINI100 정수기",
+    "SK매직 초소형 플러스 직수 정수기",
+    "코웨이 아이콘 얼음정수기 미니",
+    "리비온 초슬림 냉온정수기",
+    "CHP-7220N"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "쿠쿠 인스퓨어 MINI100 정수기",
+      "SK매직 초소형 플러스"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "쿠쿠 인스퓨어 MINI100 정수기",
+      "SK매직 초소형 플러스",
+      "코웨이 아이콘 얼음정수기 미니"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "쿠쿠 인스퓨어 MINI100 정수기",
+      "SK매직 초소형 플러스",
+      "SK매직 MEGA ICE mini"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "코웨이 아이콘 정수기 3",
+      "코웨이 아이콘 2 정수기",
+      "쿠쿠 스팀 100℃ 끓인 물 정수기"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "쿠쿠 인스퓨어 MINI100 정수기",
+      "청호나이스 직수 냉온정수기 뉴 러블리트리",
+      "코웨이 아이콘 미니 (CHPI-7430N)"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "리비온 YP-Y3U 초슬림 냉온정수기 가정용 소형 1인가구 일시불",
+      "현대큐밍 더슬림마이핏 하프 HQPM11C",
+      "위닉스 TS-200S"
+     ]
+    }
    ]
   },
   "electronics-projectors-best-general": {
@@ -1810,6 +5130,91 @@
     {
      "name": "XGIMI MoGo 3 Pro",
      "mentions": 4
+    }
+   ],
+   "more": [
+    {
+     "name": "Samsung The Freestyle 2nd Gen",
+     "mentions": 10,
+     "ai": 5
+    },
+    {
+     "name": "XGIMI MoGo 4",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "XGIMI MoGo 3 Pro",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "LG 시네빔 큐브 2026년형",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "BenQ GV50",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "XGIMI MoGo 4",
+    "Samsung The Freestyle 2nd Gen",
+    "XGIMI MoGo 3 Pro",
+    "LG 시네빔 PF510QA",
+    "NICESUN (2026년형)"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "BenQ GV50",
+      "LG 시네빔 큐브 2026년형",
+      "Samsung The Freestyle 2nd Gen"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "Magcubic HY300 Pro",
+      "반쿄200",
+      "원보 T2 맥스 뉴"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "BIKASU 미니빔",
+      "NICESUN",
+      "AVUE Q7"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "뷰소닉 홈앤빔 LX60HD",
+      "Anker Nebula Capsule 3",
+      "짐베오 E18"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "Projector Mania PJM500F",
+      "Anker Nebula Capsule 3",
+      "LG Electronics CineBeam PF510QA"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "저스 미니빔",
+      "XGIMI Nova",
+      "저스 에어빔 빔프로젝터"
+     ]
     }
    ]
   },
@@ -1831,6 +5236,91 @@
      "name": "LG 휘센",
      "mentions": 12
     }
+   ],
+   "more": [
+    {
+     "name": "위닉스",
+     "mentions": 15,
+     "ai": 6
+    },
+    {
+     "name": "LG전자",
+     "mentions": 10,
+     "ai": 5
+    },
+    {
+     "name": "LG 휘센",
+     "mentions": 12,
+     "ai": 5
+    },
+    {
+     "name": "캐리어",
+     "mentions": 11,
+     "ai": 6
+    },
+    {
+     "name": "삼성",
+     "mentions": 8,
+     "ai": 4
+    }
+   ],
+   "before": [
+    "위닉스",
+    "LG전자",
+    "LG 휘센",
+    "캐리어",
+    "삼성"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "위닉스 뽀송 제습기 제품군",
+      "위닉스",
+      "삼성"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "LG전자",
+      "위닉스",
+      "Samsung Electronics"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "LG 휘센",
+      "위닉스 뽀송 제습기 제품군",
+      "삼성"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "LG 휘센",
+      "LG ThinQ",
+      "위닉스 뽀송 제습기 제품군"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "LG 휘센",
+      "위닉스 뽀송 제습기 제품군",
+      "Samsung Electronics"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "위닉스",
+      "캐리어",
+      "LG 휘센"
+     ]
+    }
    ]
   },
   "home-air-best-fan": {
@@ -1850,6 +5340,91 @@
     {
      "name": "아이리스 PCF-HD15N",
      "mentions": 3
+    }
+   ],
+   "more": [
+    {
+     "name": "신일전자 BLDC 에어 서큘레이터",
+     "mentions": 5,
+     "ai": 2
+    },
+    {
+     "name": "신일 SIF-GY804C",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "아이리스 PCF-HD15N",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "신일 air S11 (SIF-DH09WH)",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "보네이도 633DC",
+     "mentions": 4,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "신일전자 BLDC 에어 서큘레이터",
+    "신일 SIF-GY804C",
+    "신일 air S11 (SIF-DH09WH)",
+    "아이리스 PCF-HD15N",
+    "보네이도 633DC"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "신일 SIF-KR10AT",
+      "보네이도",
+      "신일 BLDC 모터 에어 서큘레이터 SIF-R09DBK"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "에디르 에어서큘레이터",
+      "신일전자 BLDC 에어 서큘레이터",
+      "휴고스 벽걸이 서큘레이터"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "아이리스 PCF-HD15N",
+      "대우 DEF-KC1030R",
+      "신일 air S8"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "신일전자 에어 서큘레이터 시리즈",
+      "신일전자 BLDC 에어 서큘레이터",
+      "듀플렉스 에어 서큘레이터"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "신일 air S11 (SIF-DH09WH)",
+      "홈플래닛 NDX2015RAH",
+      "신일 SIF-T99WH"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "LZEF-DC290 시리즈",
+      "신일 S11",
+      "듀플렉스 DPK-55CF"
+     ]
     }
    ]
   },
@@ -1871,6 +5446,91 @@
      "name": "스팀보이",
      "mentions": 15
     }
+   ],
+   "more": [
+    {
+     "name": "경동나비엔",
+     "mentions": 18,
+     "ai": 6
+    },
+    {
+     "name": "일월",
+     "mentions": 17,
+     "ai": 6
+    },
+    {
+     "name": "스팀보이",
+     "mentions": 15,
+     "ai": 5
+    },
+    {
+     "name": "한일의료기",
+     "mentions": 5,
+     "ai": 3
+    },
+    {
+     "name": "비나잇",
+     "mentions": 5,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "경동나비엔",
+    "일월",
+    "스팀보이",
+    "한일의료기",
+    "포레몽 온수매트 브랜드"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "경동나비엔",
+      "스팀보이",
+      "일월"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "경동나비엔",
+      "일월",
+      "비나잇"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "경동나비엔",
+      "일월",
+      "스팀보이"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "경동나비엔",
+      "스팀보이",
+      "Parklon"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "경동나비엔",
+      "스팀보이",
+      "일월"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "경동나비엔",
+      "포레몽 온수매트 브랜드",
+      "스팀보이"
+     ]
+    }
    ]
   },
   "home-vacuums-best-cordless-stick-2": {
@@ -1890,6 +5550,91 @@
     {
      "name": "드리미 X1 Slim",
      "mentions": 3
+    }
+   ],
+   "more": [
+    {
+     "name": "쿠쿠 파워클론 제트 슬림",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "LG전자 코드제로 A5",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "드리미 X1 Slim",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "미닉스 더슬림",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "삼성 제트 핏",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "LG전자 코드제로 A5",
+    "에어르 슬릭",
+    "드리미 X1 Slim",
+    "미닉스 더슬림",
+    "LG 코드제로 A9 air"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "쿠쿠 파워클론 제트 슬림",
+      "삼성 제트 핏",
+      "쿠쿠 파워클론 슬림 무선청소기"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "기펠 Z-Slim Blow",
+      "다이슨 마이크로 1.5kg",
+      "샤크(Shark) 에보파워 시스템 FIT+"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "신일 핸디",
+      "클래파 미니 핸디스틱 청소기",
+      "미지아 핸디 3세대"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "쿠쿠 파워클론 슬림 무선청소기",
+      "LG전자 코드제로 A5",
+      "샤크 에보파워시스템"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "LG 코드제로 A9 air",
+      "삼성 BESPOKE AI 제트 Lite",
+      "Electrolux 얼티밋홈 700 라이트 무선 청소기"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "홈마블 미니청소기",
+      "에어르 더 그램",
+      "일렉트로룩스 500 라이트"
+     ]
     }
    ]
   },
@@ -1911,6 +5656,90 @@
      "name": "재원전자 버디쿡 에어프라이어 3.9L",
      "mentions": 7
     }
+   ],
+   "more": [
+    {
+     "name": "홈플래닛 5L 에어프라이어",
+     "mentions": 7,
+     "ai": 4
+    },
+    {
+     "name": "OYEAH 저소음 에어프라이어 4.5L",
+     "mentions": 7,
+     "ai": 4
+    },
+    {
+     "name": "재원전자 버디쿡 에어프라이어 3.9L",
+     "mentions": 7,
+     "ai": 4
+    },
+    {
+     "name": "홈플래닛 AF-611",
+     "mentions": 5,
+     "ai": 3
+    },
+    {
+     "name": "홈플래닛 미니 에어프라이어",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "홈플래닛 5L 에어프라이어",
+    "재원전자 버디쿡 에어프라이어 3.9L",
+    "OYEAH 저소음 에어프라이어 4.5L",
+    "홈플래닛 미니 에어프라이어",
+    "홈플래닛 AF-611"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "재원전자 버디쿡 BD8002S",
+      "쿠쿠 CAF-N0310EW"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "재원전자 버디쿡 (에어프라이어)",
+      "홈플래닛 미니 에어프라이어",
+      "이놀 투명창 소형 미니 에어프라이어"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "홈플래닛 AF-201-1",
+      "대웅 에어프라이어 2L",
+      "홈플래닛 AF-611"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "홈플래닛 AF-611",
+      "홈플래닛 5L 에어프라이어",
+      "OYEAH 저소음 에어프라이어 4.5L"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "홈플래닛 5L 에어프라이어",
+      "루미닉 대용량 보이는 에어프라이어 5L",
+      "쉘퍼 비저블 에어프라이어"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "재원전자 대용량 실속형 바스켓 에어프라이어",
+      "매직쉐프 에어프라이어 MEA-B50DB",
+      "재리마켓 보이는 에어프라이어 5L 바스켓형"
+     ]
+    }
    ]
   },
   "home-appliances-small-best-rice-cooker": {
@@ -1930,6 +5759,83 @@
     {
      "name": "쿠쿠 CRP-DHP0610FD",
      "mentions": 4
+    }
+   ],
+   "more": [
+    {
+     "name": "쿠첸 브레인 듀얼프레셔 IH 6인용 CRH-TWS0610W",
+     "mentions": 6,
+     "ai": 4
+    },
+    {
+     "name": "쿠쿠(CUCKOO) 트윈프레셔 / 마스터셰프",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "쿠쿠 CRP-DHP0610FD",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "쿠쿠 6인용 IH전기압력밥솥 그레이스 화이트 CRP-DHPNL0615FGW",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "쿠쿠 트윈프레셔 마스터셰프 IH 전기압력밥솥 6인용",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "쿠첸 브레인 듀얼프레셔 IH 6인용 CRH-TWS0610W",
+    "쿠쿠(CUCKOO) 트윈프레셔 / 마스터셰프",
+    "쿠쿠 6인용 IH전기압력밥솥 그레이스 화이트 CRP-DHPNL0615FGW",
+    "쿠쿠 CRP-DHP0610FD",
+    "쿠쿠 IH 압력밥솥 가성비 라인 (CRP-DHP0610FD 등)"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "쿠첸 브레인 듀얼프레셔 IH 6인용 CRH-TWS0610W",
+      "쿠쿠 트윈프레셔 마스터셰프 IH 전기압력밥솥 6인용",
+      "쿠첸 123 듀얼프레셔 IH 6인용"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "쿠쿠 CRP-DHP0610FD",
+      "쿠첸 브레인 듀얼프레셔 IH 6인용 CRH-TWS0610W",
+      "쿠첸 121 IH 6인용"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "쿠첸 브레인 듀얼프레셔 IH",
+      "쿠첸 121 듀얼프레셔",
+      "쿠첸 123 듀얼프레셔"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "쿠쿠 CRP-DHP0610FD",
+      "쿠쿠전자 CRP-DHAS069FB",
+      "쿠쿠전자 트윈프레셔 마스터셰프 저당밥솥"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "쿠첸 브레인 풀스텐 6인용",
+      "쿠쿠 트윈프레셔 IH 6인용",
+      "쿠첸 티탄 컬렉션 X 듀얼프레셔 CRT-XPD1040TETS"
+     ]
     }
    ]
   },
@@ -1951,6 +5857,82 @@
      "name": "경동나비엔 ERI-4203AF",
      "mentions": 4
     }
+   ],
+   "more": [
+    {
+     "name": "삼성 NZ63DG403CFK",
+     "mentions": 5,
+     "ai": 4
+    },
+    {
+     "name": "LG전자 오브제컬렉션 BEI3HKHLE",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "경동나비엔 ERI-4203AF",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "BEI3QEBLOE",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "LG 디오스 BEF3ASMLE",
+     "mentions": 3,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "삼성 NZ63DG403CFK",
+    "삼성전자 비스포크 인덕션",
+    "LG 디오스 BEF3ASMLE",
+    "오엘라 슬림다이얼 인덕션",
+    "삼성전자 인덕션 더 플레이트 2구"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "LG전자 오브제컬렉션 BEI3HKHLE",
+      "삼성전자 NZ63B4026AK"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "신일 2구 프리스탠딩 (SHL-DB228BK)",
+      "신일 프리미엄 2구 인덕션 와이드 (SHL-D3500BK)",
+      "쿠첸 BLACK 3400 시리즈"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "LG 디오스 인덕션",
+      "LG전자 디오스 오브제컬렉션 인덕션",
+      "삼성 비스포크 AI 인덕션"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "삼성 비스포크 AI 인덕션 NZ63DB657CFH",
+      "LG전자 오브제컬렉션 BEF3ANHLE",
+      "LG 디오스 BEF3ASMLE"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "삼성 비스포크 인피니트 라인 인덕션",
+      "LG 오브제컬렉션 인덕션",
+      "키친아트 2구 프리스탠딩"
+     ]
+    }
    ]
   },
   "home-appliances-small-best-food-disposer": {
@@ -1970,6 +5952,91 @@
     {
      "name": "쿠쿠 에코웨일 큐브 2L",
      "mentions": 5
+    }
+   ],
+   "more": [
+    {
+     "name": "미닉스 더 플렌더 PRO",
+     "mentions": 17,
+     "ai": 6
+    },
+    {
+     "name": "미닉스 더플렌더 mini",
+     "mentions": 13,
+     "ai": 6
+    },
+    {
+     "name": "쿠쿠 에코웨일 큐브 2L",
+     "mentions": 5,
+     "ai": 3
+    },
+    {
+     "name": "루메나 더키친 FD20",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "코웨이 제로 분쇄형 WMG-2005",
+     "mentions": 4,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "미닉스 더 플렌더 PRO",
+    "미닉스 더플렌더 mini",
+    "쿠쿠 에코웨일 큐브 2L",
+    "아이닉 iFD01",
+    "루메나 더키친 FD20"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "코웨이 제로 분쇄형 WMG-2005",
+      "스마트카라 400 SE",
+      "코웨이 제로 미생물형"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "미닉스 더플렌더 mini",
+      "미닉스 더 플렌더 PRO",
+      "미닉스 더플렌더 MAX"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "미닉스 더플렌더 mini",
+      "미닉스 더 플렌더 PRO",
+      "REINA 4L (DWFP-2100)"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "쿠쿠 에코웨일 큐브 2L",
+      "휴렉 베로",
+      "미닉스 더플렌더 MAX"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "코웨이 제로 분쇄형 WMG-2005",
+      "미닉스 더 플렌더 PRO",
+      "쿠쿠 에코웨일 (CFD-ENL201DCGW)"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "바리미 GL-005LW",
+      "바리미 미생물 음식물 처리 처리기 미생물 음식물 처리기 가정용 1인 가구 GL-005LW",
+      "보국 가정용 음식물처리기"
+     ]
     }
    ]
   },
@@ -1991,6 +6058,90 @@
      "name": "LG전자 스타일러",
      "mentions": 5
     }
+   ],
+   "more": [
+    {
+     "name": "LG 스타일러",
+     "mentions": 9,
+     "ai": 5
+    },
+    {
+     "name": "삼성 에어드레서",
+     "mentions": 12,
+     "ai": 6
+    },
+    {
+     "name": "LG전자 스타일러",
+     "mentions": 5,
+     "ai": 5
+    },
+    {
+     "name": "삼성 비스포크 에어드레서",
+     "mentions": 3,
+     "ai": 3
+    },
+    {
+     "name": "삼성 비스포크 AI 에어드레서",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "LG 스타일러",
+    "삼성 에어드레서",
+    "삼성 비스포크 에어드레서",
+    "LG전자",
+    "코웨이"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "LG전자 스타일러",
+      "삼성 비스포크 AI 에어드레서"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "LG전자 스타일러",
+      "삼성 에어드레서",
+      "한일전기 에어 UV"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "LG전자 스타일러",
+      "삼성 에어드레서",
+      "다나와"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "LG전자 스타일러",
+      "LG 스타일러 오브제컬렉션",
+      "삼성 에어드레서"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "LG전자 스타일러",
+      "삼성 에어드레서",
+      "코웨이 의류청정기"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "LG 스타일러 오브제컬렉션",
+      "삼성 에어드레서",
+      "LG전자 오브제컬렉션 2026 스타일러 트루스팀 SC5MBR42S"
+     ]
+    }
    ]
   },
   "rental-transactional-general": {
@@ -2010,6 +6161,91 @@
     {
      "name": "SK매직",
      "mentions": 13
+    }
+   ],
+   "more": [
+    {
+     "name": "쿠쿠",
+     "mentions": 13,
+     "ai": 5
+    },
+    {
+     "name": "코웨이",
+     "mentions": 13,
+     "ai": 6
+    },
+    {
+     "name": "SK매직",
+     "mentions": 13,
+     "ai": 6
+    },
+    {
+     "name": "청호나이스",
+     "mentions": 10,
+     "ai": 4
+    },
+    {
+     "name": "LG전자",
+     "mentions": 10,
+     "ai": 6
+    }
+   ],
+   "before": [
+    "쿠쿠",
+    "SK매직",
+    "코웨이",
+    "LG전자",
+    "청호나이스"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "코웨이",
+      "쿠쿠",
+      "SK인텔릭스"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "코웨이",
+      "Cuckoo Electronics",
+      "청호나이스"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "하이얼",
+      "쿠쿠",
+      "SK매직"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "쿠쿠",
+      "SK매직",
+      "청호나이스"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "인스퓨어",
+      "Wells",
+      "위닉스"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "쿠쿠",
+      "코웨이",
+      "SK매직"
+     ]
     }
    ]
   },
@@ -2031,6 +6267,91 @@
      "name": "크린토피아",
      "mentions": 10
     }
+   ],
+   "more": [
+    {
+     "name": "워시엔조이",
+     "mentions": 16,
+     "ai": 6
+    },
+    {
+     "name": "크린토피아 코인워시",
+     "mentions": 10,
+     "ai": 6
+    },
+    {
+     "name": "크린토피아",
+     "mentions": 10,
+     "ai": 5
+    },
+    {
+     "name": "월드크리닝",
+     "mentions": 9,
+     "ai": 5
+    },
+    {
+     "name": "워시프렌즈",
+     "mentions": 6,
+     "ai": 5
+    }
+   ],
+   "before": [
+    "워시엔조이",
+    "크린토피아",
+    "크린토피아 코인워시",
+    "월드크리닝",
+    "워시엔조이 멤버스"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "크린토피아 코인워시",
+      "워시엔조이",
+      "AMPM워시큐"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "크린토피아 코인워시",
+      "워시엔조이",
+      "워시프렌즈"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "워시엔조이",
+      "크린토피아",
+      "세탁쇼"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "크린토피아",
+      "워시엔조이",
+      "코리아런드리"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "크린토피아 코인워시",
+      "워시엔조이",
+      "크린업24"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "크린토피아",
+      "워시엔조이",
+      "월드크리닝"
+     ]
+    }
    ]
   },
   "home-laundry-best-general-2": {
@@ -2050,6 +6371,80 @@
     {
      "name": "크린토피아",
      "mentions": 11
+    }
+   ],
+   "more": [
+    {
+     "name": "런드리고",
+     "mentions": 15,
+     "ai": 5
+    },
+    {
+     "name": "세탁특공대",
+     "mentions": 15,
+     "ai": 5
+    },
+    {
+     "name": "크린토피아",
+     "mentions": 11,
+     "ai": 5
+    },
+    {
+     "name": "월드크리닝 홈",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "크린에이드",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "런드리고",
+    "세탁특공대",
+    "크린토피아",
+    "월드크리닝 홈"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "런드리고",
+      "세탁특공대"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "세탁특공대",
+      "런드리고",
+      "크린토피아"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "런드리고",
+      "세탁특공대",
+      "크린토피아"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "런드리고",
+      "세탁특공대"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "세탁특공대",
+      "런드리고",
+      "크린토피아"
+     ]
     }
    ]
   },
@@ -2071,6 +6466,90 @@
      "name": "코멧 홈",
      "mentions": 4
     }
+   ],
+   "more": [
+    {
+     "name": "마틸라",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "보넬라 사계절 차렵이불 세트",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "코멧 홈",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "디오프 간절기 항균 알러지케어 먼지없는 차렵이불",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "바숨 사계절 차렵 이불세트",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "코멧 홈",
+    "보넬라 사계절 차렵이불 세트",
+    "마틸라",
+    "바숨 사계절 차렵 이불세트"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "스타일링홈 60수 고밀도 순면 차렵이불세트",
+      "한샘 사계절 먼지없는 차렵이불세트",
+      "마틸라 60수 아사 차렵이불 세트"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "모던하우스",
+      "마틸라",
+      "포그나미"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "디오프 간절기 항균 알러지케어 먼지없는 차렵이불",
+      "보넬라 사계절 차렵이불 세트",
+      "편리한공간 두꺼운 극세사 우유 양털 겨울이불"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "마틸라",
+      "마틸라 가드 알러지케어 차렵이불 세트",
+      "프렌치맨션"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "비오비코리아",
+      "무인양품",
+      "라뽐므 오폴레"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "바숨 사계절 차렵 이불세트",
+      "누비지오 극세사 차렵이불",
+      "아르지오 알러지케어 차렵 침구 이불세트"
+     ]
+    }
    ]
   },
   "home-bedding-best-pillow": {
@@ -2090,6 +6569,91 @@
     {
      "name": "슬립앤슬립",
      "mentions": 6
+    }
+   ],
+   "more": [
+    {
+     "name": "템퍼",
+     "mentions": 12,
+     "ai": 5
+    },
+    {
+     "name": "가누다",
+     "mentions": 9,
+     "ai": 5
+    },
+    {
+     "name": "슬립앤슬립",
+     "mentions": 6,
+     "ai": 5
+    },
+    {
+     "name": "돌레란",
+     "mentions": 2,
+     "ai": 2
+    },
+    {
+     "name": "리브맘",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "템퍼",
+    "가누다",
+    "슬립앤슬립",
+    "돌레란",
+    "삼분의일"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "템퍼",
+      "가누다",
+      "슬립앤슬립"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "템퍼",
+      "엣지홈",
+      "픽서 (베개 브랜드)"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "가누다",
+      "템퍼",
+      "씨가드"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "가누다",
+      "템퍼",
+      "닥터바르미"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "슬리퍼 (매트리스 브랜드)",
+      "템퍼",
+      "슬립앤슬립"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "템퍼코리아",
+      "누보레",
+      "예그리나 (베개 브랜드)"
+     ]
     }
    ]
   },
@@ -2111,6 +6675,81 @@
      "name": "FASEN 3중직 암막커튼",
      "mentions": 3
     }
+   ],
+   "more": [
+    {
+     "name": "코멧 홈 단열 아일렛 암막 커튼",
+     "mentions": 7,
+     "ai": 3
+    },
+    {
+     "name": "사라하우스 99.99% 빛차단 암막커튼",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "FASEN 3중직 암막커튼",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "라멜리 초강력 무타공 암막커튼",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "오늘의집",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "코멧 홈 단열 아일렛 암막 커튼",
+    "FASEN 3중직 암막커튼",
+    "라멜리 초강력 무타공 암막커튼",
+    "기브앤고 99.99% 빛차단 벨크로 암막커튼",
+    "사라하우스 99.99% 빛차단 암막커튼"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "이케아 마이굴(MAJGULL) 암막커튼",
+      "오늘의집"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "사라하우스 99.99% 빛차단 암막커튼",
+      "사라하우스 퍼펙트 99% 빛차단 암막커튼",
+      "코멧 홈 단열 아일렛 암막 커튼"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "코멧 홈 단열 아일렛 암막 커튼",
+      "홈포밍",
+      "리보아 (커튼 브랜드)"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "까르데코 100% 블랙아웃 암막 커튼",
+      "데코지오 100% 암막커튼"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
+      "히든 형상기억 암막커튼 거실 안방 서재 맞춤제작 방한 방풍 핀형 150x200",
+      "스타일링홈 100%암막커튼 방한 거실 안방 제로썬 커튼핀형 135X170 2장"
+     ]
+    }
    ]
   },
   "home-lighting-best-desk-lamp": {
@@ -2130,6 +6769,90 @@
     {
      "name": "홈플래닛 LED 안티 블루라이트 스탠드",
      "mentions": 4
+    }
+   ],
+   "more": [
+    {
+     "name": "레토 블루라이트 차단 LED 스탠드",
+     "mentions": 6,
+     "ai": 3
+    },
+    {
+     "name": "인비오 LIGHT DUO",
+     "mentions": 5,
+     "ai": 3
+    },
+    {
+     "name": "홈플래닛 LED 안티 블루라이트 스탠드",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "벤큐 MindDuo 2",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "키스미스 듀얼 LED 와이드",
+     "mentions": 4,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "홈플래닛 LED 안티 블루라이트 스탠드",
+    "레토 블루라이트 차단 LED 스탠드",
+    "반디 큐브 T500",
+    "인비오 LIGHT DUO",
+    "필립스 Sword"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "벤큐 MindDuo 2",
+      "인비오 LIGHT DUO"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "레토 블루라이트 차단 LED 스탠드",
+      "룩스베러 트랜스포머블 LED 데스크 스탠드",
+      "아이스터디 800mm 프로 와이드 듀얼헤드 LED 스탠드"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "플랜룩스 모티아이",
+      "필립스 데스크 라이트 갈릴레오",
+      "레토 블루라이트 차단 LED 스탠드"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "벤큐 WiT",
+      "삼성전자 생체리듬 데스크 램프",
+      "파파 와이드 스탠드 PA-800B"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "프리즘 브로드윙M LED 스탠드 LSP-9100",
+      "필립스 제스처 LED 스탠드",
+      "필립스 아이보리 LED 스탠드"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "레토 블루라이트 차단 LED 스탠드",
+      "인비오 LIGHT DUO",
+      "레토 LED 스탠드"
+     ]
     }
    ]
   },
@@ -2151,6 +6874,91 @@
      "name": "이케아 FADO 테이블램프",
      "mentions": 2
     }
+   ],
+   "more": [
+    {
+     "name": "YOPENCE 물결 무선 무드등",
+     "mentions": 5,
+     "ai": 2
+    },
+    {
+     "name": "루메나 무드등 SPACE S",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "이케아 FADO 테이블램프",
+     "mentions": 2,
+     "ai": 1
+    },
+    {
+     "name": "THE MOOD 시력보호 스탠드",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "이케아 STORSEGEL 스토르세겔",
+     "mentions": 2,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "YOPENCE 물결 무선 무드등",
+    "루메나 무드등 SPACE S",
+    "아오라 우주빔",
+    "THE MOOD 시력보호 스탠드",
+    "Anystar 실리콘 오리 무드등"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "이케아 FADO 테이블램프",
+      "이케아 SPETSBOJ 스펫스보이",
+      "이케아 STORSEGEL 스토르세겔"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "YOPENCE 물결 무선 무드등",
+      "브렐로 UMB-001",
+      "홈플래닛 토스트 LED 무드등"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "YOPENCE 물결 무선 무드등",
+      "선세이브 아늑한공간 3색변환 무드등",
+      "THE MOOD 시력보호 스탠드"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "이케아(IKEA) 단스탠드 라인",
+      "뢰프모나드",
+      "홈플래닛 충전식 + 리모컨 세트"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "루시아이 모노 머쉬룸 LED 조명",
+      "오르미 음성인식 무드등",
+      "마르티 넬리루체 침실 테이블 단스탠드"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "Hejhome Smart Mood Light",
+      "아이리버 우주",
+      "오아 이지탭 감성 무드등"
+     ]
+    }
    ]
   },
   "home-decor-brands-small-apartments": {
@@ -2170,6 +6978,90 @@
     {
      "name": "헤이",
      "mentions": 6
+    }
+   ],
+   "more": [
+    {
+     "name": "이케아",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "무인양품",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "헤이",
+     "mentions": 6,
+     "ai": 4
+    },
+    {
+     "name": "Ferm Living",
+     "mentions": 5,
+     "ai": 2
+    },
+    {
+     "name": "크로우캐년",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "이케아",
+    "무인양품",
+    "헤이",
+    "Ferm Living",
+    "소스트레네그레네"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "이케아",
+      "무인양품",
+      "오늘의집"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "렘노스 (LEMNOS)",
+      "이데아코 (ideaco)",
+      "펜코"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "크로우캐년",
+      "무인양품",
+      "아카이버 (Archiver)"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "헤이",
+      "오이오이 (OiOi)",
+      "Ferm Living"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "무인양품 코리아",
+      "자주",
+      "Chapter1"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "모던하우스몰",
+      "소소재간"
+     ]
     }
    ]
   },
@@ -2191,6 +7083,90 @@
      "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
      "mentions": 3
     }
+   ],
+   "more": [
+    {
+     "name": "탐사 수공구세트 취향의시작",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "켄도 86128N",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "스마토 TS41B 공구세트",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "토네 비트라쳇 세트 BRS20",
+     "mentions": 3,
+     "ai": 1
+    }
+   ],
+   "before": [
+    "탐사 수공구세트 취향의시작",
+    "켄도 86128N",
+    "벡스톤 가정용 다용도 공구세트 GX-01A",
+    "벡스톤 16종",
+    "스마토 TS41B 공구세트"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "프리폼 가정용 공구세트 22P",
+      "보쉬 15P 핸드툴 세트"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "켄도 86128N",
+      "탐사 수공구세트 취향의시작",
+      "이케아 공구 세트 가정용 15종"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "벡스톤 가정용 다용도 공구세트 GX-01A",
+      "탐사 수공구세트 취향의시작",
+      "툴스터치 욕실주방 수전용 2종 세트"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "탐사 무선 전동 드라이버 세트 (3.7V)",
+      "루이온 C타입 전동 드라이버 올인원 공구세트",
+      "루이빌 C타입 전동 드라이버 올인원 공구세트"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "럭키안전 툴쎈 공구세트 9P NO.85300",
+      "나리온 가정용 수공구 세트 18종 풀세트",
+      "홈어스 가정용 실속 공구세트 (12pcs)"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "브리사 가정용 공구 세트 수공구세트 16pcs",
+      "공구세트 가정용 수공구 전문가용 산업용 휴대용 툴세트 TS-S270",
+      "켄도 86128N"
+     ]
+    }
    ]
   },
   "home-bath-fixtures-best-general-3": {
@@ -2210,6 +7186,90 @@
     {
      "name": "3M 스탠다드 샤워필터",
      "mentions": 3
+    }
+   ],
+   "more": [
+    {
+     "name": "바디럽 퓨어썸 샤워기",
+     "mentions": 7,
+     "ai": 3
+    },
+    {
+     "name": "듀벨 와이즈",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "3M 스탠다드 샤워필터",
+     "mentions": 3,
+     "ai": 1
+    },
+    {
+     "name": "코멧 홈 파워수압 필터",
+     "mentions": 4,
+     "ai": 3
+    },
+    {
+     "name": "대림바스 디클린 / 수압상승 필터 샤워기",
+     "mentions": 4,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "코멧 홈 파워수압 필터",
+    "3M 스탠다드 샤워필터",
+    "듀벨 와이즈",
+    "바디럽 퓨어썸 샤워기",
+    "대림바스 디클린 / 수압상승 필터 샤워기"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "바디럽 퓨어썸 베이직 샤워기",
+      "3M 스탠다드 샤워필터"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "듀벨 수도애 고급형",
+      "클라리스트 3중 필터 샤워기",
+      "닥터피엘 아토 샤워기"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "대림바스 디클린 / 수압상승 필터 샤워기",
+      "바디럽 퓨어썸 샤워기",
+      "듀벨 와이즈"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "닥터피엘 특허 2중필터 샤워기",
+      "바디럽 퓨어썸 샤워기",
+      "아토젯"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "워터힐러 대용량 샤워기 필터 3세대 토탈케어 본품",
+      "듀벨 와이즈",
+      "아임필터 비타민 샤워필터"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "듀벨 와이즈",
+      "바디럽 퓨어썸 샤워기",
+      "닥터피엘 와이드"
+     ]
     }
    ]
   },
@@ -2231,6 +7291,82 @@
      "name": "홈스타 뿌리는 곰팡이 싹",
      "mentions": 9
     }
+   ],
+   "more": [
+    {
+     "name": "홈스타 곰팡이 싹",
+     "mentions": 12,
+     "ai": 6
+    },
+    {
+     "name": "유한락스 곰팡이제거제",
+     "mentions": 11,
+     "ai": 5
+    },
+    {
+     "name": "홈스타 뿌리는 곰팡이 싹",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "유한락스 멀티액션 곰팡이제거제",
+     "mentions": 4,
+     "ai": 2
+    },
+    {
+     "name": "스웰데이 곰팡이 제거제 젤타입",
+     "mentions": 2,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "유한락스 곰팡이제거제",
+    "홈스타 곰팡이 싹",
+    "홈스타 뿌리는 곰팡이 싹",
+    "아스토니쉬 곰팡이 클리너",
+    "유한락스 멀티액션 곰팡이제거제"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "홈스타 곰팡이 싹",
+      "유한락스 곰팡이제거제"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "유한락스 멀티액션 곰팡이제거제",
+      "스페시핏 초강력 곰팡이 제거제",
+      "홈스타 곰팡이 싹"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "유한락스 멀티액션 곰팡이제거제",
+      "홈스타 뿌리는 곰팡이 싹",
+      "아스토니쉬 뉴 곰팡이 전용 클리너"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "아스토니쉬 만능클리너제로",
+      "홈스타 뿌리는 곰팡이 싹",
+      "유한락스 곰팡이제거제"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "홈스타 곰팡이 싹",
+      "홈스타 뿌리는 곰팡이 싹",
+      "유한락스 곰팡이제거제"
+     ]
+    }
    ]
   },
   "food-instant-transactional-solo-meal": {
@@ -2250,6 +7386,90 @@
     {
      "name": "CJ 비비고 왕교자",
      "mentions": 5
+    }
+   ],
+   "more": [
+    {
+     "name": "햇반",
+     "mentions": 5,
+     "ai": 2
+    },
+    {
+     "name": "오뚜기밥",
+     "mentions": 6,
+     "ai": 2
+    },
+    {
+     "name": "CJ 비비고 왕교자",
+     "mentions": 5,
+     "ai": 4
+    },
+    {
+     "name": "오뚜기 컵밥 시리즈",
+     "mentions": 3,
+     "ai": 2
+    },
+    {
+     "name": "오뚜기 흰밥",
+     "mentions": 3,
+     "ai": 2
+    }
+   ],
+   "before": [
+    "햇반",
+    "CJ 비비고 왕교자",
+    "오뚜기밥",
+    "오뚜기 컵밥 시리즈",
+    "오프라이스 한촌 정통설렁탕"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "천일식품 햄야채 볶음밥",
+      "동원 군만두"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "햇반",
+      "오뚜기 흰밥",
+      "비비고 만두세트"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "오뚜기 컵밥 10종 세트",
+      "한촌 설렁탕",
+      "로켓프레시 경자국밥"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "햇반",
+      "오뚜기밥",
+      "오뚜기"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "CJ 비비고 왕교자",
+      "동원 자연산 진 고등어",
+      "비비고 사골곰탕"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "오뚜기 3분 카레",
+      "농심 너구리 (얼큰)",
+      "오뚜기밥"
+     ]
     }
    ]
   },
@@ -2271,6 +7491,91 @@
      "name": "1분요리 뚝딱이형",
      "mentions": 9
     }
+   ],
+   "more": [
+    {
+     "name": "자취요리신",
+     "mentions": 9,
+     "ai": 5
+    },
+    {
+     "name": "하루한끼",
+     "mentions": 10,
+     "ai": 5
+    },
+    {
+     "name": "1분요리 뚝딱이형",
+     "mentions": 9,
+     "ai": 4
+    },
+    {
+     "name": "백종원의 요리비책",
+     "mentions": 8,
+     "ai": 4
+    },
+    {
+     "name": "찬밥식당",
+     "mentions": 8,
+     "ai": 4
+    }
+   ],
+   "before": [
+    "자취요리신",
+    "하루한끼",
+    "1분요리 뚝딱이형",
+    "백종원의 요리비책",
+    "찬밥식당"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "자취요리신 simple cooking (유튜브 채널)",
+      "하루한끼",
+      "만개의레시피"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "자취요리신 simple cooking (유튜브 채널)",
+      "하루한끼",
+      "1분요리 뚝딱이형"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "백종원의 요리비책",
+      "이밥차 (유튜브 채널)",
+      "하루한끼"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "1분요리 뚝딱이형",
+      "자취요리신 simple cooking (유튜브 채널)",
+      "찬밥식당"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "자취요리신 simple cooking (유튜브 채널)",
+      "하루한끼 (One Meal a Day)",
+      "1분요리 뚝딱이형"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "티벳동생 (요리 유튜브 채널)",
+      "자요뱅_ 자취요리뱅뱅뱅",
+      "은수저 (유튜브 채널)"
+     ]
+    }
    ]
   },
   "food-best-general": {
@@ -2290,6 +7595,91 @@
     {
      "name": "SSG",
      "mentions": 10
+    }
+   ],
+   "more": [
+    {
+     "name": "컬리 (Kurly)",
+     "mentions": 11,
+     "ai": 5
+    },
+    {
+     "name": "오아시스",
+     "mentions": 14,
+     "ai": 6
+    },
+    {
+     "name": "SSG",
+     "mentions": 10,
+     "ai": 6
+    },
+    {
+     "name": "쿠팡 로켓프레시",
+     "mentions": 6,
+     "ai": 6
+    },
+    {
+     "name": "쿠팡",
+     "mentions": 6,
+     "ai": 6
+    }
+   ],
+   "before": [
+    "컬리 (Kurly)",
+    "오아시스",
+    "쿠팡",
+    "SSG",
+    "SSG닷컴 (쓱배송 새벽배송)"
+   ],
+   "seen": "2026년 53주차",
+   "by": [
+    {
+     "ai": "GPT-6 Luna",
+     "said": [
+      "쿠팡 로켓프레시",
+      "컬리 (Kurly)",
+      "SSG닷컴 (쓱배송 새벽배송)"
+     ]
+    },
+    {
+     "ai": "Naver AI Briefing",
+     "said": [
+      "컬리 (Kurly)",
+      "쿠팡 로켓프레시",
+      "SSG"
+     ]
+    },
+    {
+     "ai": "Claude Haiku 5.5",
+     "said": [
+      "마켓컬리 (샛별배송)",
+      "쿠팡 로켓프레시",
+      "SSG"
+     ]
+    },
+    {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "said": [
+      "쿠팡 로켓프레시",
+      "마켓컬리 (컬리 멤버스)",
+      "SSG"
+     ]
+    },
+    {
+     "ai": "Google AI Overviews",
+     "said": [
+      "마켓컬리 (샛별배송)",
+      "쿠팡 로켓프레시",
+      "SSG닷컴 (쓱배송 새벽배송)"
+     ]
+    },
+    {
+     "ai": "Naver AI Tab",
+     "said": [
+      "컬리 (Kurly)",
+      "오아시스",
+      "쿠팡 로켓프레시"
+     ]
     }
    ]
   }

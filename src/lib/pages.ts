@@ -1,12 +1,13 @@
 // 주소별 페이지에 쓰는 값. 빌드할 때 서버에서만 부른다. 숫자는 모두 저장된 결과에서 온다.
-import { FEW, items, pageSlugs, planner, region, rent, rules, week, type Choice, type ItemInfo } from './data.ts';
+import { FEW, items, living, pageSlugs, planner, region, rent, rules, sizes, week, type Choice, type ItemInfo } from './data.ts';
+import { askPath } from './living.ts';
 import type { ItemKey } from './furnish.ts';
 import { floorArea, homeOf, solveHome, zonesHome, type Home } from './home.ts';
 import type { Item, Rect } from './layout.ts';
 import { encode } from './share.ts';
 import type { Solved } from './solve.ts';
 import { basePick, extraOf, haveIn, itemsFor, startOf, withBuilt, withHave, type Pick } from './start.ts';
-import { josa, list } from './words.ts';
+import { isIt, josa, list, manwon, sizeText } from './words.ts';
 
 export const label = (id: string) => rules.items[id as ItemKey]?.label ?? id;
 export const total = week.fit.set.length;
@@ -82,6 +83,15 @@ export const regionIndex = planner.sidos.map(({ name: sido }) => {
   return { sido, id: list[0]?.slug.split('-')[0] ?? '', list, sum: week.rent.sidos.find((x) => x.name === sido)! };
 }).filter((s) => s.list.length);
 
+/** 지역 페이지에서 이어 볼 곳. near: 같은 시도, alike: 같은 월세로 구한 방 크기가 비슷한 곳 */
+export function nextOf(slug: string) {
+  const { monthly, median } = storyOf(slug).main!, { sido } = week.regions[slug];
+  const at = (s: string) => rowsOf(s).find((r) => r.monthly === monthly && r.count >= FEW);
+  const gap = (m: number) => Math.abs(m - median);
+  const alike = pageSlugs.flatMap((s) => { const r = s !== slug && at(s); return r ? [{ slug: s, name: week.regions[s].name, median: r.median, count: r.count }] : []; }).sort((a, b) => gap(a.median) - gap(b.median) || b.count - a.count).slice(0, 5);
+  return { sido, near: regionIndex.find((s) => s.sido === sido)!.list.filter((r) => r.slug !== slug), alike };
+}
+
 // 품목과 제품 ------------------------------------------------------------
 export type Product = { info: ItemInfo; index: number; choice: Choice; floor: number; need: number; tooSmall: number };
 const swapOf = (key: ItemKey, id: string) => week.fit.swaps.find((s) => s.item === key && s.id === id);
@@ -108,5 +118,30 @@ export function itemStory(key: ItemKey) {
 }
 export const checksOf = (key: ItemKey) => planner.checks.filter((c) => c.needs.includes(key));
 
+/** 이 제품을 놓고 월세마다 가운데 크기 방에 다 들어가는지. 첫 화면에 나오는 동네의 계약으로 본다 */
+export const fitByRent = (pick: Pick) => rowsOf(HOME).filter((r) => r.count >= FEW).map((r) => ({ ...r, view: still(floorOf(r.median), pick) }));
+
+/** 바닥에서 쓰는 넓이(㎡). use 살림이 깔고 앉는 자리, all 앞에 비울 자리까지 */
+export const groundOf = (p: Product) => { const { w, d, front } = p.choice.place!, m2 = (cm2: number) => Math.round(cm2 / 1000) / 10; return { use: m2(w * d), all: m2(w * (d + front)) }; };
+/** 1위 살림일 때와 견준 말 */
+export const changeOf = (p: Product) => { const now = productsOf(p.info.key)[0].tooSmall, n = p.tooSmall; return n < now ? `좁은 방이 ${now}건에서 ${n}건으로 ${now - n}건 줄어요` : n > now ? `좁은 방이 ${now}건에서 ${n}건으로 ${n - now}건 늘어요` : `좁은 방은 ${now}건으로 그대로예요`; };
+const seoul = `서울 월세 ${manwon(week.rent.budget.monthly)} 방 ${week.rent.count.toLocaleString('ko')}건`;
+/** 제품 페이지의 질문에 바로 답하는 두 문장 */
+export function productAnswer(p: Product) {
+  const { choice: c, info } = p, h = sizes.products.find((s) => s.item === info.key && s.id === c.id)?.h;
+  return `${josa(nameOf(p), '은/는')} 가로 ${c.w / 10}cm, 깊이 ${c.d / 10}cm${h ? `, 높이 ${h / 10}cm` : ''}예요. AI 추천 살림 ${totalOf(info.key)}개를 함께 놓으면 ${seoul} 중 ${p.tooSmall}건이 좁아요.`;
+}
+/** 옷장과 책상은 가구 브랜드를 물은 질문에서 왔다 */
+const askedAs = (i: ItemInfo) => (i.question.url === week.items.furniture.url ? '가구 브랜드' : i.label);
+/** 검색 결과에 보이는 짧은 설명 */
+export const productNote = (p: Product) => `${nameOf(p)}${nameOf(p).length > 30 ? '' : ` ${sizeText(p.choice.w, p.choice.d)}`}. 다른 AI 추천 살림과 함께 놓으면 ${seoul} 중 ${p.tooSmall}건이 좁아요.`;
+export const itemNote = (key: ItemKey) => { const { info } = productsOf(key)[0]; return `AI가 원룸 ${josa(askedAs(info), '으로/로')} 꼽은 1위는 ${isIt(info.choices[0].name)}. ${info.choices.length}위까지 ${info.label} 크기와 좁은 방의 수를 견줬어요.`; };
+/** 품목 페이지의 질문에 바로 답하는 두 문장 */
+export function itemAnswer(key: ItemKey) {
+  const { info } = productsOf(key)[0], { first } = itemStory(key), top = info.choices[0];
+  const brand = BRAND_ONLY.includes(key);
+  return `AI가 가장 먼저 꼽은 ${josa(askedAs(info), '은/는')} ${isIt(top.name)}. ${first.choice.rank === 1 ? (brand ? `이 브랜드 ${josa(info.label, '을/를')}` : '이 제품을') : `크기를 아는 ${first.choice.rank}위 제품을`} 놓으면 ${seoul} 중 ${first.tooSmall}건이 살림 ${totalOf(key)}개를 다 놓기에 좁아요.`;
+}
+
 /** 사이트맵과 빌드 점검에 쓰는 모든 주소 */
-export const paths = ['/', '/ready', '/how', '/region', ...pageSlugs.map((s) => `/region/${s}`), ...items.map((i) => `/item/${i.key}`), ...products.map(productPath)];
+export const paths = ['/', '/ready', '/how', '/region', ...pageSlugs.map((s) => `/region/${s}`), ...items.map((i) => `/item/${i.key}`), ...products.map(productPath), ...living.flatMap((s) => s.asks.map((a) => askPath(a.name)))];

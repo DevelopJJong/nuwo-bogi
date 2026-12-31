@@ -2,7 +2,7 @@
 const RATIO = 1.8, PAD = 12;
 const size = (m2: number) => { const h = Math.sqrt(m2 / RATIO) * 100; return { w: h * RATIO, h }; };
 
-export function MiniRoom({ area, most }: { area: number; most: number }) {
+export function MiniRoom({ area, most, say }: { area: number; most: number; say: string }) {
   const { w, h } = size(area);
-  return <svg viewBox={`${-PAD} ${-PAD} ${size(most).w + PAD * 2} ${h + PAD * 2}`} aria-hidden="true" className="mini-room"><rect width={w} height={h} /></svg>;
+  return <svg viewBox={`${-PAD} ${-PAD} ${size(most).w + PAD * 2} ${h + PAD * 2}`} role="img" aria-label={say} className="mini-room"><rect width={w} height={h} /></svg>;
 }

@@ -92,6 +92,8 @@ export const LIVING: Step[] = [
     { slug: 'food-best-general', name: '새벽배송 장보기' },
   ] },
 ];
+/** 질문마다 따로 여는 주소. 이름을 바꾸면 주소도 바뀐다 */
+export const askPath = (name: string) => `/ready/${name.replace(/\s+/g, '-')}`;
 export const LIVING_SLUGS = LIVING.flatMap((s) => s.asks.map((a) => a.slug));
 
 /** 이 방에서 먼저 볼 것. 못 놓은 살림이나 베란다처럼 이 방만의 까닭이 앞에 오고, 방 종류는 뒤에 온다. */

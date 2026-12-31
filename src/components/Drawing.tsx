@@ -142,8 +142,8 @@ function Person({ tall, cover }: { tall: number; cover?: boolean }) {
 export const Alone = ({ it }: { it: Item }) => <svg viewBox={`-2 -2 ${it.w + 4} ${it.d + 4}`} aria-hidden="true" className="drawing"><Shape it={it} /></svg>;
 
 /** 살림 하나와 그 앞에 비워 둘 자리. 바닥 위에 놓인 모습 */
-export const Footprint = ({ it }: { it: Item }) => (
-  <svg viewBox={`-3 -3 ${it.w + 6} ${it.d + it.front + 6}`} aria-hidden="true" className="drawing">
+export const Footprint = ({ it, say }: { it: Item; say: string }) => (
+  <svg viewBox={`-3 -3 ${it.w + 6} ${it.d + it.front + 6}`} role="img" aria-label={say} className="drawing">
     <rect width={it.w} height={it.d + it.front} className="pl-floor" />
     {it.front > 0 && <rect y={it.d} width={it.w} height={it.front} className="pl-zone" />}
     <Shape it={it} />
@@ -157,16 +157,17 @@ type Props = {
   air?: Aircon | null; // 벽에 단 에어컨
   wins?: Window[]; // 창을 낼 자리. 없으면 여기서 어림한다
   part?: Rect; // 집에서 이 부분만 크게 그린다
+  say?: string; // 그림을 글로 옮긴 것. 없으면 꾸밈으로 본다
 };
 export const Drawing = (p: Props) => <Plan {...p} id={useId()} />; // 한 화면에 그림이 여럿이라 이름이 겹치지 않게 한다
-export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, air, wins, doors: ajar }: Props & { id: string }) {
+export function Plan({ home, placed, items, zones, bad, blocked, lie, part, id, air, wins, doors: ajar, say }: Props & { id: string }) {
   const floor = `floor${id}`, hatch = `hatch${id}`, plank = `plank${id}`, wood = { fill: `url(#${plank})` };
   const { spaces, wet, counter, doors } = home, see = part ?? { x: 0, y: 0, w: home.w, h: home.h };
   const bed = placed.find((p) => p.id === 'bed'), bedItem = items.find((i) => i.id === 'bed');
   const box = hallOf(home), bath = wet.find((x) => x.id === 'bath');
   const entry = wet.find((x) => x.id === 'entry');
   return (
-    <svg viewBox={`${see.x - PAD} ${see.y - PAD} ${see.w + PAD * 2} ${see.h + PAD * 2}`} aria-hidden="true" className="drawing">
+    <svg viewBox={`${see.x - PAD} ${see.y - PAD} ${see.w + PAD * 2} ${see.h + PAD * 2}`} {...(say ? { role: 'img', 'aria-label': say } : { 'aria-hidden': true })} className="drawing">
       <defs>
         <clipPath id={floor}>{spaces.map((s) => <path key={s.id} d={outline(s.room)} transform={`translate(${s.x} ${s.y})`} />)}</clipPath>
         <pattern id={hatch} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" className="pl-hatch" /></pattern>

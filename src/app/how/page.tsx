@@ -2,18 +2,31 @@ import type { Metadata } from 'next';
 import { Area } from '@/components/Area.tsx';
 import { Crumbs } from '@/components/Crumbs.tsx';
 import { Footprint } from '@/components/Drawing.tsx';
+import { Ld } from '@/components/Ld.tsx';
 import { MiniRoom } from '@/components/MiniRoom.tsx';
+import { RankCite } from '@/components/RankCite.tsx';
 import { OpenHash } from '@/components/OpenHash.tsx';
 import { Still } from '@/components/Still.tsx';
 import { items, planner, rent, rules, sizes, slugs, week } from '@/lib/data.ts';
 import { base, floorOf, label, productsOf, still, total } from '@/lib/pages.ts';
+import { askedLd, datasetLd } from '@/lib/ld.ts';
+import { MAKER } from '@/lib/maker.ts';
 import { meta } from '@/lib/site.ts';
-import { josa, list, manwon, months, sizeText } from '@/lib/words.ts';
+import { areaText, bothArea, josa, list, manwon, months, sizeText } from '@/lib/words.ts';
+import { Day, Months, Week } from '@/components/When.tsx';
 
 const { fit } = week, B = rules.bathKitchenEntry_m2;
-export const metadata: Metadata = meta('/how', '방 크기와 살림 자리를 계산한 방법', `실거래가 계약에서 방 크기를 구하고, AI가 추천한 살림 ${total}개를 실제 치수로 놓는 기준을 모두 적었어요. 쓴 자료, 문 앞과 통로 기준값, 제품 크기 출처, 알아 둘 한계까지 볼 수 있어요.`, 'how');
+export const metadata: Metadata = meta('/how', '원룸 크기와 살림 자리를 계산한 방법', `실거래가 계약에서 방 크기를 구하고 AI 추천 살림 ${total}개를 놓는 기준이에요. 쓴 자료, 문 앞과 통로 기준값, 제품 크기 출처를 적었어요.`, 'how');
 
-const parts = [['data', '쓰는 자료'], ['room', '방 크기'], ['place', '살림 놓기'], ['height', '3D와 높이'], ['doors', '문 열어 보기'], ['narrow', '좁은 방 세기'], ['rank', 'AI 추천 순위'], ['sizes', '제품 크기'], ['limits', '알아 둘 점'], ['keep', '저장하는 것']];
+/** 자주 묻는 것. 화면과 구조화 데이터에 같은 글을 쓴다 */
+const faq = [
+  { q: '원룸에 AI 추천 살림을 다 놓으려면 얼마나 넓어야 하나요?', a: `침대, 냉장고, TV, 옷장, 책상, 소파 ${total}개를 다 놓으려면 전용면적 ${bothArea(fit.need)}은 되어야 해요. ${josa(label(fit.drop.item), '을/를')} 빼면 ${bothArea(fit.drop.need)}이면 돼요. 가장 잘 놓이는 방 모양일 때예요.` },
+  { q: '방 크기는 어디서 가져왔나요?', a: `국토교통부 실거래가의 ${months(rent.months)} 새 월세 계약에서 가져왔어요. 고른 지역, 보증금, 월세에 맞는 계약을 크기 순서로 세우고 가운데 값을 써요.` },
+  { q: 'AI 추천 1위면 좋은 제품인가요?', a: `그런 뜻은 아니에요. 여러 AI가 답변에서 자주, 앞쪽에 말했다는 뜻이에요. GenRank.com의 ${week.text} 답변으로 순서를 매겼어요.` },
+  { q: '자리를 못 찾았다고 나오면 정말 안 들어가나요?', a: '그렇지는 않아요. 여러 순서로 놓아 봤지만 모든 방법을 다 해 본 것은 아니에요. 직접 옮기거나 방 모양을 바꾸면 들어갈 수도 있어요.' },
+  { q: '순위는 언제 바뀌나요?', a: 'GenRank에 새 주가 나왔는지 매일 아침 확인하고, 나오면 순위와 좁은 방의 수를 다시 계산해요. 실패하면 지난주 결과를 그대로 보여 줘요.' },
+];
+const parts = [['asked', '자주 묻는 것'], ['data', '쓰는 자료'], ['room', '방 크기'], ['place', '살림 놓기'], ['height', '3D와 높이'], ['doors', '문 열어 보기'], ['narrow', '좁은 방 세기'], ['rank', 'AI 추천 순위'], ['sizes', '제품 크기'], ['limits', '알아 둘 점'], ['keep', '저장하는 것']];
 const asked = [...new Map([...items.map((i) => i.question), ...week.checks.map((c) => week.items[c.q]), week.items.town].map((q) => [q.url, q])).values()];
 const usesOf = (url: string) => list([...items.filter((i) => i.question.url === url).map((i) => i.label), ...(week.checks.some((c) => week.items[c.q].url === url) ? ['확인할 것'] : []), ...(week.items.town.url === url ? ['지역 페이지'] : [])]);
 
@@ -25,23 +38,30 @@ export default function How() {
     <main className="page flat">
       <OpenHash />
       <Crumbs to={[{ name: '계산 방법', path: '/how' }]} />
-      <div className="ask"><h1>방 크기와 살림 자리를 이렇게 계산했어요</h1></div>
+      <div className="ask"><h1>방 크기와 살림 자리를 이렇게 계산했어요</h1><p className="answer">실제 월세 계약의 가운데 크기 방에 AI가 추천한 살림을 제조사 치수로 놓아요. 겹치지 않고, 문이 열리고, 걸어갈 길이 남아야 들어간 것으로 봐요.</p></div>
+      <Ld data={askedLd(faq)} />
+      <Ld data={datasetLd({ path: '/how', name: 'AI 추천 살림을 다 놓기에 좁은 원룸의 수', say: `서울 월세 ${manwon(week.rent.budget.monthly)} 원룸 계약 ${week.rent.count.toLocaleString('ko')}건 중 ${fit.tooSmall}건은 AI 추천 살림 ${total}개를 다 놓기에 좁았어요.`, place: '대한민국', measured: ['원룸 전용면적의 가운데 값', `AI 추천 살림 ${total}개를 다 놓기에 좁은 방의 수`] })} />
       <div className="split read">
         <div className="main">
           <ol className="steps">
-            <li><div className="step-pic">{[16, 19, 22, 26, 31].map((a) => <MiniRoom key={a} area={a} most={31} />)}</div><p><b>계약에서 방 크기를 구해요.</b> 내 예산으로 실제 계약된 방들을 크기 순서로 세우고 가운데 것을 골라요.</p></li>
-            <li><div className="step-pic"><Footprint it={fridge} /></div><p><b>문 열 자리를 비워요.</b> 살림은 제조사가 적은 치수로 그리고, 문 앞과 걸어 다닐 길을 남겨요.</p></li>
-            <li><div className="step-pic"><Still view={room}>{null}</Still></div><p><b>다 들어가는지 놓아 봐요.</b> 여러 순서로 놓아 보고, 자리를 못 찾은 살림은 못 찾았다고 말해요.</p></li>
+            <li><div className="step-pic">{[16, 19, 22, 26, 31].map((a) => <MiniRoom key={a} area={a} most={31} say={`전용 ${areaText(a, 'py')} 방`} />)}</div><p><b>계약에서 방 크기를 구해요.</b> 내 예산으로 실제 계약된 방들을 크기 순서로 세우고 가운데 것을 골라요.</p></li>
+            <li><div className="step-pic"><Footprint it={fridge} say={`냉장고 폭 ${fridge.w}cm, 깊이 ${fridge.d}cm. 문을 열 자리로 앞에 ${fridge.front}cm를 비웠어요.`} /></div><p><b>문 열 자리를 비워요.</b> 살림은 제조사가 적은 치수로 그리고, 문 앞과 걸어 다닐 길을 남겨요.</p></li>
+            <li><div className="step-pic"><Still name="살림이 다 들어가는 방" view={room}>{null}</Still></div><p><b>다 들어가는지 놓아 봐요.</b> 여러 순서로 놓아 보고, 자리를 못 찾은 살림은 못 찾았다고 말해요.</p></li>
           </ol>
+
+          <section className="block asked" aria-labelledby="asked">
+            <h2 id="asked">자주 묻는 것</h2>
+            <dl>{faq.map((x) => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl>
+          </section>
 
           <details className="fold" id="data">
             <summary><h2>쓰는 자료</h2><span className="sub">GenRank.com, 국토교통부 실거래가, 제조사와 판매처</span></summary>
             <p>3가지를 이어요. AI가 무엇을 추천하는지는 GenRank.com, 그 돈으로 어떤 방을 구하는지는 국토교통부 실거래가, 제품이 얼마나 큰지는 제조사와 판매처에서 가져와요.</p>
             <ul className="rows">
-              {asked.map((q) => <li key={q.url}><p>“{q.text}”</p><p className="sub">{usesOf(q.url)}에 써요. 답변 {q.answers}개, <a href={q.url}>GenRank {week.text}</a></p></li>)}
+              {asked.map((q) => <li key={q.url}><p>“{q.text}”</p><p className="sub">{usesOf(q.url)}에 써요. 답변 {q.answers}개, <a href={q.url}>GenRank <Week t={week.text} /></a></p></li>)}
               <li><p>이사 업체, 전월세 앱, 행거, 에어컨처럼 자취를 준비하며 묻는 질문 {planner.livingCount}개</p><p className="sub"><a href="/ready">자취 준비</a>와 추천 칸에 써요. 질문마다 GenRank 링크가 있어요.</p></li>
               <li><p>지역별 부동산 중개업소, 청소, 맛집, 카페, 헬스장, 스터디카페 질문</p><p className="sub">GenRank가 재는 지역에만 보여 줘요. 시군구를 따로 재지 않는 곳은 부산 전체처럼 더 넓은 지역의 값을 쓰고 그렇게 적어요. 링크와 측정 주는 지역 페이지의 순위 옆에 있어요.</p></li>
-              <li><p>{months(rent.months)} 전국 {slugs.length}개 시군구 연립다세대와 오피스텔의 월세 계약</p><p className="sub">새 계약만 쓰고 재계약은 뺐어요. 출처 <a href="https://rt.molit.go.kr/">국토교통부 실거래가</a></p></li>
+              <li><p><Months ym={rent.months} /> 전국 {slugs.length}개 시군구 연립다세대와 오피스텔의 월세 계약</p><p className="sub">새 계약만 쓰고 재계약은 뺐어요. 출처 <a href="https://rt.molit.go.kr/">국토교통부 실거래가</a></p></li>
             </ul>
           </details>
 
@@ -87,7 +107,7 @@ export default function How() {
           <details className="fold" id="narrow">
             <summary><h2>좁은 방 세기</h2><span className="sub">살림 {total}개에 필요한 크기보다 작은 방을 세요</span></summary>
             <p>세탁기는 싱크대 아래에 있다고 보고 뺐어요. 나머지 품목마다 1위 살림 {total}개를 다 놓은 가장 작은 바닥은 <Area v={fit.floor} j="였어요" />. 여기에 <Area v={B} j="를" /> 더한 전용면적 <Area v={fit.need} />보다 작은 계약을 좁은 방으로 셌어요. 가장 잘 놓이는 방 모양을 기준으로 해서 적게 센 값이에요. 이보다 조금 넓은 방도 모양이 길쭉하면 다 못 놓을 수 있어요.</p>
-            <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건 중 {fit.tooSmall}건이 좁은 방이었어요. {label(fit.drop.item)} 하나를 빼면 <Area v={fit.drop.need} />만 있으면 돼서 {fit.drop.tooSmall}건으로 줄어요.</p>
+            <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건 중 {fit.tooSmall}건이 좁은 방이었어요. {label(fit.drop.item)} 하나를 빼면 <Area v={fit.drop.need} />만 있으면 돼서 {fit.drop.tooSmall}건으로 줄어요. <RankCite /></p>
             <p>화장실, 주방, 현관 몫을 다르게 보면 숫자도 달라져요.</p>
             <div className="scroll-x"><table className="rents">
               <thead><tr><th scope="col">어림한 몫</th><th scope="col">{total}개를 다 놓을 때</th><th scope="col">{josa(label(fit.drop.item), '을/를')} 뺄 때</th></tr></thead>
@@ -98,7 +118,7 @@ export default function How() {
 
           <details className="fold" id="rank">
             <summary><h2>AI 추천 순위</h2><span className="sub">AI 답변에 자주, 앞쪽에 나온 순서예요</span></summary>
-            <p>GenRank는 매주 여러 AI에 같은 질문을 하고 답변을 모아요. 답변에서 먼저 나온 이름일수록 높은 점수를 주고, AI마다 정해진 가중치를 곱해 최근 4주를 평균해요. 저희는 GenRank API로 받은 답변에 <a href="https://www.genrank.com/methodology?hl=ko">GenRank가 공개한 식</a>을 그대로 써서 순서를 매겼어요. 지금 보는 값은 {week.text}예요.</p>
+            <p>GenRank는 매주 여러 AI에 같은 질문을 하고 답변을 모아요. 답변에서 먼저 나온 이름일수록 높은 점수를 주고, AI마다 정해진 가중치를 곱해 최근 4주를 평균해요. 저희는 GenRank API로 받은 답변에 <a href="https://www.genrank.com/methodology?hl=ko">GenRank가 공개한 식</a>을 그대로 써서 순서를 매겼어요. 지금 보는 값은 <Week t={week.text} />예요.</p>
             <p>확인할 것은 답변에 그 이야기가 나온 횟수를 낱말로 찾아 센 거예요. 한 번도 안 나온 것은 넣지 않아요.</p>
             <p>순위는 AI가 자주, 앞쪽에 말한 정도예요. 제품이 좋다거나 가게가 믿을 만하다는 보증이 아니에요.</p>
           </details>
@@ -107,7 +127,7 @@ export default function How() {
             <summary><h2>제품 크기</h2><span className="sub">제조사와 판매처에서 확인한 치수예요</span></summary>
             <p>제조사나 판매처 페이지에서 가로와 깊이를 직접 확인했어요. 그림에는 소수점을 올려서 실제보다 작게 그리지 않아요.</p>
             <ul className="rows">
-              {sizes.products.filter((s, i, all) => all.findIndex((x) => x.item === s.item && (x.drawnAs ?? x.name) === (s.drawnAs ?? s.name)) === i).map((s) => <li key={s.item + s.id}><p>{label(s.item)}, {s.drawnAs ?? s.name}</p><p className="sub num"><a href={s.source}>{sizeText(s.w, s.d)}, {s.sourceBy}</a> {s.checked.replaceAll('-', '. ')} 확인</p></li>)}
+              {sizes.products.filter((s, i, all) => all.findIndex((x) => x.item === s.item && (x.drawnAs ?? x.name) === (s.drawnAs ?? s.name)) === i).map((s) => <li key={s.item + s.id}><p>{label(s.item)}, {s.drawnAs ?? s.name}</p><p className="sub num"><a href={s.source}>{sizeText(s.w, s.d)}, {s.sourceBy}</a> <Day d={s.checked} /> 확인</p></li>)}
             </ul>
             <h3>크기 확인 전</h3>
             <p className="sub">믿을 만한 크기를 찾지 못해 계산에서 뺐어요. {sizes.pending.map((p) => `${p.name}(${label(p.item)})`).join(', ')}.</p>
@@ -130,6 +150,7 @@ export default function How() {
             <summary><h2>저장하는 것</h2><span className="sub">고른 것은 이 기기에만 남아요</span></summary>
             <p>담아 둔 방, 체크한 것, 지난번에 고른 살림은 이 기기에만 저장해요. 보내기로 만든 주소에는 고른 조건이 # 뒤에 들어가고, # 뒤의 내용은 서버로 가지 않아요.</p>
           </details>
+          {MAKER.name && MAKER.contact && <section className="block maker" aria-labelledby="maker"><h2 id="maker">만든 사람과 연락할 곳</h2><p>{MAKER.name}, {MAKER.contact}</p></section>}
           <a className="dt-btn dt-btn--primary" href="/">내 방에 놓아 보기</a>
         </div>
         <nav className="toc" aria-label="이 페이지의 차례"><ul>{parts.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul></nav>

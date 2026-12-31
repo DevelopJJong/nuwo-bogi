@@ -8,6 +8,7 @@ import { Alone } from './Drawing.tsx';
 import { Icon } from './icons.tsx';
 import { nextId, THING_FIELDS } from './Fixtures.tsx';
 import { SizeFields } from './SizeFields.tsx';
+import { Week } from './When.tsx';
 
 const BRAND_ONLY = ['wardrobe', 'desk', 'sofa'];
 const about = (c: Choice) => c.onTop ? '책상 위에 올리는 제품이라 바닥 자리는 안 써요' : c.place ? `${sizeText(c.w, c.d)}${c.variant ? `, ${c.variant}` : ''}` : '크기 확인 전이라 아직 못 놓아요';
@@ -73,7 +74,7 @@ export function ItemList({ data, pick, left, where, onPick }: { data: PlannerDat
   return (
     <section className="block" aria-labelledby="items">
       <h2 id="items">{where}에 놓은 살림</h2>
-      <p className="lead">누르면 다른 제품이나 직접 잰 크기로 바꿀 수 있어요. GenRank {data.week} 순위예요.</p>
+      <p className="lead">누르면 다른 제품이나 직접 잰 크기로 바꿀 수 있어요. GenRank <Week t={data.week} /> 순위예요.</p>
       <ul className="items">{data.items.map((i) => <Row key={i.key} info={i} pick={pick} left={left.includes(i.key)} where={where} onPick={onPick} />)}</ul>
       <h3 id="extra">더 놓아 보기</h3>
       <p className="sub">흔한 크기로 놓아요. AI가 추천한 이름도 같이 보여 드려요.</p>
@@ -85,7 +86,7 @@ export function ItemList({ data, pick, left, where, onPick }: { data: PlannerDat
         <ul className="things">
           {added.map((e) => { const m = { h: e.place.h!, ...(pick.mine[e.key] ?? { w: e.place.w, d: e.place.d, front: e.place.front }) }; return (
             <li key={e.key}><b>{e.label}</b><SizeFields name={e.label} value={m} fields={THING_FIELDS} onChange={(v) => onPick({ ...pick, mine: { ...pick.mine, [e.key]: v } })} />
-              {e.ask && <p className="sub">AI가 추천한 {e.ask.brand ? '작은 집 가구 브랜드는' : '것은'} {e.ask.top.map((t) => `${t.name}(답변 ${e.ask!.answers}개 중 ${t.mentions}개)`).join(', ')}예요. <a href={e.ask.url}>GenRank {data.week}</a></p>}</li>); })}
+              {e.ask && <p className="sub">AI가 추천한 {e.ask.brand ? '작은 집 가구 브랜드는' : '것은'} {e.ask.top.map((t) => `${t.name}(답변 ${e.ask!.answers}개 중 ${t.mentions}개)`).join(', ')}예요. <a href={e.ask.url}>GenRank <Week t={data.week} /></a></p>}</li>); })}
           {pick.more.map((m) => (
             <li key={m.id}>
               <div className="thing"><b>{m.name}</b><button type="button" className="dt-btn dt-btn--ghost dt-btn--s" aria-label={`${m.name} 지우기`} onClick={() => onPick({ ...pick, more: pick.more.filter((x) => x.id !== m.id) })}>지우기</button></div>

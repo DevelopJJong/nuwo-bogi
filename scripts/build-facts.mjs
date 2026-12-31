@@ -42,10 +42,18 @@ const items = {};
 for (const [key, slug] of Object.entries(ITEM_QUESTIONS)) items[key] = summarize(rankWindow(await load(slug, week), models.national), 5);
 
 // 자취 준비에 쓰는 질문. 두 번 이상 나온 이름만 적고, 그런 이름이 없으면 질문을 뺀다. 아직 재지 않은 질문이 있어도 나머지는 만든다.
-const living = {};
+// more: 질문 페이지에 쓰는 5위까지. by: 가장 새로 잰 주에 AI마다 앞쪽에 말한 이름 셋. before: 지난주에 매긴 1~5위
+const living = {}, aiName = new Map(models.national.map((m) => [m.model_id, m.name])), often = (r) => r.list.filter((e) => e.mentions > 1);
 for (const slug of LIVING_SLUGS) {
-  const r = rankWindow(await load(slug, week), models.national), top = r.list.filter((e) => e.mentions > 1).slice(0, 3);
-  if (r.latest && top.length) living[slug] = { text: r.latest.question.text, url: page(slug), weeks: r.weeks, answers: r.answers, top: top.map((e) => ({ name: e.name, mentions: e.mentions })) };
+  const sets = await load(slug, week), r = rankWindow(sets, models.national), top = often(r).slice(0, 3);
+  const last = rankWindow(await load(slug, windowFrom(week)[1]), models.national);
+  if (r.latest && top.length) living[slug] = { text: r.latest.question.text, url: page(slug), weeks: r.weeks, answers: r.answers, top: top.map((e) => ({ name: e.name, mentions: e.mentions })),
+    more: often(r).slice(0, 5).map((e) => ({ name: e.name, mentions: e.mentions, ai: e.ai })), before: often(last).slice(0, 5).map((e) => e.name),
+    seen: weekText(windowFrom(week)[sets.indexOf(r.latest)]),
+    by: models.national.flatMap((m) => {
+      const a = r.latest.responses.find((x) => x.model_id === m.model_id && x.status === 'ok'), said = a?.entities.filter((e) => e.rank).sort((x, y) => x.rank - y.rank).map((e) => e.name);
+      return said?.length ? [{ ai: aiName.get(m.model_id), said: [...new Set(said)].slice(0, 3) }] : [];
+    }) };
 }
 
 // GenRank가 따로 재지 않는 시군구는 시도 전체 값을 같이 쓴다(g.wide에 그 이름이 있다).

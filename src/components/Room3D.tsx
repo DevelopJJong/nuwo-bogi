@@ -34,7 +34,7 @@ const askTilt = async (): Promise<Tilt> => {
 
 /** 놓은 집을 체험하는 3D 그림. 살림은 옮기지 않고 문만 여닫는다. 3D 부품은 이 화면을 열 때만 받는다. */
 export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
-  const canvas = useRef<HTMLCanvasElement>(null), scene = useRef<RoomScene | null>(null), tags = useRef(new Map<string, HTMLElement>()), box = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null), scene = useRef<RoomScene | null>(null), was = useRef<HTMLDivElement>(null), spot = useRef(''), tags = useRef(new Map<string, HTMLElement>()), box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'none'>('loading'), [again, setAgain] = useState(0);
   const [want, setWant] = useState<Stand>(first), hasBed = shown.placed.some((p) => p.id === 'bed'), stand = want === 'lie' && !hasBed ? 'out' : want;
   // 화면 가득 보기. 그럴 수 없는 브라우저(아이폰)에서는 단추를 보이지 않는다.
@@ -59,6 +59,7 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
     import('@/three/scene.ts').then(({ RoomScene }) => {
       if (gone) return;
       try {
+        spot.current = '';
         const s = scene.current = new RoomScene(el, { tap: (id) => door.current(id), tags: () => map });
         shot.current = () => s.shot();
         watch = new ResizeObserver(() => s.size(el.clientWidth, el.clientHeight)); watch.observe(el);
@@ -69,7 +70,30 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
   }, [again, shot]);
   useEffect(() => { if (state === 'ready') scene.current?.show(shown); });
   const { tall } = shown, { x, y, w, h } = shown.part;
-  useEffect(() => { if (state === 'ready') scene.current?.enter(stand); }, [state, stand, tall, x, y, w, h]);
+  // 밖과 안, 방과 방 사이를 옮길 때 카메라가 벽 바깥의 빈 곳을 지나지 않게 한다. 보던 모습을 덮어 두고 새 자리에 바로 선 다음 걷는다.
+  useEffect(() => {
+    const s = scene.current, el = canvas.current, to = stand === 'out' ? stand : `${stand} ${x} ${y} ${w} ${h}`;
+    if (state !== 'ready' || !s || !el) return;
+    if (!spot.current || spot.current === to || !el.dataset.ready || matchMedia('(prefers-reduced-motion: reduce)').matches) { spot.current = to; s.enter(stand); return; }
+    s.draw();
+    // 그린 바로 그 순간에 옮겨 담아야 그림이 남아 있다
+    const id = requestAnimationFrame((t) => {
+      const image = document.createElement('canvas'); image.width = el.width; image.height = el.height;
+      image.getContext('2d')?.drawImage(el, 0, 0); was.current?.replaceChildren(image);
+      delete el.dataset.ready; // 이 표시가 없으면 날아가지 않고 바로 선다
+      const inside = stand !== 'out' && spot.current !== 'out';
+      spot.current = to; s.enter(stand);
+      // 밖과 안을 오갈 때는 벽이 다 움직일 만큼 그린 뒤에 걷는다. 느린 기기에서는 그만큼 더 기다린다.
+      let last = t, drawn = 0;
+      const wait = (now: number) => {
+        drawn += Math.min(50, now - last); last = now;
+        if (drawn < (inside ? 60 : 350)) { requestAnimationFrame(wait); return; }
+        image.className = 'gone'; setTimeout(() => image.remove(), 260);
+      };
+      requestAnimationFrame(wait);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [state, stand, tall, x, y, w, h]);
 
   // 누워 있을 때 휴대폰을 움직이면 천장과 옆이 따라 보인다. 손으로 미는 것도 그대로 된다.
   const [tilt, setTilt] = useState<Tilt>('off'), [phone] = useState(() => typeof window !== 'undefined' && 'DeviceOrientationEvent' in window && matchMedia('(pointer: coarse)').matches);
@@ -95,6 +119,7 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
       {state !== 'none' && <p className="solid-how" role="status">{stand !== 'lie' || tilt === 'off' ? <>{LOOK[stand].how}<span className="by-keys"> 그림을 누른 뒤 방향키로도 {stand === 'walk' ? '걸을' : '둘러볼'} 수 있어요.</span></> : tilt === 'on' ? '휴대폰을 움직이는 쪽이 보여요. 손으로 밀어도 돼요.' : NO_TILT[tilt]}</p>}
       <div className="solid-view" role="group" aria-label={title}>
         <canvas key={again} ref={canvas} tabIndex={0} onKeyDown={press} role="img" aria-label={`${title}. ${shown.placed.map((p) => label(p.id)).join(', ')}`} />
+        <div ref={was} className="solid-was" aria-hidden="true" />
         {/* 그림에서 문을 누르지 못하는 키보드와 화면 낭독기용. 초점이 갔을 때만 보인다 */}
         {state === 'ready' && shown.placed.filter((p) => shown.openable.includes(p.id) && inPart(shown.part, p)).map((p) => {
           const open = !!shown.doors[p.id];

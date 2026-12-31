@@ -34,5 +34,6 @@ test('잴 것은 지금 놓은 살림의 크기로 만들고 남은 살림도 �
   assert.ok(got.some((x) => x.startsWith('천장 높이')));
   assert.ok(got.some((x) => x.includes(`폭 ${Math.ceil(fridge.w)}cm`)));
   for (const id of s.left) assert.ok(got.some((x) => x.startsWith(`${name(id)} 자리. 그림에서는 못 찾았어요`)), id);
+  for (const x of got) assert.match(x, /^[^.]+\. .+요\.$/, '항목마다 설명 한 줄이 있다');
   assert.ok(!got.join().includes('NaN') && !got.join().includes('undefined'));
 });

@@ -10,8 +10,10 @@ import type { Shot, Stand } from '@/three/scene.ts';
 import { Alone, Drawing, PAD } from './Drawing.tsx';
 import { Room3D } from './Room3D.tsx';
 import { Icon } from './icons.tsx';
+import { sayPlan } from '@/lib/words.ts';
 
 type Props = {
+  name: string; // 어떤 방인지. 그림 설명에 쓴다
   /** air: 벽에 단 에어컨 */
   home: Home; air: (Aircon & AirconSize) | null; wins: Window[]; placed: Placed[]; outside: string[]; items: Item[]; issues: Issue[]; zones: Record<string, Rect[]>;
   label: (id: string) => string; selected: string | null; lie: { tall: number; on: 'bed' } | { tall: number; on: Rect } | null;
@@ -36,7 +38,7 @@ function badRects(home: Home, placed: Placed[], issues: Issue[]): Rect[] {
   });
 }
 
-export function RoomPlan({ home, air, wins, tools, result, placed, outside, items, issues, zones, label, selected, lie, onSelect, onMove, onTurn, onRemove, onBring, busy, children, after, solid, onMode, doors, panel, opened, onPanel }: Props) {
+export function RoomPlan({ name, home, air, wins, tools, result, placed, outside, items, issues, zones, label, selected, lie, onSelect, onMove, onTurn, onRemove, onBring, busy, children, after, solid, onMode, doors, panel, opened, onPanel }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: string; px: number; py: number; x: number; y: number; scale: number } | null>(null);
   // 방 밖에서 들여온 살림으로 초점을 옮겨 키보드로 바로 움직일 수 있게 한다
@@ -101,7 +103,7 @@ export function RoomPlan({ home, air, wins, tools, result, placed, outside, item
     {solid ? <Room3D first={solid.first} air={air} wins={wins} home={home} part={part} placed={placed} items={items} bad={bad} lie={lie} doors={doors} openable={solid.openable} tall={solid.tall} ceiling={solid.ceiling} mattress={solid.mattress} sink={solid.sink} shot={solid.shot}
       label={label} title={many ? '집 3D 그림' : '방 3D 그림'} onDoor={solid.onDoor} />
     : <><p id="how-to-move" className="solid-how">살림을 눌러 옮겨 보고, 3D로 들어가 보세요.</p><div className="plan" ref={box} style={{ aspectRatio: `${W} / ${H}` }} role="group" aria-label={title}>
-      <Drawing home={home} air={air} wins={wins} part={part} placed={shown} items={items} zones={zones} lie={lie} bad={bad} doors={doors}
+      <Drawing home={home} air={air} wins={wins} part={part} placed={shown} items={items} zones={zones} lie={lie} bad={bad} doors={doors} say={sayPlan(name, shown.map((p) => label(p.id)), outside.map(label))}
         blocked={issues.filter((i) => i.kind === 'front' || i.kind === 'side').map((i) => i.ids[0])} />
       {!one && tagsOf(home, placed).map((t) => <span key={t.id} className={`tag tag-${t.id}`} style={{ left: pct(t.x + PAD, W), top: pct(t.y + PAD, H) }}>{t.name}</span>)}
       {shown.map((p) => (

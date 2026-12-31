@@ -1,5 +1,6 @@
 import { NAME, SITE } from '@/lib/site.ts';
 import { Icon } from './icons.tsx';
+import { Ld } from './Ld.tsx';
 
 /** 지금 보는 곳. 검색 결과에도 같은 길이 보이게 한다. */
 export function Crumbs({ to }: { to: { name: string; path: string }[] }) {
@@ -8,7 +9,7 @@ export function Crumbs({ to }: { to: { name: string; path: string }[] }) {
   return (
     <nav aria-label="지금 보는 곳" className="crumbs">
       <ol>{all.map((c, i) => <li key={c.path}>{i > 0 && <Icon name="right" size={16} />}{i < all.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replaceAll('<', '\\u003c') }} />
+      <Ld data={data} />
     </nav>
   );
 }

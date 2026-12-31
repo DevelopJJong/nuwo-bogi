@@ -7,7 +7,12 @@ import type { Item } from './layout.ts';
 import type { FixKind } from './start.ts';
 import { LIVING } from './living.ts';
 
-type Asked = { text: string; url: string; weeks: number; answers: number; top: { name: string; mentions: number }[] };
+type Asked = {
+  text: string; url: string; weeks: number; answers: number; top: { name: string; mentions: number }[];
+  /** 질문 페이지에만 쓴다. 5위까지, 지난주 1~5위, AI마다 앞쪽에 말한 이름과 그 답변을 잰 주 */
+  more: { name: string; mentions: number; ai: number }[]; before: string[]; by: { ai: string; said: string[] }[]; seen: string;
+};
+type Answer = { url: string; answers: number; top: Asked['top'] };
 type Pick = Question & { provisional: boolean; categoryUrl: string };
 type Week = {
   week: string; label: string; text: string; built: string; items: Record<string, Question>; living: Record<string, Asked>;
@@ -29,7 +34,9 @@ type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_
 type Rent = { months: string[]; deposits: number[]; rents: number[]; cells: Record<string, Record<string, Cell[]>>; lows: { deposit: number; cells: Record<string, (number | null)[]> } };
 
 const read = <T,>(...p: string[]) => JSON.parse(readFileSync(join(process.cwd(), 'data', ...p), 'utf8')) as T;
-export const week = read<Week>('weeks', readdirSync(join(process.cwd(), 'data', 'weeks')).filter((f) => f.endsWith('.json')).sort().at(-1)!);
+const files = readdirSync(join(process.cwd(), 'data', 'weeks')).filter((f) => f.endsWith('.json')).sort();
+export const week = read<Week>('weeks', files.at(-1)!);
+const before = files.length > 1 ? read<Week>('weeks', files.at(-2)!) : null;
 export const rules = read<Assumptions>('assumptions.json');
 export const sizes = read<Sizes>('sizes.json');
 export const rent = read<Rent>('rent.json');
@@ -48,9 +55,9 @@ export type RegionData = {
 };
 export type PlannerData = {
   /** 방에 따라 먼저 보여 줄 수 있는 질문만. 나머지는 /ready에 있다 */
-  living: Record<string, Omit<Asked, 'text' | 'weeks'>>; livingCount: number;
+  living: Record<string, Answer>; livingCount: number;
   week: string; items: ItemInfo[]; /** ask: 그 살림을 물은 AI 질문의 답. brand면 가구 브랜드만 추천한 질문이다 */
-  extras: { key: string; label: string; place: Item; ask: (Omit<Asked, 'text' | 'weeks'> & { brand: boolean }) | null }[]; aircon: { w: number; d: number; h: number };
+  extras: { key: string; label: string; place: Item; ask: (Answer & { brand: boolean }) | null }[]; aircon: { w: number; d: number; h: number };
   checks: { id: string; needs: string[]; title: string; about: string; answers: number; said: number; url: string }[];
   /** first: 시도를 바꿨을 때 처음 보여 줄 곳(계약이 가장 많은 곳) */
   sidos: { name: string; first: string }[]; regions: { slug: string; sido: string; gu: string; alias: string | null; name: string }[]; deposits: number[]; rents: number[]; months: string[]; bathKitchenEntry: number;
@@ -71,6 +78,15 @@ export const items: ItemInfo[] = ITEM_KEYS.map((key) => {
   }));
   return { key, label: rules.items[key].label, question: { text: q.text, url: q.url, answers: q.answers }, first: choices.findIndex((c) => c.place), choices };
 });
+
+/** 살림 질문마다 지난주와 견준 것. was: 1위가 바뀌었으면 지난주 1위, fresh: 지난주에는 5위 밖이던 이름 */
+export const moves = before && { week: before.text, list: [...new Set(Object.values(ITEMS))].flatMap((q) => {
+  const now = week.items[q], old = before.items[q]?.top.slice(0, 5), keys = ITEM_KEYS.filter((k) => ITEMS[k] === q);
+  if (!old?.length) return [];
+  const [first] = now.top, clean = (n: string) => n.replace(/\s*\([^)]*\)$/, '').replace(/\s*[·—]\s*/g, ' ');
+  return [{ key: q, label: keys.length > 1 ? '가구' : rules.items[keys[0]].label, url: now.url, first: clean(first.name), was: first.id === old[0].id ? null : clean(old[0].name),
+    fresh: now.top.slice(0, 5).filter((t) => t.id !== first.id && !old.some((o) => o.id === t.id)).map((t) => clean(t.name)) }];
+}) };
 
 const PICKS: Record<string, string> = {
   'services-realestate-agents': '부동산 중개업소', 'services-home-cleaning': '청소', 'places-dining': '맛집',
@@ -94,7 +110,7 @@ export function region(slug: string): RegionData {
 
 const plain = (name: string) => name.replace(/\s*[·—]\s*/g, ' ');
 /** 자취 준비 질문. 결과가 있는 것만 */
-export const living = LIVING.map((s) => ({ ...s, asks: s.asks.flatMap((a) => { const r = week.living[a.slug]; return r ? [{ slug: a.slug, name: a.name, now: !!a.now, ...r, top: r.top.map((t) => ({ ...t, name: plain(t.name) })) }] : []; }) })).filter((s) => s.asks.length);
+export const living = LIVING.map((s) => ({ ...s, asks: s.asks.flatMap((a) => { const r = week.living[a.slug]; return r ? [{ slug: a.slug, name: a.name, now: !!a.now, ...r, top: r.top.map((t) => ({ ...t, name: plain(t.name) })), more: r.more.map((t) => ({ ...t, name: plain(t.name) })), before: r.before.map(plain), by: r.by.map((b) => ({ ...b, said: b.said.map(plain) })) }] : []; }) })).filter((s) => s.asks.length);
 const asks = living.flatMap((s) => s.asks);
 
 // 더 놓아 보는 살림마다 맞는 질문. 딱 맞는 질문이 없으면 원룸 가구 브랜드 질문을 쓰고, 그것도 맞지 않으면 비운다

@@ -1,0 +1,42 @@
+// AI 검색이 읽는 안내문. 화면과 같은 저장 결과에서 만든다.
+import { items, moves, pageSlugs, planner, rent, week } from '@/lib/data.ts';
+import { answerOf, asks } from '@/lib/asks.ts';
+import { BUILT, href } from '@/lib/ld.ts';
+import { itemAnswer, narrow, total } from '@/lib/pages.ts';
+import { NAME } from '@/lib/site.ts';
+import { manwon, months } from '@/lib/words.ts';
+
+export const dynamic = 'force-static';
+export function GET() {
+  const top = narrow.list[0], link = (name: string, path: string, say: string) => `- [${name}](${href(path)}): ${say}`;
+  return new Response(`# ${NAME}
+
+> AI가 추천한 살림 한 벌을 내 보증금과 월세로 구할 방에 실제 크기로 놓고 누워 보는 웹 서비스예요. 첫 자취방을 구하는 사람이 살림을 결제하기 전에 써요.
+
+- 방 크기는 국토교통부 실거래가의 월세 계약에서 고른 조건에 맞는 계약의 가운데 전용면적이에요. 실제 도면이 아니에요.
+- 살림은 GenRank.com이 잰 AI 답변에서 자주, 앞쪽에 나온 제품이에요. 제품이 좋다는 보증이 아니에요.
+- 크기는 제조사나 판매처가 적은 치수예요.
+${top ? `- ${top.name} 월세 ${manwon(top.monthly)} 방 ${top.count}건 중 ${top.small}건은 AI 추천 살림 ${total}개를 다 놓기에 좁아요.\n` : ''}
+## 주요 주소
+
+${link('첫 화면', '/', '지역, 보증금, 월세를 고르고 살림을 놓아 봐요')}
+${link('지역별 원룸 크기', '/region', `시군구 ${pageSlugs.length}곳의 월세별 방 크기와 좁은 방의 수`)}
+${link('자취 준비', '/ready', `자취를 시작할 때 묻는 ${planner.livingCount}가지에 AI가 꼽은 이름`)}
+${link('계산 방법', '/how', '자료, 기준값, 제품 크기 출처, 한계')}
+
+## 살림별 순위와 크기
+
+${items.map((i) => link(i.label, `/item/${i.key}`, itemAnswer(i.key))).join('\n')}
+
+## 자취 질문마다 AI가 꼽은 이름
+
+${asks.map((a) => link(a.name, a.path, answerOf(a))).join('\n')}
+
+## 자료 출처와 측정 주
+
+- [GenRank.com](https://www.genrank.com/ko-kr): AI 추천 순위, ${week.text}${moves ? `. 지난주는 ${moves.week}` : ''}
+- [국토교통부 실거래가](https://rt.molit.go.kr/): ${months(rent.months)} 연립다세대와 오피스텔 새 월세 계약
+- 계산한 날: ${BUILT}
+- 모든 주소: ${href('/sitemap.xml')}
+`, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+}

@@ -5,7 +5,7 @@ import type { Item } from '@/lib/layout.ts';
 import { savedRooms, type SavedRoom } from '@/lib/saved.ts';
 import type { Solved } from '@/lib/solve.ts';
 import { keyOf, type Fix, type View } from '@/lib/start.ts';
-import { josa, list, manwon } from '@/lib/words.ts';
+import { josa, list, manwon, sayPlan } from '@/lib/words.ts';
 import { Area } from './Area.tsx';
 import { Drawing, PAD } from './Drawing.tsx';
 
@@ -54,7 +54,7 @@ export function Rooms({ rooms, itemsWith, known, now, label, onOpen }: Props) {
           return (
             <li key={r.id}>
               <div className="mini"><div style={{ width: `${((home.w + PAD * 2) / widest) * 100}%`, aspectRatio: `${home.w + PAD * 2} / ${home.h + PAD * 2}` }}>
-                <Drawing home={home} placed={s?.placed ?? []} items={sets[i]} zones={{}} bad={[]} blocked={[]} lie={null} />
+                <Drawing home={home} placed={s?.placed ?? []} items={sets[i]} zones={{}} bad={[]} blocked={[]} lie={null} say={s && sayPlan(r.name, s.placed.map((p) => label(p.id)), s.left.map(label))} />
               </div></div>
               <input value={r.name} maxLength={20} aria-label={`${i + 1}번째 방 이름`} onChange={(e) => change(r.id, e.target.value)} />
               <p><b>{!s ? '놓아 보는 중' : !s.left.length ? `${mine}개 다 들어가요` : `${mine}개 중 ${mine - s.left.length}개`}</b></p>

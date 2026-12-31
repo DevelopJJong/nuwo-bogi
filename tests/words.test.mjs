@@ -14,3 +14,6 @@ test('돈과 크기, 기간을 읽기 쉽게 적는다', () => {
   assert.equal(manwon(1000), '1,000만 원'); assert.equal(manwon(10000), '1억 원');
   assert.equal(sizeText(1200, 2150), '120 x 215cm'); assert.equal(months(['202607', '202612']), '2026년 7월부터 12월까지');
 });
+test('괄호로 끝나는 이름에도 맞는 조사를 붙인다', () => {
+  assert.equal(josa('빼기 (앱)', '을/를'), '빼기 (앱)을'); assert.equal(josa('오이사 (OH24)', '을/를'), '오이사 (OH24)를'); assert.equal(josa('일룸', '으로/로'), '일룸으로'); assert.equal(josa('서울', '으로/로'), '서울로');
+});

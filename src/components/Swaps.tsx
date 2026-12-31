@@ -2,6 +2,7 @@ import type { PlannerData } from '@/lib/data.ts';
 import type { Pick } from '@/lib/start.ts';
 import type { Swap } from '@/lib/swap.ts';
 import { josa, list, sizeText } from '@/lib/words.ts';
+import { Week } from './When.tsx';
 
 const whole = (w: number, d: number) => sizeText(w, d).replaceAll(' ', '\u00a0'); // 치수가 두 줄로 갈라지지 않게
 
@@ -18,7 +19,7 @@ export function Swaps({ data, pick, swaps, label, onSwap }: { data: PlannerData;
           <li key={s.changes.map((c) => c.key + c.to).join()}>
             <p><b>{parts.length === 1 ? `${josa(parts[0].info.label, '을/를')} ${parts[0].to.rank}위로` : `${what}로 함께`} 바꾸면 {self ? '' : `${list(s.gets.map(label))}까지 `}들어가요</b></p>
             {parts.map((p) => (
-              <p key={p.info.key} className="sub">{p.to.name}{p.to.drawnAs && ` (${p.to.drawnAs} 크기)`}, {whole(p.now.w, p.now.d)}에서 {whole(p.to.w, p.to.d)}로 바뀌어요.{['fridge', 'washer'].includes(p.info.key) && ' 용량도 같이 봐 주세요.'} <a href={p.info.question.url}>GenRank {data.week}</a></p>
+              <p key={p.info.key} className="sub">{p.to.name}{p.to.drawnAs && ` (${p.to.drawnAs} 크기)`}, {whole(p.now.w, p.now.d)}에서 {whole(p.to.w, p.to.d)}로 바뀌어요.{['fridge', 'washer'].includes(p.info.key) && ' 용량도 같이 봐 주세요.'} <a href={p.info.question.url}>GenRank <Week t={data.week} /></a></p>
             ))}
             <button type="button" className={n === 0 ? 'dt-btn dt-btn--primary' : 'dt-btn dt-btn--weak'} onClick={() => onSwap(s)}>{what}로 바꾸기</button>
           </li>

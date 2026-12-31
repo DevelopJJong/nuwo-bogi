@@ -119,7 +119,8 @@ input[type="checkbox"][role="switch"]:checked::before {
 }
 input[type="checkbox"][role="switch"]:not(:disabled):active { scale: 0.96; }
 input[type="checkbox"][role="switch"]:disabled { opacity: .38; cursor: not-allowed; }
-input[type="checkbox"][role="switch"].dt-switch-l { --ctl-sw-w: 52px; --ctl-sw-h: 32px; --ctl-sw-pad: 3px; }
+/* 보이는 크기는 52 x 32 그대로 두고, 투명한 테두리로 누르는 칸을 64 x 44로 넓힌다 */
+input[type="checkbox"][role="switch"].dt-switch-l { --ctl-sw-w: 52px; --ctl-sw-h: 32px; --ctl-sw-pad: 3px; box-sizing: border-box; width: 64px; height: 44px; margin-inline: -6px; border: 6px solid transparent; border-radius: 22px; background-clip: padding-box; }
 
 /* ===== 버튼 (SEED Action Button) =====
    크기: xs 32(알약 모양), s 36, 기본 40, l 52. 촘촘 다이얼에서는 --btn-h-s, --btn-h를 따라 작아진다.

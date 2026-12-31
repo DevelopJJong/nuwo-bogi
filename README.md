@@ -10,7 +10,7 @@
 
 <br>
 
-![GenRank에서 받아온 내용. 침대 추천 순위, 이 방이라면 이어서 볼 것, 자취 준비 질문](.github/readme/genrank.png)
+![GenRank에서 받아온 내용. 침대 추천 순위, 자취 준비 질문, 질문 하나에 AI마다 먼저 말한 이름](.github/readme/genrank.png)
 
 GenRank는 매주 여러 AI에게 같은 질문을 하고 답변을 모아요. 그 답변을 [GenRank API](https://www.genrank.com/ko-kr)로 받아와 이렇게 써요.
 
@@ -18,10 +18,22 @@ GenRank는 매주 여러 AI에게 같은 질문을 하고 답변을 모아요. �
 |---|---|
 | 침대, 냉장고, TV 같은 살림 추천 | 방에 처음 놓는 살림과, 자리가 모자랄 때 바꿔 놓을 제품 |
 | 답변에 나온 주의할 점 | 확인 칸과 살림 페이지의 "사기 전에 확인할 것" |
-| 이사, 매물 앱, 수납 같은 자취 질문 68개 | 자취 준비 페이지와, 놓은 방에 맞춘 추천 |
+| 이사, 매물 앱, 수납 같은 자취 질문 68개 | 자취 준비 페이지, 질문마다 따로 열리는 페이지, 놓은 방에 맞춘 추천 |
 | 지역별 중개업소, 청소, 카페 추천 | 지역 페이지 |
 
 순서는 받아온 답변에 [GenRank가 공개한 식](https://www.genrank.com/methodology?hl=ko)을 그대로 써서 매겼어요. 순위 옆에는 몇 번째 주 자료인지 적고, 누르면 GenRank의 그 질문으로 가요. 받은 값과 계산한 방법은 [아래](#받아온-자료와-쓴-방법)에 모두 적었어요. 출처: [GenRank.com](https://www.genrank.com/ko-kr) 2026년 53주차
+
+### 쓴 GenRank API 경로
+
+모두 `GET`이고 `language=ko`를 붙여요. 주소를 만드는 곳은 [`scripts/lib/genrank.mjs` 21줄](scripts/lib/genrank.mjs#L21) 하나예요. 화면은 API를 부르지 않고, 받아서 저장해 둔 결과만 읽어요.
+
+| 전체 경로 | 부르는 곳 | 화면에서 쓰는 곳 |
+|---|---|---|
+| `https://www.genrank.com/api/v2/runs?scope=…&weeks=8` | [`scripts/collect-genrank.mjs` 17줄](scripts/collect-genrank.mjs#L17) | 순위 옆에 적는 측정 주. 새 주가 나왔는지 매일 확인 |
+| `https://www.genrank.com/api/v2/models`<br>`https://www.genrank.com/api/v2/models?scope=regional` | [`scripts/collect-genrank.mjs` 25줄](scripts/collect-genrank.mjs#L25) | 순위를 매길 때 쓰는 AI별 가중치 |
+| `https://www.genrank.com/api/v2/regions` | [`scripts/collect-genrank.mjs` 25줄](scripts/collect-genrank.mjs#L25) | 지역 페이지와 추천 칸의 "AI가 꼽은 곳" |
+| `https://www.genrank.com/api/v2/questions/results?slugs=…` | [`scripts/collect-genrank.mjs` 61줄](scripts/collect-genrank.mjs#L61) | 방에 놓는 살림의 순위, 확인할 것, 자취 준비 질문 68개, 지역 추천 |
+| `https://www.genrank.com/api/v2/questions/{질문}/results?week=…` | [`scripts/collect-genrank.mjs` 73줄](scripts/collect-genrank.mjs#L73) | 같은 곳. 지난 주 답변을 채워 최근 4주로 순위를 계산 |
 
 <br>
 
@@ -60,6 +72,26 @@ AI가 1위로 꼽은 침대, 냉장고, TV, 소파를 놓으면 이 방에서는
 놓아 본 방에서 그날 잴 것만 뽑아 줘요. 날을 정하면 달력에 넣을 수 있고, 그날 잰 크기로 다시 놓아 봐요. 방은 여섯 개까지 담아 견주고, 주소나 그림으로 같이 볼 사람에게 보낼 수 있어요.
 
 <br>
+
+## 심사 조건과 코드 위치
+
+| 조건 | 화면에서 보이는 것 | 코드 |
+|---|---|---|
+| 다른 데이터와 엮기 | 실거래가 계약의 방에 AI 추천 살림을 놓아 보고 좁은 방을 세요 | [`scripts/build-facts.mjs` 114줄](scripts/build-facts.mjs#L114), [`src/components/Fact.tsx` 8줄](src/components/Fact.tsx#L8) |
+| 핵심 결과를 API 응답으로 | 처음 놓는 살림과 바꿀 제품이 GenRank 1~5위예요 | [`src/lib/data.ts` 72줄](src/lib/data.ts#L72), [`src/lib/swap.ts` 25줄](src/lib/swap.ts#L25) |
+| 새 사실과 근거 | 첫 화면의 "신림 월세 40만 원 방 51건 중 24건"과 동네별 막대 | [`src/lib/pages.ts` 72줄](src/lib/pages.ts#L72), [`src/components/Narrow.tsx` 8줄](src/components/Narrow.tsx#L8) |
+| 누가 언제 쓰는지 | 첫 화면 제목 아래 한 줄 | [`src/components/Hero.tsx` 10줄](src/components/Hero.tsx#L10) |
+| 다시 올 이유 | 첫 화면의 이번 주 순위, 방 보러 가는 날, 담아 둔 방 | [`src/components/Again.tsx` 8줄](src/components/Again.tsx#L8), [`src/components/Weekly.tsx` 6줄](src/components/Weekly.tsx#L6), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10) |
+| 이어서 할 일 | 다른 순위로 바꾸기, 방 담기와 보내기, 그날 잴 것을 달력에 넣기 | [`src/components/Swaps.tsx` 10줄](src/components/Swaps.tsx#L10), [`src/components/Send.tsx` 20줄](src/components/Send.tsx#L20), [`src/lib/visit.ts` 36줄](src/lib/visit.ts#L36) |
+| 첫 HTML에 내용, 페이지마다 제목과 설명 | 지역, 살림, 제품, 자취 질문마다 따로 열리는 주소 | [`src/lib/pages.ts` 147줄](src/lib/pages.ts#L147), [`src/lib/asks.ts` 7줄](src/lib/asks.ts#L7), [`src/lib/site.ts` 9줄](src/lib/site.ts#L9), [`src/app/sitemap.ts` 7줄](src/app/sitemap.ts#L7) |
+| 공유 그림 | 페이지마다 그 방과 결과, 또는 AI가 꼽은 이름을 그린 그림 | [`src/app/og/[file]/route.tsx` 21줄](src/app/og/%5Bfile%5D/route.tsx#L21) |
+| 구조화 데이터 | 제품 크기, 순위, 방 크기 자료, 질문과 답 | [`src/lib/ld.ts` 13~32줄](src/lib/ld.ts#L13-L32) |
+| GenRank 링크와 측정 주 | 순위와 거기서 센 숫자 옆마다 그 질문의 링크와 주 | [`src/components/RankCite.tsx` 9줄](src/components/RankCite.tsx#L9), [`src/components/When.tsx` 5줄](src/components/When.tsx#L5) |
+| 저장과 주간 갱신 | 매일 아침 새 주를 확인하고, 실패하면 지난주 결과를 둬요 | [`.github/workflows/weekly.yml` 7줄](.github/workflows/weekly.yml#L7) |
+| 키 숨기기 | 키는 수집할 때만 환경 변수에서 읽어요. 올리기 전에 파일과 커밋 기록을 검사해요 | [`scripts/lib/genrank.mjs` 27줄](scripts/lib/genrank.mjs#L27), [`scripts/check-keys.mjs` 12줄](scripts/check-keys.mjs#L12) |
+| 느린 응답과 실패 | "자료를 가져오고 있어요", "다시 가져오기" 단추 | [`src/components/Planner.tsx` 333~334줄](src/components/Planner.tsx#L333-L334) |
+| 빈 결과 | 계약이 없는 조건이면 가장 가까운 월세를 권해요 | [`src/components/Planner.tsx` 340줄](src/components/Planner.tsx#L340) |
+| 저장이 막힌 브라우저 | 이번 방문 동안은 그대로 쓸 수 있어요 | [`src/lib/store.ts` 14줄](src/lib/store.ts#L14) |
 
 ## 자료를 엮어 찾은 것
 
@@ -157,7 +189,7 @@ flowchart LR
 
 **쓴 곳: 자취 준비와 이 방에 맞춘 추천**
 
-자취를 준비하며 AI에게 묻는 질문 68개를 받아 [자취 준비](https://nuwo-bogi.vercel.app/ready) 페이지에 차례대로 모았어요. 두 번 이상 나온 이름만 3개까지 적어요. 추천 칸에서는 지금 놓은 방에 맞는 질문을 먼저 보여 줘요. 소파 자리를 못 찾으면 소파베드, 베란다가 있으면 베란다용 선반이 나와요.
+자취를 준비하며 AI에게 묻는 질문 68개를 받아 [자취 준비](https://nuwo-bogi.vercel.app/ready) 페이지에 차례대로 모았어요. 두 번 이상 나온 이름만 3개까지 적어요. 질문마다 `/ready/원룸-행거` 같은 주소가 따로 있고, 거기에는 5위까지의 순위, AI마다 먼저 말한 이름, 지난주와 달라진 점을 적어요. 추천 칸에서는 지금 놓은 방에 맞는 질문을 먼저 보여 줘요. 소파 자리를 못 찾으면 소파베드, 베란다가 있으면 베란다용 선반이 나와요.
 
 <details>
 <summary><b>자취 질문 68개 모두 보기</b></summary>
@@ -253,7 +285,7 @@ flowchart LR
 
 ### 2. 국토교통부 실거래가
 
-**받아온 것.** 공공데이터포털의 연립다세대, 오피스텔 전월세 자료를 전국 시군구 256곳에서 2026년 7월부터 12월까지 받았어요. 모두 234,187건이고, 전용면적, 보증금, 월세를 써요.
+**받아온 것.** 공공데이터포털의 연립다세대, 오피스텔 전월세 자료를 전국 시군구 256곳에서 2026년 7월부터 12월까지 받았어요. 주소는 `https://apis.data.go.kr/1613000/RTMSDataSvcRHRent`(연립다세대)와 `https://apis.data.go.kr/1613000/RTMSDataSvcOffiRent`(오피스텔)이고, 시군구와 달마다 [`scripts/collect-rent.mjs`](scripts/collect-rent.mjs)가 받아요. 모두 234,187건이고, 전용면적, 보증금, 월세를 써요.
 
 **계산한 방법**
 
@@ -323,6 +355,7 @@ http://localhost:3210 을 열면 돼요.
 | `GENRANK_API_KEY` | GenRank API |
 | `DATA_GO_KR_KEY` | 공공데이터포털 실거래가 API |
 | `SITE_URL` | 배포 주소. Vercel에서는 비워 두면 Vercel 주소를 써요 |
+| `GOOGLE_SITE_VERIFICATION`, `NAVER_SITE_VERIFICATION` | 검색 등록 확인용 태그. 없으면 태그를 넣지 않아요 |
 
 ```bash
 npm run collect:genrank
@@ -341,10 +374,10 @@ npm run build
 | 잰 것 | 값 |
 |---|---|
 | 폭 320, 390, 820, 1280px에서 가로 넘침 | 없음 |
-| 폭 390px에서 손가락으로 누르는 단추의 높이 | 44px 이상 |
-| 폭 390px 첫 화면에 함께 보이는 것 | 살림을 놓은 3D 방, 고른 조건, 위에서 본 바닥 그림 |
-| 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 2.9초 |
-| 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 미만 |
+| 폭 390px에서 누르는 칸의 높이 | 머리줄 단추 44px, 살림의 "방에 놓기" 44px, 그 밖의 단추와 고르는 칸도 44px 이상. 바닥 그림의 TV처럼 작은 살림은 그림이 32px이고 누르는 자리만 44px |
+| 폭 390px, 높이 844px 첫 화면에 스크롤 없이 보이는 것 | 3D 방, "신림 월세 40만 원 방 51건 중 24건"과 GenRank 링크와 측정 주, 다시 올 때 볼 것 세 가지, 고른 조건, 바닥 그림의 윗부분 |
+| 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 1.9초 |
+| 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 이하 |
 | PC 3D를 화면 가득 돌릴 때 한 장면(Intel UHD 620, 1920 x 1080) | 16.7ms, 초당 60번 |
 
 밝은 화면과 어두운 화면을 고를 수 있고, 처음에는 기기 설정을 따라요. 3D를 못 여는 브라우저에서는 까닭과 다시 여는 방법을 알려 주고, 위에서 본 그림은 그대로 쓸 수 있어요.
@@ -376,6 +409,10 @@ npm run build
 - 계약 기록에는 방 개수가 없어요. 전용 33㎡까지를 원룸, 50㎡까지를 투룸으로 봤어요. 분리형인지도 적혀 있지 않아서, 분리형 원룸은 원룸 계약의 크기를 방과 주방으로 나눠 그려요.
 - 천장 높이는 230cm로, 옷장 문짝 수와 냉장고 경첩 방향은 어림해서 그려요.
 - AI 추천 순위는 AI 답변에 자주, 앞쪽에 나온 정도예요. 제품이 좋다는 보증은 아니에요.
+
+## AI 도구를 쓴 범위
+
+Claude Code로 코드와 시험, 화면 문구 초안, 자료 조사를 했어요. 3D 방과 가구 모양은 Claude의 3D Builds로 만들어 코드로 옮겼고, 화면은 dangto-design 스킬의 규칙을 따랐어요. 주제와 쓰는 사람, 2D로 놓고 3D로 체험하는 순서, 옵션과 집 종류, 첫 화면 구성은 사람이 정했어요.
 
 ## 만든 것과 출처
 

@@ -1,6 +1,7 @@
 'use client';
 import type { PlannerData } from '@/lib/data.ts';
 import { makeStore } from '@/lib/store.ts';
+import { Week } from './When.tsx';
 
 const store = makeStore<string[]>('nuwo-bogi:checks', [], (v): v is string[] => Array.isArray(v));
 const toggle = (id: string) => store.write(store.read().includes(id) ? store.read().filter((x) => x !== id) : [...store.read(), id]);
@@ -24,7 +25,7 @@ export function Checks({ data, on }: { data: PlannerData; on: string[] }) {
   return (
     <section className="block" aria-labelledby="check">
       <h2 id="check">돈 내기 전에 확인할 것</h2>
-      <p className="lead">숫자는 AI 답변 가운데 이 말을 한 답변 수예요. GenRank {data.week}</p>
+      <p className="lead">숫자는 AI 답변 가운데 이 말을 한 답변 수예요. GenRank <Week t={data.week} /></p>
       {group('살림을 사기 전', show.filter((c) => c.needs.length))}
       {group('집을 계약하고 이사하기 전', show.filter((c) => !c.needs.length))}
     </section>
