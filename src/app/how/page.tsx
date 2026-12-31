@@ -3,12 +3,13 @@ import { Area } from '@/components/Area.tsx';
 import { Crumbs } from '@/components/Crumbs.tsx';
 import { Footprint } from '@/components/Drawing.tsx';
 import { Ld } from '@/components/Ld.tsx';
+import { failedText, slowText } from '@/components/LoadNotice.tsx';
 import { MiniRoom } from '@/components/MiniRoom.tsx';
 import { RankCite } from '@/components/RankCite.tsx';
 import { OpenHash } from '@/components/OpenHash.tsx';
 import { Still } from '@/components/Still.tsx';
-import { items, planner, rent, rules, sizes, slugs, week } from '@/lib/data.ts';
-import { base, floorOf, label, productsOf, still, total } from '@/lib/pages.ts';
+import { items, planner, region, rent, rules, sizes, slugs, week } from '@/lib/data.ts';
+import { base, floorOf, HOME, label, productsOf, still, total } from '@/lib/pages.ts';
 import { askedLd, datasetLd } from '@/lib/ld.ts';
 import { MAKER } from '@/lib/maker.ts';
 import { meta } from '@/lib/site.ts';
@@ -26,13 +27,25 @@ const faq = [
   { q: '자리를 못 찾았다고 나오면 정말 안 들어가나요?', a: '그렇지는 않아요. 여러 순서로 놓아 봤지만 모든 방법을 다 해 본 것은 아니에요. 직접 옮기거나 방 모양을 바꾸면 들어갈 수도 있어요.' },
   { q: '순위는 언제 바뀌나요?', a: 'GenRank에 새 주가 나왔는지 매일 아침 확인하고, 나오면 순위와 좁은 방의 수를 다시 계산해요. 실패하면 지난주 결과를 그대로 보여 줘요.' },
 ];
-const parts = [['asked', '자주 묻는 것'], ['data', '쓰는 자료'], ['room', '방 크기'], ['place', '살림 놓기'], ['height', '3D와 높이'], ['doors', '문 열어 보기'], ['narrow', '좁은 방 세기'], ['rank', 'AI 추천 순위'], ['sizes', '제품 크기'], ['limits', '알아 둘 점'], ['keep', '저장하는 것']];
+const parts = [['asked', '자주 묻는 것'], ['data', '쓰는 자료'], ['room', '방 크기'], ['place', '살림 놓기'], ['height', '3D와 높이'], ['doors', '문 열어 보기'], ['narrow', '좁은 방 세기'], ['rank', 'AI 추천 순위'], ['sizes', '제품 크기'], ['wait', '자료가 없거나 늦을 때'], ['limits', '알아 둘 점'], ['keep', '저장하는 것']];
 const asked = [...new Map([...items.map((i) => i.question), ...week.checks.map((c) => week.items[c.q]), week.items.town].map((q) => [q.url, q])).values()];
 const usesOf = (url: string) => list([...items.filter((i) => i.question.url === url).map((i) => i.label), ...(week.checks.some((c) => week.items[c.q].url === url) ? ['확인할 것'] : []), ...(week.items.town.url === url ? ['지역 페이지'] : [])]);
 
 const baths = rules.split_plans.map((p) => p[3]).map((n) => Math.round(n * 10) / 10);
 /** 맨 위 그림에 쓰는 냉장고와, 살림이 다 들어가는 가장 작은 쪽의 방 */
 const fridge = productsOf('fridge').find((p) => p.index === base.chosen.fridge)!.choice.place!, room = still(floorOf(Math.ceil(fit.need) + 2));
+/** 자료가 없거나 늦을 때 화면에 뜨는 글. LoadNotice.tsx, Planner.tsx, Room3D.tsx에 있는 글과 같은지 tests/notices.test.mjs가 본다 */
+const here = region(HOME).name, next = region('seoul-dongjak').name;
+const notices = [
+  { when: '지역 자료가 1초 넘게 걸릴 때', say: slowText(next, here), then: '그동안 보던 방은 그대로 쓸 수 있어요.' },
+  { when: '15초가 지나거나 연결이 끊겼을 때', say: failedText(next, here), then: '“다시 가져오기”를 누르면 그 지역을 다시 불러와요.' },
+  { when: '고른 조건으로 맺은 계약이 없을 때', say: `${next}에는 이 조건으로 맺은 원룸 계약이 없어요`, then: '계약이 있는 가장 가까운 월세로 보거나, 직접 잰 크기로 놓을 수 있어요.' },
+  { when: '살림 자리를 찾는 데 1초 넘게 걸릴 때', say: '놓을 자리를 찾고 있어요', then: '금방 끝나요.' },
+  { when: '3D 방을 여는 동안', say: '방을 세우고 있어요.', then: '' },
+  { when: '3D 방을 못 불러왔을 때', say: '3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', then: '“다시 열기”를 누르면 다시 불러와요. 위에서 본 그림은 그대로 쓸 수 있어요.' },
+  { when: '화면을 그리다 멈췄을 때', say: '화면을 보여 주지 못했어요', then: '“다시 해 보기”를 누르면 화면을 새로 열어요.' },
+];
+
 export default function How() {
   return (
     <main className="page flat">
@@ -52,6 +65,7 @@ export default function How() {
           <section className="block asked" aria-labelledby="asked">
             <h2 id="asked">자주 묻는 것</h2>
             <dl>{faq.map((x) => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl>
+            <p className="sub"><RankCite /></p>
           </section>
 
           <details className="fold" id="data">
@@ -133,6 +147,12 @@ export default function How() {
             <p className="sub">믿을 만한 크기를 찾지 못해 계산에서 뺐어요. {sizes.pending.map((p) => `${p.name}(${label(p.item)})`).join(', ')}.</p>
             <h3>일반 크기로 그린 것</h3>
             <p className="sub">흔한 크기로 그려요. {planner.extras.map((e) => `${e.label} ${e.place.w} x ${e.place.d}cm`).join(', ')}.</p>
+          </details>
+
+          <details className="fold" id="wait" open>
+            <summary><h2>자료가 없거나 늦을 때</h2><span className="sub">화면에 이렇게 알려요</span></summary>
+            <ul className="rows">{notices.map((n) => <li key={n.when}><p>{n.when}</p><p>“{n.say}”</p>{n.then && <p className="sub">{n.then}</p>}</li>)}</ul>
+            <p>화면은 GenRank에 바로 묻지 않고 저장해 둔 결과를 읽어요. 새 주를 받다가 실패하면 지난주 결과를 그대로 보여 주고, 몇 주차 결과인지 순위 옆에 적어요.</p>
           </details>
 
           <details className="fold" id="limits" open>

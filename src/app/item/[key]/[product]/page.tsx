@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="main">
           <section className="room" aria-labelledby="plan">
             <div className="result">
-              <p>{here.name}에서 보증금 {manwon(pick.deposit)}, 월세 {manwon(pick.monthly)}으로 구하는 가운데 크기 방이에요. 나머지 살림은 AI 추천 1위로 놓았어요.{key === 'washer' && ' 싱크대 아래 세탁기가 없는 방으로 봤어요.'}</p>
+              <p>{here.name}에서 보증금 {manwon(pick.deposit)}, 월세 {manwon(pick.monthly)}으로 구하는 가운데 크기 방이에요. 나머지 살림은 AI 추천 1위로 놓았어요.{key === 'washer' && ' 싱크대 아래 세탁기가 없는 방으로 봤어요.'} <RankCite /></p>
             </div>
             <Still name={`${here.name} 전용 ${bothArea(cond.median!)} 원룸`} view={view}>전용면적 <Area v={cond.median!} />, 살림 놓을 바닥 <Area v={view.m2} />. 실제 도면이 아니에요.</Still>
             <a className="dt-btn dt-btn--primary" href={planHref(HOME, pick)}>이 제품으로 내 방에 놓아 보기</a>
@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: Props) {
             <h2 id="narrow">{first ? `이 제품을 놓으면 좁은 방이 ${p.tooSmall}건이에요` : `이 제품으로 바꾸면 ${changeOf(p)}`}</h2>
             <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건 가운데 전용면적이 <Area v={p.need} />보다 작은 방이에요. 가장 잘 놓이는 모양을 기준으로 셌으니, 이보다 넓어도 위 그림처럼 다 못 놓을 수 있어요. <RankCite />. <a href="/how#narrow">어떻게 셌는지 보기</a></p>
             {productsOf(key).length > 1 && <div className="scroll-x"><table className="rents goods">
-              <caption>크기를 아는 {info.label} {productsOf(key).length}개 견주기</caption>
+              <caption>크기를 아는 {info.label} {productsOf(key).length}개 견주기, <a href={question.url}>GenRank <Week t={week.text} /></a></caption>
               <thead><tr><th scope="col">AI 추천 순위</th><th scope="col">가로 x 깊이</th><th scope="col">좁은 방</th></tr></thead>
               <tbody>{productsOf(key).map((x) => <tr key={x.choice.id}><th scope="row"><span>{x.choice.rank}위 {x === p ? <b>{x.choice.name}</b> : <a href={productPath(x)}>{x.choice.name}</a>}</span></th><td><b>{sizeText(x.choice.w, x.choice.d)}</b></td><td>{x.tooSmall}건</td></tr>)}</tbody>
             </table></div>}

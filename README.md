@@ -37,6 +37,37 @@ GenRank는 매주 여러 AI에게 같은 질문을 하고 답변을 모아요. �
 | `https://www.genrank.com/api/v2/questions/results?slugs=…` | [`scripts/collect-genrank.mjs` 61줄](scripts/collect-genrank.mjs#L61) | 방에 놓는 살림의 순위, 확인할 것, 자취 준비 질문 68개, 지역 추천 |
 | `https://www.genrank.com/api/v2/questions/{질문}/results?week=…` | [`scripts/collect-genrank.mjs` 73줄](scripts/collect-genrank.mjs#L73) | 같은 곳. 지난 주 답변을 채워 최근 4주로 순위를 계산 |
 
+### 내 컴퓨터에서 실행하기
+
+```bash
+npm ci
+npm run dev
+```
+
+Node.js 22 이상에서 http://localhost:3210 을 열어요. 모아 둔 자료가 들어 있어서 API 키 없이 실행돼요. 자료를 새로 받을 때만 `GENRANK_API_KEY`와 `DATA_GO_KR_KEY`를 `.env.local`에 넣어요([`.env.example` 1~2줄](.env.example#L1-L2)). 나머지 명령은 [아래](#실행하기)에 있어요.
+
+### 비었을 때, 느릴 때, 실패했을 때
+
+- **느릴 때(1초 뒤):** "사당 자료를 가져오고 있어요. 아래는 아직 신림 방이에요." [`src/components/LoadNotice.tsx` 12줄](src/components/LoadNotice.tsx#L12)
+- **실패했을 때(15초 뒤 멈추거나 연결이 끊기면):** "사당 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 신림 방이에요."와 "다시 가져오기" 단추. [`src/components/LoadNotice.tsx` 13줄](src/components/LoadNotice.tsx#L13), 시간을 재는 곳은 [`src/components/Planner.tsx` 143줄](src/components/Planner.tsx#L143)
+- **비었을 때:** "사당에는 이 조건으로 맺은 원룸 계약이 없어요"와 가까운 월세로 보는 단추. [`src/components/Planner.tsx` 337~339줄](src/components/Planner.tsx#L337-L339)
+- **3D:** "방을 세우고 있어요."와, 못 열면 "3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."와 "다시 열기" 단추. [`src/components/Room3D.tsx` 129~130줄](src/components/Room3D.tsx#L129-L130)
+- **화면이 멈췄을 때:** "화면을 보여 주지 못했어요"와 "다시 해 보기" 단추. [`src/app/error.tsx` 10~12줄](src/app/error.tsx#L10-L12). 모든 글은 [계산 방법 페이지](https://nuwo-bogi.vercel.app/how#wait)에도 있어요
+
+### 휴대폰 화면
+
+- **폭 390px:** 한 줄로 쌓고, 조건은 접어 두고, 메뉴 다섯 개를 화면 아래에 붙여요. [`src/styles/app.css` 571줄](src/styles/app.css#L571)
+- **폭 820px:** 본문 폭을 640px로 묶어 가운데에 두고, 조건을 펼쳐요. 메뉴는 아래에 있어요. [`src/styles/app.css` 492줄](src/styles/app.css#L492)
+- **폭 1180px:** 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 498줄](src/styles/app.css#L498)
+- **누르는 자리:** 44px 이상이고, 손가락으로 쓰는 기기에서는 기본 높이를 48px로 키워요. [`src/styles/tokens.css` 86줄](src/styles/tokens.css#L86), [`src/styles/tokens.css` 241줄](src/styles/tokens.css#L241)
+- **글꼴과 색:** Pretendard와 색 값을 `tokens.css`에 모았고, 다크 모드는 기기 설정을 따르거나 직접 골라요. [`src/styles/tokens.css` 65줄](src/styles/tokens.css#L65), [`src/styles/tokens.css` 123줄](src/styles/tokens.css#L123). 잰 값은 [화면을 재 본 값](#screen-check)에 있어요
+
+### 매주 갱신
+
+- **새 주 확인:** GitHub Actions가 매일 아침 6시 17분쯤 GenRank에 새 주가 나왔는지 보도록 예약했어요. [`.github/workflows/weekly.yml` 7줄](.github/workflows/weekly.yml#L7)
+- **새 주가 나오면:** 답변을 받아 저장하고, 순위와 좁은 방의 수를 다시 계산해 올려요. 시험이 실패하면 지난주 결과가 남아요. [`.github/workflows/weekly.yml` 29~68줄](.github/workflows/weekly.yml#L29-L68)
+- **페이지마다 다른 제목과 설명:** 주소, 제목, 설명, 공유 그림을 [`src/lib/site.ts` 9~12줄](src/lib/site.ts#L9-L12)의 `meta`에서 만들어요. 쓰는 곳은 살림 [`src/app/item/[key]/page.tsx` 23줄](src/app/item/%5Bkey%5D/page.tsx#L23), 질문 [`src/app/ready/[ask]/page.tsx` 19줄](src/app/ready/%5Bask%5D/page.tsx#L19), 지역 [`src/app/region/[slug]/page.tsx` 23줄](src/app/region/%5Bslug%5D/page.tsx#L23)이에요
+
 <br>
 
 ![01 방 찾기. 첫 화면과, 지역과 월세를 고르는 화면](.github/readme/01-room.png)
@@ -83,6 +114,8 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 
 다 안 들어가면 5위 안에서 무엇을 바꾸면 되는지 알려 주고, 3D 방에 들어가 걸어 보고 누워 볼 수 있어요.
 
+자취방을 다루는 참가작 가운데에는 내 방을 찍어 같은 돈의 동네 방과 크기를 겹쳐 보는 작품도 있어요. 그 작품이 방과 방을 견준다면, 여기서는 AI가 추천한 살림이 그 방에 다 들어가는지 놓아 보고, 남는 살림이 있으면 바꿀 제품을 찾아요.
+
 ## 심사 조건과 코드 위치
 
 | 심사 항목 | 조건 | 화면에서 보이는 것 | 코드 |
@@ -101,8 +134,8 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 | GenRank.com 연결 | GenRank 링크와 측정 주 | 순위와 거기서 센 숫자 옆마다 그 질문의 링크와 주 | [`src/components/RankCite.tsx` 9줄](src/components/RankCite.tsx#L9), [`src/components/When.tsx` 5줄](src/components/When.tsx#L5) |
 | GenRank.com 연결 | 저장과 주간 갱신 | 매일 아침 새 주를 확인하고, 실패하면 지난주 결과를 둬요 | [`.github/workflows/weekly.yml` 7줄](.github/workflows/weekly.yml#L7) |
 | 안정성 | 키 숨기기 | 키는 수집할 때만 환경 변수에서 읽어요. 올리기 전에 파일과 커밋 기록을 검사해요 | [`scripts/lib/genrank.mjs` 27줄](scripts/lib/genrank.mjs#L27), [`scripts/check-keys.mjs` 12줄](scripts/check-keys.mjs#L12) |
-| 안정성 | 느린 응답과 실패 | "자료를 가져오고 있어요", "다시 가져오기" 단추 | [`src/components/Planner.tsx` 333~334줄](src/components/Planner.tsx#L333-L334) |
-| 안정성 | 빈 결과 | 계약이 없는 조건이면 가장 가까운 월세를 권해요 | [`src/components/Planner.tsx` 340줄](src/components/Planner.tsx#L340) |
+| 안정성 | 느린 응답과 실패 | "자료를 가져오고 있어요", "다시 가져오기" 단추. 화면이 멈추면 "다시 해 보기" 단추 | [`src/components/LoadNotice.tsx` 12~13줄](src/components/LoadNotice.tsx#L12-L13), [`src/app/error.tsx` 12줄](src/app/error.tsx#L12) |
+| 안정성 | 빈 결과 | 계약이 없는 조건이면 가장 가까운 월세를 권해요 | [`src/components/Planner.tsx` 337줄](src/components/Planner.tsx#L337) |
 | 안정성 | 저장이 막힌 브라우저 | 이번 방문 동안은 그대로 쓸 수 있어요 | [`src/lib/store.ts` 14줄](src/lib/store.ts#L14) |
 
 ## 자료를 엮어 찾은 것
@@ -327,7 +360,7 @@ flowchart LR
 
 ### 5. 새 자료로 바꾸는 방법
 
-매일 아침 6시 17분쯤 GitHub Actions가 GenRank에 새 주가 나왔는지 봐요. 나왔으면 답변과 계약을 새로 받아 다시 계산하고, 시험과 점검을 모두 통과할 때만 올려요. 계약을 새로 받지 못하면 저장해 둔 목록으로 계산하고, 시험이나 점검이 하나라도 실패하면 지난주 결과가 그대로 남아요. API 키는 자료를 모을 때만 쓰고, 화면과 브라우저 코드에는 들어가지 않아요.
+GenRank에 새 주가 나왔으면 답변과 계약을 새로 받아 다시 계산하고, 시험과 점검을 모두 통과할 때만 올려요. 계약을 새로 받지 못하면 저장해 둔 목록으로 계산하고, 시험이나 점검이 하나라도 실패하면 지난주 결과가 그대로 남아요. API 키는 자료를 모을 때만 쓰고, 화면과 브라우저 코드에는 들어가지 않아요.
 
 ## 자리를 찾는 방법
 
@@ -382,18 +415,18 @@ npm run build
 
 **화면을 재 본 값**
 
-2026년 12월 31일에 빌드한 화면을 Chrome으로 쟀어요. 휴대폰은 폭 390px 흉내 화면이고, 실제 휴대폰에서 잰 값은 아니에요.
+2026년 12월 31일에 빌드한 화면을 Chrome으로 쟀고, 가로 넘침은 2027년 1월 1일에 첫 화면, 계산 방법, 세탁건조기, 자취 준비, 관악구 다섯 쪽에서 다시 쟀어요. 휴대폰은 폭 390px 흉내 화면이고, 실제 휴대폰에서 잰 값은 아니에요.
 
 | 잰 것 | 값 |
 |---|---|
-| 폭 320, 390, 820, 1280px에서 가로 넘침 | 없음 |
+| 폭 320, 390, 820, 1180, 1280px에서 가로 넘침 | 없음 |
 | 폭 390px에서 누르는 칸의 높이 | 머리줄 단추 44px, 살림의 "방에 놓기" 44px, 그 밖의 단추와 고르는 칸도 44px 이상. 바닥 그림의 TV처럼 작은 살림은 그림이 32px이고 누르는 자리만 44px |
 | 폭 390px, 높이 844px 첫 화면에 스크롤 없이 보이는 것 | 3D 방, "신림 월세 40만 원 방 51건 중 24건"과 GenRank 링크와 측정 주, 다시 올 때 볼 것 세 가지, 고른 조건, 바닥 그림의 윗부분 |
 | 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 1.9초 |
 | 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 이하 |
 | PC 3D를 화면 가득 돌릴 때 한 장면(Intel UHD 620, 1920 x 1080) | 16.7ms, 초당 60번 |
 
-밝은 화면과 어두운 화면을 고를 수 있고, 처음에는 기기 설정을 따라요. 3D를 못 여는 브라우저에서는 까닭과 다시 여는 방법을 알려 주고, 위에서 본 그림은 그대로 쓸 수 있어요.
+3D를 못 여는 브라우저에서는 까닭과 다시 여는 방법을 알려 주고, 위에서 본 그림은 그대로 쓸 수 있어요.
 
 <details>
 <summary><b>폴더</b></summary>

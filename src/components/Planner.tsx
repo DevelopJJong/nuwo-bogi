@@ -20,6 +20,7 @@ import { Area } from './Area.tsx';
 import { Again } from './Again.tsx';
 import { AddPanel } from './AddPanel.tsx';
 import { Living } from './Living.tsx';
+import { LoadNotice, type Load } from './LoadNotice.tsx';
 import { Changed } from './Changed.tsx';
 import { Checks } from './Checks.tsx';
 import { Fixtures, Options } from './Fixtures.tsx';
@@ -40,7 +41,6 @@ import { Months, Week } from './When.tsx';
 
 type Props = { data: PlannerData; first: RegionData; start: { pick: Pick; view: View }; photo?: string; severe?: { name: string; monthly: number; count: number; small: number }; cite: ReactNode; fresh: string | null; children: ReactNode };
 type Kept = { fixed: Pick['fixed']; built?: boolean; have?: Pick['have']; mine?: Pick['mine']; ac?: boolean };
-type Load = { slug: string; state: 'waiting' | 'slow' | 'failed'; again: () => void } | null;
 type Answer = { solved?: Solved; swaps?: Swap[] };
 type Job = { key: string; home: View['home']; items: View['items']; alts: Alt[] };
 
@@ -329,10 +329,7 @@ export function Planner({ data, first, start, photo, severe, cite, fresh, childr
         <div className="main">
         <section className="room" aria-label="방에 놓아 보기">
           <VisitNote code={code} onMeasure={measure} />
-          <div role="status">
-            {load?.state === 'slow' && <p className="notice">{regionName(load.slug)} 자료를 가져오고 있어요. 아래는 아직 {name} 방이에요.</p>}
-            {load?.state === 'failed' && <div className="notice"><p>{regionName(load.slug)} 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 {name} 방이에요.</p><button type="button" className="dt-btn dt-btn--weak" onClick={load.again}>다시 가져오기</button></div>}
-          </div>
+          <LoadNotice load={load} to={load ? regionName(load.slug)! : ''} now={name} />
           {opened && opened.pick === pick && <p className="notice" role="status">{opened.sent && '보내 준 방을 그대로 열었어요. '}{opened.gone.length > 0 && `${josa(list(opened.gone), '은/는')} 이번 주 순위에서 빠져서 1위 제품으로 바꿔 놨어요.`}</p>}
           {!goal ? (
             <div className="empty">

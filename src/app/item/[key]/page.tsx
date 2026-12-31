@@ -61,7 +61,7 @@ export default async function ItemPage({ params }: Props) {
           </section>
           {all.length > 1 && <section className="block" aria-labelledby="change">
             <h2 id="change">다른 순위로 바꾸면</h2>
-            <p>{first.choice.rank}위 {first.choice.name} 대신 놓았을 때 좁은 방이 몇 건 달라지는지 셌어요.</p>
+            <p>{first.choice.rank}위 {first.choice.name} 대신 놓았을 때 좁은 방이 몇 건 달라지는지 셌어요. {info.label} 순위는 <a href={info.question.url}>GenRank <Week t={week.text} /></a>예요.</p>
             <ul className="rows">{all.filter((p) => p !== first).map((p) => { const g = groundOf(p); return <li key={p.choice.id}><a href={productPath(p)}>{p.choice.rank}위 {p.choice.name}</a><p>{changeOf(p)}. 바닥은 <Area v={g.use} j="를" /> 차지{p.choice.place!.front ? <>하고, 앞에 비울 자리까지 <Area v={g.all} j="예요" />.</> : '해요.'}</p></li>; })}</ul>
             <p className="sub">나머지 살림은 AI 추천 1위로 두고 센 값이에요. <RankCite /></p>
           </section>}
@@ -71,7 +71,7 @@ export default async function ItemPage({ params }: Props) {
           <section className="block" aria-labelledby="rule">
             <h2 id="rule">{josa(info.label, '을/를')} 놓을 때 비워 두는 자리</h2>
             <p>{rule.why}.</p>
-            <p>{first.choice.rank}위 {first.choice.name}{first.choice.place!.front ? <>에 앞자리를 더하면 바닥 <Area v={ground.all} j="를" /> 써요. 제품만은 <Area v={ground.use} j="예요" />.</> : <>의 바닥 자리는 <Area v={ground.use} j="예요" />.</>}</p>
+            <p>{first.choice.rank}위 {first.choice.name}{first.choice.place!.front ? <>에 앞자리를 더하면 바닥 <Area v={ground.all} j="를" /> 써요. 제품만은 <Area v={ground.use} j="예요" />.</> : <>의 바닥 자리는 <Area v={ground.use} j="예요" />.</>} <a className="sub" href={info.question.url}>GenRank <Week t={week.text} /></a></p>
           </section>
           <ItemChecks item={key} />
         </div>

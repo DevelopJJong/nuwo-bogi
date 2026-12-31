@@ -15,7 +15,7 @@ const about = (c: Choice) => c.onTop ? '책상 위에 올리는 제품이라 바
 const without = (mine: Pick['mine'], key: string) => Object.fromEntries(Object.entries(mine).filter(([k]) => k !== key));
 
 /** 살림 하나. AI가 추천한 제품에서 고르거나, 가진 것을 재서 넣는다. */
-function Row({ info, pick, left, where, onPick }: { info: ItemInfo; pick: Pick; left: boolean; where: string; onPick: (p: Pick) => void }) {
+function Row({ info, pick, left, where, week, onPick }: { info: ItemInfo; pick: Pick; left: boolean; where: string; week: string; onPick: (p: Pick) => void }) {
   const [open, setOpen] = useState(false);
   const c = info.choices[pick.chosen[info.key]], on = !pick.off.includes(info.key), id = `more-${info.key}`, mine: Mine | undefined = pick.mine[info.key];
   const lit = pick.off.filter((o) => o !== info.key), start = (): Mine => { const p = c.place!; return { w: p.w, d: p.d, h: p.h, front: p.front }; };
@@ -49,7 +49,7 @@ function Row({ info, pick, left, where, onPick }: { info: ItemInfo; pick: Pick; 
           </label>
         </div>
         {mine && <SizeFields name={info.label} value={{ ...mine, h: mine.h ?? c.place!.h! }} fields={THING_FIELDS} onChange={(m) => onPick({ ...pick, mine: { ...pick.mine, [info.key]: m } })} />}
-        <p className="sub"><a href={`/item/${info.key}`}>{info.label} 1~{info.choices.length}위 크기 비교하기</a></p>
+        <p className="sub"><a href={`/item/${info.key}`}>{info.label} 1~{info.choices.length}위 크기 비교하기</a>, <a href={info.question.url}>GenRank <Week t={week} /></a></p>
         <p className="sub">크기 출처: {info.choices.filter((x) => x.source).map((x, i) => <span key={x.id}>{i > 0 && ', '}<a href={x.source!}>{x.rank}위 {x.sourceBy === '판매처' ? '판매처' : '제조사'}</a></span>)}</p>
       </div>
     </li>
@@ -75,7 +75,7 @@ export function ItemList({ data, pick, left, where, onPick }: { data: PlannerDat
     <section className="block" aria-labelledby="items">
       <h2 id="items">{where}에 놓은 살림</h2>
       <p className="lead">누르면 다른 제품이나 직접 잰 크기로 바꿀 수 있어요. GenRank <Week t={data.week} /> 순위예요.</p>
-      <ul className="items">{data.items.map((i) => <Row key={i.key} info={i} pick={pick} left={left.includes(i.key)} where={where} onPick={onPick} />)}</ul>
+      <ul className="items">{data.items.map((i) => <Row key={i.key} info={i} pick={pick} left={left.includes(i.key)} where={where} week={data.week} onPick={onPick} />)}</ul>
       <h3 id="extra">더 놓아 보기</h3>
       <p className="sub">흔한 크기로 놓아요. AI가 추천한 이름도 같이 보여 드려요.</p>
       <div className="chips" role="group" aria-labelledby="extra">

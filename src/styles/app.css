@@ -549,9 +549,7 @@ table.said th { width: 9rem; padding-right: var(--sp-2); }
 .find strong { font-size: 1.0625rem; font-weight: var(--fw-bold); line-height: 1.4; letter-spacing: -.01em; word-break: keep-all; text-wrap: pretty; }
 .find svg { flex: none; color: var(--icon-muted); }
 .find > button:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.cite { white-space: nowrap; }
 .cite a { padding-block: 6px; }
-.block .cite, .room .cite { white-space: normal; }
 /* 다시 올 때 볼 것 */
 .again { display: flex; margin-top: var(--sp-2); border-block: 1px solid var(--line); }
 .again button { flex: 1 1 0; min-width: 0; min-height: 3.25rem; display: grid; align-content: center; padding: 0; border: 0; background: none; color: var(--text-strong); font: inherit; font-size: var(--fs-small); line-height: 1.35; text-align: left; cursor: pointer; }

@@ -5,6 +5,7 @@ import { RankCite } from '@/components/RankCite.tsx';
 import { Week } from '@/components/When.tsx';
 import { agree, answerOf, askNote, asks, backing, nearOf, sinceLast, WEEK } from '@/lib/asks.ts';
 import { askedLd, listLd } from '@/lib/ld.ts';
+import { items } from '@/lib/data.ts';
 import { itemAnswer, label, narrow, planHref, total } from '@/lib/pages.ts';
 import { meta } from '@/lib/site.ts';
 import { manwon } from '@/lib/words.ts';
@@ -44,21 +45,21 @@ export default async function AskPage({ params }: Props) {
           </section>
           <section className="block" aria-labelledby="since">
             <h2 id="since">지난주와 견주면</h2>
-            <p>{sinceLast(a)}</p>
+            <p>{sinceLast(a)} <a href={a.url}>GenRank <Week t={WEEK} /></a></p>
           </section>
           <p>AI가 자주, 앞쪽에 말한 정도예요. 좋다는 보증은 아니니 값과 후기는 직접 확인하세요.</p>
         </div>
         <div className="side">
           <section className="block" aria-labelledby="try">
             <h2 id="try">{near.length ? '방에 놓을 살림도 보기' : '살림이 방에 들어갈까요?'}</h2>
-            {near.length > 0 && <ul className="rows">{near.map((k) => <li key={k}><a href={`/item/${k}`}>{label(k)} 순위와 크기</a><p>{itemAnswer(k)}</p></li>)}</ul>}
+            {near.length > 0 && <ul className="rows">{near.map((k) => <li key={k}><a href={`/item/${k}`}>{label(k)} 순위와 크기</a><p>{itemAnswer(k)} <a href={items.find((i) => i.key === k)!.question.url}>GenRank <Week t={WEEK} /></a></p></li>)}</ul>}
             {top && <p>{top.name} 월세 {manwon(top.monthly)} 방 {top.count}건 중 {top.small}건은 AI 추천 살림 {total}개를 다 놓기에 좁아요. <RankCite /></p>}
             {a.why && <p>첫 화면의 추천 칸에서는 이런 방일 때 이 질문을 먼저 보여 줘요. “{a.why}”</p>}
             <p><a className="dt-btn dt-btn--primary" href={top ? planHref(top.slug, { monthly: top.monthly }) : '/'}>내 방에 놓아 보기</a></p>
           </section>
           <section className="block" aria-labelledby="more">
             <h2 id="more">이어서 볼 질문</h2>
-            <ul className="rows">{others.map((x) => <li key={x.slug}><a href={asks.find((y) => y.slug === x.slug)!.path}>{x.name}</a><p className="sub">AI 1위 {x.top[0].name}</p></li>)}</ul>
+            <ul className="rows">{others.map((x) => <li key={x.slug}><a href={asks.find((y) => y.slug === x.slug)!.path}>{x.name}</a><p className="sub">AI 1위 {x.top[0].name}, <a href={x.url}>GenRank <Week t={WEEK} /></a></p></li>)}</ul>
             <p><a href="/ready">자취 질문 {asks.length}개 모두 보기</a></p>
           </section>
         </div>
