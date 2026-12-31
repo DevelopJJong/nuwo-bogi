@@ -8,6 +8,8 @@
 
 ### [바로 써 보기: nuwo-bogi.vercel.app](https://nuwo-bogi.vercel.app)
 
+### [시연 영상 보기: YouTube, 1분 40초](https://youtu.be/7JmaAfyqv2c)
+
 <br>
 
 ![GenRank에서 받아온 내용. 침대 추천 순위, 자취 준비 질문, 질문 하나에 AI마다 먼저 말한 이름](.github/readme/genrank.png)
@@ -423,8 +425,12 @@ npm run build
 
 Claude Code로 코드와 시험, 화면 문구 초안, 자료 조사를 했어요. 3D 방과 가구 모양은 Claude의 3D Builds로 만들어 코드로 옮겼고, 화면은 dangto-design 스킬의 규칙을 따랐어요. 주제와 쓰는 사람, 2D로 놓고 3D로 체험하는 순서, 옵션과 집 종류, 첫 화면 구성은 사람이 정했어요.
 
+[시연 영상](https://youtu.be/7JmaAfyqv2c)은 실제 서비스를 녹화한 화면이에요. 녹화는 Codex의 Capture로, 편집은 HyperFrames와 FFmpeg로 했고, 자막 배치와 확대, 검수를 AI가 도왔어요.
+
 ## 만든 것과 출처
 
 Next.js, React, TypeScript, [three.js](https://threejs.org/), [Pretendard](https://github.com/orioncactus/pretendard)로 만들었어요.
 
 출처: [GenRank.com](https://www.genrank.com/ko-kr) 2026년 53주차, [국토교통부 실거래가](https://rt.molit.go.kr/) 2026년 7월부터 12월까지
+
+시연 영상의 음악: "Montauk Point" Kevin MacLeod ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 영상 전체에 깔았고, 곡의 두 부분을 잘라 이어 붙인 뒤 끝에서 소리를 줄였어요.
