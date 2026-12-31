@@ -5,6 +5,7 @@ import '@/styles/controls.css';
 import '@/styles/app.css';
 import { Logo } from '@/components/Logo.tsx';
 import { UnitButton } from '@/components/UnitButton.tsx';
+import { ThemeButton } from '@/components/ThemeButton.tsx';
 import { items, planner, week } from '@/lib/data.ts';
 import { regionIndex } from '@/lib/pages.ts';
 import { meta, NAME, SITE } from '@/lib/site.ts';
@@ -23,9 +24,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko" suppressHydrationWarning>
       <body>
-        {/* 고른 넓이 단위를 그리기 전에 맞춰서 글자가 바뀌어 보이지 않게 한다 */}
-        <script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.unit=JSON.parse(localStorage.getItem('nuwo-bogi:unit'))==='py'?'py':'m2'}catch(e){}" }} />
-        <header className="top"><div><a href="/" className="brand"><Logo /><strong>{NAME}</strong></a><span className="top-links"><UnitButton /><a href="/how">계산 방법</a></span></div></header>
+        {/* 고른 넓이 단위와 화면 밝기를 그리기 전에 맞춰서 화면이 바뀌어 보이지 않게 한다 */}
+        <script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.unit=JSON.parse(localStorage.getItem('nuwo-bogi:unit'))==='m2'?'m2':'py';var t=JSON.parse(localStorage.getItem('nuwo-bogi:theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}" }} />
+        <header className="top"><div><a href="/" className="brand"><Logo /><strong>{NAME}</strong></a><span className="top-links"><UnitButton /><a href="/how">계산 방법</a><ThemeButton /></span></div></header>
         {children}
         <footer className="foot">
           <nav aria-label="다른 페이지">

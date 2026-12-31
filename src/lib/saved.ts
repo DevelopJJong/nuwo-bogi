@@ -19,4 +19,6 @@ export type Last = { week: string; picks: Partial<Record<ItemKey, { id: string; 
 export const lastPicks = makeStore<Last | null>('nuwo-bogi:last', null, (v): v is Last | null => v === null || (typeof (v as Last)?.week === 'string' && typeof (v as Last).picks === 'object'));
 
 export type Unit = 'm2' | 'py';
-export const unitStore = makeStore<Unit>('nuwo-bogi:unit', 'm2', (v): v is Unit => v === 'm2' || v === 'py');
+/** 화면 밝기. auto는 기기 설정을 따른다. */
+export const themeStore = makeStore<'auto' | 'light' | 'dark'>('nuwo-bogi:theme', 'auto', (v): v is 'auto' | 'light' | 'dark' => v === 'auto' || v === 'light' || v === 'dark');
+export const unitStore = makeStore<Unit>('nuwo-bogi:unit', 'py', (v): v is Unit => v === 'm2' || v === 'py');

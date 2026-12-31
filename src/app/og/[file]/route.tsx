@@ -9,7 +9,7 @@ import { base, DEPOSIT, fits, floorOf, HOME, itemStory, label, nameOf, products,
 import { tagsOf } from '@/lib/home.ts';
 import { NAME } from '@/lib/site.ts';
 import { SVG_STYLE, svgText } from '@/lib/svg.ts';
-import { josa, manwon, sizeText } from '@/lib/words.ts';
+import { areaText, josa, manwon, sizeText } from '@/lib/words.ts';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -22,11 +22,11 @@ const cards: Record<string, () => Card> = {
   how: () => ({ title: '방 크기와 살림 자리를 이렇게 계산했어요', lines: ['실제 계약의 방 크기에 AI 추천 살림을 실제 치수로 놓아요'], view: still(fit.floor) }),
   region: () => {
     const l = week.rent.sidos.filter((s) => s.count >= 10 && s.median != null).sort((a, b) => b.median! - a.median!), a = l[0], b = l.at(-1)!;
-    return { title: '같은 월세로 구하는 원룸, 지역마다 얼마나 다를까요?', lines: [`월세 ${manwon(week.rent.sidoBudget.monthly)} 원룸의 가운데 크기`, `${a.name} ${a.median}㎡, ${b.name} ${b.median}㎡`], view: still(floorOf(b.median!)) };
+    return { title: '같은 월세로 구하는 원룸, 지역마다 얼마나 다를까요?', lines: [`월세 ${manwon(week.rent.sidoBudget.monthly)} 원룸의 가운데 크기`, `${a.name} ${areaText(a.median!, 'py')}, ${b.name} ${areaText(b.median!, 'py')}`], view: still(floorOf(b.median!)) };
   },
   ...Object.fromEntries(pageSlugs.map((slug) => [`region-${slug}`, () => {
     const { main } = storyOf(slug), view = still(floorOf(main!.median));
-    return { title: `${region(slug).name} 원룸에 AI 추천 살림이 다 들어갈까요?`, lines: [`보증금 ${manwon(DEPOSIT)}, 월세 ${manwon(main!.monthly)}, 전용 ${main!.median}㎡`, fits(view)], view };
+    return { title: `${region(slug).name} 원룸에 AI 추천 살림이 다 들어갈까요?`, lines: [`보증금 ${manwon(DEPOSIT)}, 월세 ${manwon(main!.monthly)}, 전용 ${areaText(main!.median, 'py')}`, fits(view)], view };
   }])),
   ...Object.fromEntries(items.map((i) => [`item-${i.key}`, () => ({ title: `AI가 추천한 ${i.label}, 내 방에 들어갈까요?`, lines: [itemStory(i.key as ItemKey).text], view: still(typical) })])),
   ...Object.fromEntries(products.map((p) => [`item-${p.info.key}-${p.choice.id.slice(0, 8)}`, () => {

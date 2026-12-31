@@ -62,7 +62,7 @@
   --third: var(--third-base);
 
   /* ===== 글자 (편안 기본) ===== */
-  --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "Pretendard", "Pretendard Variable", "Malgun Near", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-display: var(--font);   /* 브랜드 개성에서만 바뀜 */
   --fs-caption: 0.8125rem;  /* 13 */
   --fs-small: 0.875rem;     /* 14 */

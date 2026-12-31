@@ -32,23 +32,21 @@ export default async function ProductPage({ params }: Props) {
     ['크기 출처', <a key="s" href={size.source}>{size.sourceBy}, {size.checked.replaceAll('-', '. ')} 확인</a>],
   ];
   return (
-    <main className="page">
+    <main className="page flat">
       <Crumbs to={[{ name: info.label, path: `/item/${key}` }, { name: c.name, path: productPath(p) }]} />
-      <div className="ask"><h1>{name}, 내 방에 들어갈까요?</h1></div>
+      <div className="ask"><h1 id="plan">{name}, {view.left.includes(key) ? '이 방에서는 자리를 못 찾았어요' : fits(view)}</h1></div>
       <div className="split">
         <div className="main">
           <section className="room" aria-labelledby="plan">
             <div className="result">
-              <h2 id="plan">{fits(view)}</h2>
-              <p>{here.name}에서 보증금 {manwon(pick.deposit)}, 월세 {manwon(pick.monthly)}으로 구하는 가운데 크기 방에, {josa(info.label, '은/는')} 이 제품으로 놓고 나머지는 AI 추천 1위로 놓은 모습이에요.</p>
+              <p>{here.name}에서 보증금 {manwon(pick.deposit)}, 월세 {manwon(pick.monthly)}으로 구하는 가운데 크기 방이에요. 나머지 살림은 AI 추천 1위로 놓았어요.</p>
             </div>
-            <Still view={view}>전용면적 <Area v={cond.median!} />, 살림 놓을 바닥 <Area v={view.m2} />. 길쭉한 방으로 그렸고 실제 도면이 아니에요.</Still>
+            <Still view={view}>전용면적 <Area v={cond.median!} />, 살림 놓을 바닥 <Area v={view.m2} />. 실제 도면이 아니에요.</Still>
             <a className="dt-btn dt-btn--primary" href={planHref(HOME, pick)}>이 제품으로 내 방에 놓아 보기</a>
           </section>
           <section className="block" aria-labelledby="narrow">
             <h2 id="narrow">{first ? `이 제품을 놓으면 좁은 방이 ${p.tooSmall}건이에요` : `이 제품으로 바꾸면 ${change(p.tooSmall)}`}</h2>
-            <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건에서 셌어요. 살림 {total}개를 다 놓으려면 전용면적 <Area v={p.need} j="가" /> 필요하다고 보고, 그보다 작은 방을 좁은 방으로 봤어요.</p>
-            <p className="sub"><a href="/how#narrow">어떻게 셌는지 보기</a></p>
+            <p>서울에서 보증금 {manwon(week.rent.budget.deposit)} 이하, 월세 {week.rent.budget.monthly - 10}만 원 초과 {manwon(week.rent.budget.monthly)} 이하로 맺은 계약 {week.rent.count.toLocaleString('ko')}건 가운데 전용면적이 <Area v={p.need} />보다 작은 방이에요. 가장 잘 놓이는 모양을 기준으로 셌으니, 이보다 넓어도 위 그림처럼 다 못 놓을 수 있어요. <a href="/how#narrow">어떻게 셌는지 보기</a></p>
           </section>
         </div>
         <div className="side">

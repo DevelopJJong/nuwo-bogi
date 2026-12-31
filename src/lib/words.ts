@@ -15,6 +15,8 @@ export const manwon = (n: number) => n >= 10000 ? `${(n / 10000).toLocaleString(
 /** mm → '120 x 215cm' */
 export const sizeText = (w: number, d: number) => `${w / 10} x ${d / 10}cm`;
 export const months = (ym: string[]) => `${ym[0].slice(0, 4)}년 ${+ym[0].slice(4)}월부터 ${+ym.at(-1)!.slice(4)}월까지`;
+/** 평균. 소수 첫째 자리까지 */
+export const mean = (all: number[]) => Math.round((all.reduce((a, b) => a + b, 0) / all.length) * 10) / 10;
 /** ㎡를 평으로. 1평은 약 3.3058㎡ */
 export const pyeong = (m2: number) => Math.round((m2 / 3.305785) * 10) / 10;
 export const areaText = (m2: number, unit: 'm2' | 'py') => (unit === 'py' ? `${pyeong(m2)}평` : `${m2}㎡`);

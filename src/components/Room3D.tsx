@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import type { RoomScene, Shot, Shown, Stand } from '@/three/scene.ts';
 import { follow } from '@/lib/tilt.ts';
 import { inPart } from '@/lib/walls.ts';
@@ -21,6 +21,8 @@ const KEYS: Record<Stand, Key[]> = {
   lie: [['spin-left', '왼쪽 보기', (s) => s.spin(-30)], ['spin-right', '오른쪽 보기', (s) => s.spin(30)], ['up', '위쪽 보기', (s) => s.lift(15)], ['down', '아래쪽 보기', (s) => s.lift(-15)], ...SIZE],
 };
 
+const MOVES = [['ArrowLeft', 'KeyA'], ['ArrowRight', 'KeyD'], ['ArrowUp', 'KeyW'], ['ArrowDown', 'KeyS'], ['Equal', 'NumpadAdd'], ['Minus', 'NumpadSubtract']];
+
 /** 휴대폰을 움직인 만큼 시선을 돌리는 것을 켰는지. denied는 허락받지 못했을 때, none은 켰는데 센서 값이 오지 않을 때 */
 type Tilt = 'off' | 'on' | 'denied' | 'none';
 const NO_TILT = { denied: '휴대폰 움직임을 읽어도 된다는 허락을 받지 못했어요. 손으로 밀어서 둘러보세요.', none: '이 기기에서는 움직임을 읽지 못했어요. 손으로 밀어서 둘러보세요.' };
@@ -32,9 +34,22 @@ const askTilt = async (): Promise<Tilt> => {
 
 /** 놓은 집을 체험하는 3D 그림. 살림은 옮기지 않고 문만 여닫는다. 3D 부품은 이 화면을 열 때만 받는다. */
 export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
-  const canvas = useRef<HTMLCanvasElement>(null), scene = useRef<RoomScene | null>(null), tags = useRef(new Map<string, HTMLElement>());
+  const canvas = useRef<HTMLCanvasElement>(null), scene = useRef<RoomScene | null>(null), tags = useRef(new Map<string, HTMLElement>()), box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'none'>('loading'), [again, setAgain] = useState(0);
   const [want, setWant] = useState<Stand>(first), hasBed = shown.placed.some((p) => p.id === 'bed'), stand = want === 'lie' && !hasBed ? 'out' : want;
+  // 화면 가득 보기. 그럴 수 없는 브라우저(아이폰)에서는 단추를 보이지 않는다.
+  const [full, setFull] = useState(false), [canFull] = useState(() => typeof document !== 'undefined' && document.fullscreenEnabled);
+  useEffect(() => {
+    const on = () => setFull(!!document.fullscreenElement && document.fullscreenElement === box.current);
+    document.addEventListener('fullscreenchange', on);
+    return () => document.removeEventListener('fullscreenchange', on);
+  }, []);
+  /** 컴퓨터에서는 방향키나 WASD로도 움직인다. 순서는 KEYS와 같다. */
+  const press = (e: KeyboardEvent<HTMLCanvasElement>) => {
+    const i = MOVES.findIndex((m) => m.includes(e.code));
+    if (i < 0 || e.ctrlKey || e.metaKey || e.altKey || !scene.current) return;
+    e.preventDefault(); KEYS[stand][i][2](scene.current);
+  };
   const door = useRef(onDoor);
   useEffect(() => { door.current = onDoor; });
 
@@ -69,31 +84,34 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
     return () => { removeEventListener('deviceorientation', listen); clearTimeout(wait); };
   }, [tilting]);
 
+  // 새 판이 올라온 뒤에도 열어 둔 화면은 예전 3D 파일을 찾는다. 고른 것은 주소에 있으니 두 번째에는 화면을 새로 연다.
+  const reopen = () => { if (again && state === 'failed' && navigator.onLine) location.reload(); else { setState('loading'); setAgain(again + 1); } };
+  const retry = <button type="button" className="dt-btn dt-btn--weak" onClick={reopen}>다시 열기</button>;
   return (
-    <div className="solid">
+    <div className="solid" ref={box}>
       <div className="stands" role="radiogroup" aria-label="체험하는 방법">
         {(Object.keys(LOOK) as Stand[]).map((s) => <label key={s}><input type="radio" name="stand" checked={stand === s} disabled={state !== 'ready' || (s === 'lie' && !hasBed)} onChange={() => setWant(s)} /><span>{LOOK[s].name}</span></label>)}
       </div>
       <div className="solid-view" role="group" aria-label={title}>
-        <canvas key={again} ref={canvas} role="img" aria-label={`${title}. ${shown.placed.map((p) => label(p.id)).join(', ')}`} />
+        <canvas key={again} ref={canvas} tabIndex={0} onKeyDown={press} role="img" aria-label={`${title}. ${shown.placed.map((p) => label(p.id)).join(', ')}`} />
         {/* 그림에서 문을 누르지 못하는 키보드와 화면 낭독기용. 초점이 갔을 때만 보인다 */}
         {state === 'ready' && shown.placed.filter((p) => shown.openable.includes(p.id) && inPart(shown.part, p)).map((p) => {
           const open = !!shown.doors[p.id];
           return <button key={p.id} type="button" className="name" onFocus={() => scene.current?.draw()} aria-expanded={open} ref={(el) => { if (el) tags.current.set(p.id, el); else tags.current.delete(p.id); }} onClick={() => onDoor(p.id)}>{label(p.id)} 문 {open ? '닫기' : '열기'}</button>;
         })}
         {state !== 'ready' && <div className="solid-say" role="status">
-          {state === 'loading' ? <p>방을 세우고 있어요.</p> : state === 'none' ? <p>이 기기에서는 3D 그림을 열지 못했어요. 위에서 본 그림은 그대로 쓸 수 있어요.</p>
-            : <><p>3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p><button type="button" className="dt-btn dt-btn--weak" onClick={() => { setState('loading'); setAgain(again + 1); }}>다시 열기</button></>}
-        </div>}
+          {state === 'loading' ? <p>방을 세우고 있어요.</p> : state === 'none' ? <><p>브라우저가 3D 그림을 그리지 못했어요. 컴퓨터라면 브라우저 설정에서 그래픽 가속을 켜고 브라우저를 다시 시작해 보세요. 위에서 본 그림은 그대로 쓸 수 있어요.</p>{retry}</>
+            : <><p>3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>{retry}</>}        </div>}
       </div>
       {state !== 'none' && <div className="keys solid-keys" role="group" aria-label={stand === 'out' ? '보는 방향' : '움직이기'}>
         {KEYS[stand].map(([i, t, f]) =>
           <button key={t} type="button" className="dt-btn dt-btn--ghost dt-btn--icon" aria-label={t} title={t} disabled={state !== 'ready'} onClick={() => { if (scene.current) f(scene.current); }}><Icon name={i} /></button>)}
+        {canFull && <button type="button" className="dt-btn dt-btn--ghost to-full" disabled={state !== 'ready'} onClick={() => { void (full ? document.exitFullscreen() : box.current?.requestFullscreen())?.catch(() => {}); }}><Icon name={full ? 'small' : 'full'} />{full ? '원래 크기로' : '화면 가득'}</button>}
       </div>}
       {phone && stand === 'lie' && <div className="keys solid-keys">
         <button type="button" className="dt-btn dt-btn--weak" disabled={state !== 'ready'} onClick={() => { if (tilt === 'on') setTilt('off'); else void askTilt().then(setTilt); }}><Icon name="phone" />{tilt === 'on' ? '손으로만 둘러보기' : '휴대폰을 움직여 둘러보기'}</button>
       </div>}
-      {state !== 'none' && <p className="sub" role="status">{stand !== 'lie' || tilt === 'off' ? LOOK[stand].how : tilt === 'on' ? '휴대폰을 움직이는 쪽이 보여요. 손으로 밀어도 돼요.' : NO_TILT[tilt]}</p>}
+      {state !== 'none' && <p className="sub" role="status">{stand !== 'lie' || tilt === 'off' ? <>{LOOK[stand].how}<span className="by-keys"> 그림을 누른 뒤 방향키로도 {stand === 'walk' ? '걸을' : '둘러볼'} 수 있어요.</span></> : tilt === 'on' ? '휴대폰을 움직이는 쪽이 보여요. 손으로 밀어도 돼요.' : NO_TILT[tilt]}</p>}
     </div>
   );
 }
