@@ -73,9 +73,7 @@ AI가 1위로 꼽은 침대, 냉장고, TV, 소파를 놓으면 이 방에서는
 
 <br>
 
-## 심사 조건과 코드 위치
-
-### 다른 참가작과 다른 점
+## 다른 참가작과 다른 점
 
 AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침대, 냉장고, TV, 소파를 제조사나 판매처가 적은 크기 그대로 한 방에 같이 놓아 봐요.
 
@@ -83,14 +81,18 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 
 다 안 들어가면 5위 안에서 무엇을 바꾸면 되는지 알려 주고, 3D 방에 들어가 걸어 보고 누워 볼 수 있어요.
 
+## 심사 조건과 코드 위치
+
 | 심사 항목 | 조건 | 화면에서 보이는 것 | 코드 |
 |---|---|---|---|
+| 독창성 | 다른 참가작과 다른 점 | 추천 살림을 실제 계약된 방 크기에 맞춰 같이 놓고, 그 방에 들어가 누워 봐요. 위의 [다른 참가작과 다른 점](#다른-참가작과-다른-점)에 적었어요 | [`src/components/Room3D.tsx` 14~15줄](src/components/Room3D.tsx#L14-L15) |
 | 데이터의 새 쓰임 | 다른 데이터와 엮기 | 실거래가 계약의 방에 AI 추천 살림을 놓아 보고 좁은 방을 세요 | [`scripts/build-facts.mjs` 114줄](scripts/build-facts.mjs#L114), [`src/components/Fact.tsx` 8줄](src/components/Fact.tsx#L8) |
 | 데이터의 새 쓰임 | 핵심 결과를 API 응답으로 | 처음 놓는 살림과 바꿀 제품이 GenRank 1~5위예요 | [`src/lib/data.ts` 72줄](src/lib/data.ts#L72), [`src/lib/swap.ts` 25줄](src/lib/swap.ts#L25) |
 | 데이터의 새 쓰임 | 새 사실과 근거 | 첫 화면의 "신림 월세 40만 원 방 51건 중 24건"과 동네별 막대 | [`src/lib/pages.ts` 72줄](src/lib/pages.ts#L72), [`src/components/Narrow.tsx` 8줄](src/components/Narrow.tsx#L8) |
 | 사용자와 문제 | 누가 언제 쓰는지 | 첫 화면 제목 아래 한 줄 | [`src/components/Hero.tsx` 10줄](src/components/Hero.tsx#L10) |
 | 사용자와 문제 | 다시 올 이유 | 첫 화면의 이번 주 순위, 방 보러 가는 날, 담아 둔 방 | [`src/components/Again.tsx` 8줄](src/components/Again.tsx#L8), [`src/components/Weekly.tsx` 6줄](src/components/Weekly.tsx#L6), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10) |
 | 핵심 기능 | 이어서 할 일 | 다른 순위로 바꾸기, 방 담기와 보내기, 그날 잴 것을 달력에 넣기 | [`src/components/Swaps.tsx` 10줄](src/components/Swaps.tsx#L10), [`src/components/Send.tsx` 20줄](src/components/Send.tsx#L20), [`src/lib/visit.ts` 36줄](src/lib/visit.ts#L36) |
+| 디자인과 만듦새 | 휴대폰 화면에 맞추기 | 가로 넘침, 누르는 칸 높이, 첫 화면에 보이는 것을 쟀어요. 아래 [화면을 재 본 값](#screen-check)에 적었어요 | [`src/styles/app.css` 7줄](src/styles/app.css#L7) |
 | 검색 노출 | 첫 HTML에 내용, 페이지마다 제목과 설명 | 지역, 살림, 제품, 자취 질문마다 따로 열리는 주소 | [`src/lib/pages.ts` 147줄](src/lib/pages.ts#L147), [`src/lib/asks.ts` 7줄](src/lib/asks.ts#L7), [`src/lib/site.ts` 9줄](src/lib/site.ts#L9), [`src/app/sitemap.ts` 7줄](src/app/sitemap.ts#L7) |
 | 검색 노출 | 공유 그림 | 페이지마다 그 방과 결과, 또는 AI가 꼽은 이름을 그린 그림 | [`src/app/og/[file]/route.tsx` 21줄](src/app/og/%5Bfile%5D/route.tsx#L21) |
 | 검색 노출 | 구조화 데이터 | 제품 크기, 순위, 방 크기 자료, 질문과 답 | [`src/lib/ld.ts` 13~32줄](src/lib/ld.ts#L13-L32) |
@@ -373,6 +375,8 @@ npm run build
 ```
 
 </details>
+
+<a id="screen-check"></a>
 
 **화면을 재 본 값**
 
