@@ -28,7 +28,7 @@ export function Tabs({ tabs, now, result, onTab }: { tabs: Tab[]; now: string; r
         {tabs.map((t, i) => <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={now === t.id} aria-controls={`panel-${t.id}`} tabIndex={now === t.id ? 0 : -1} onClick={() => open(t.id)} onKeyDown={(e) => key(e, i)}>
           <Icon name={t.icon} size={22} /><span>{t.name}{!!t.count && <span className="count num"> {t.count}</span>}</span></button>)}
       </div>
-      {result && <div className="now"><b>{result}</b><button type="button" className="dt-btn dt-btn--weak dt-btn--s" onClick={show}>그림 보기</button></div>}
+      {result && <div className="now"><b>{result}</b><button type="button" className="dt-btn dt-btn--ghost dt-btn--s" onClick={show}>그림 보기</button></div>}
       <noscript><style>{'.panel-body > div[hidden] { display: grid } .menu, .now { display: none }'}</style></noscript>
       <div className="panel-body">
         {tabs.map((t) => <div key={t.id} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={now !== t.id}>{t.body}</div>)}

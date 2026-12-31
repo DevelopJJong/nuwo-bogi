@@ -15,6 +15,8 @@ type Props = {
   doors: Record<string, Opened[]>; // 열어 둔 문
   /** solid: 3D로 볼 때 쓰는 높이와 받을 곳. first는 처음 열 때의 체험 방법 */
   solid: { first: Stand; ceiling: number; mattress: number; sink: number; shot: RefObject<(() => Shot) | null>; openable: string[]; tall: number; onDoor: (id: string) => void } | null; onMode: (to3d: boolean) => void;
+  /** 곧장 누워 보기. 침대가 없으면 없다 */
+  onLie?: () => void;
 };
 const STEP: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
@@ -29,7 +31,7 @@ function badRects(home: Home, placed: Placed[], issues: Issue[]): Rect[] {
   });
 }
 
-export function RoomPlan({ home, placed, outside, items, issues, zones, label, selected, lie, onSelect, onMove, onTurn, onRemove, onBring, busy, children, after, solid, onMode, doors }: Props) {
+export function RoomPlan({ home, placed, outside, items, issues, zones, label, selected, lie, onSelect, onMove, onTurn, onRemove, onBring, busy, children, after, solid, onMode, onLie, doors }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: string; px: number; py: number; x: number; y: number; scale: number } | null>(null);
   // 방 밖에서 들여온 살림으로 초점을 옮겨 키보드로 바로 움직일 수 있게 한다
@@ -81,9 +83,9 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
   const tiny = (r: Rect) => many && !one && Math.min(r.w, r.h * 2) / W < 0.1;
   const bad = badRects(home, placed, issues), title = one ? `${one.name} 바닥 그림` : many ? '집 바닥 그림' : '방 바닥 그림';
   return (<div className={busy ? 'stage stage-busy' : 'stage'} style={{ '--ratio': solid ? 1.12 : W / H } as CSSProperties}>
-    <div className="dt-seg modes" role="radiogroup" aria-label="보는 방법">
+    <div className="views"><div className="modes" role="radiogroup" aria-label="보는 방법">
       {[false, true].map((x) => <label key={String(x)}><input type="radio" name="mode" checked={!!solid === x} onChange={() => onMode(x)} /><span>{x ? '3D로 체험하기' : '위에서 놓기'}</span></label>)}
-    </div>
+    </div>{onLie && !solid && <button type="button" className="lie-now" disabled={busy} onClick={onLie}><span>이 {many ? '집' : '방'}에 </span>누워 보기</button>}</div>
     {many && <div className="dt-seg focus" role="radiogroup" aria-label="크게 볼 곳">
       {[null, ...home.spaces].map((s) => <label key={s?.id ?? 'all'}><input type="radio" name="focus" checked={(one?.id ?? null) === (s?.id ?? null)} onChange={() => setFocus(s?.id ?? null)} /><span>{!s ? '전체' : s.name === '거실 겸 주방' ? '거실' : s.name}</span></label>)}
     </div>}
@@ -105,7 +107,7 @@ export function RoomPlan({ home, placed, outside, items, issues, zones, label, s
     {children}
     {!solid && outside.length > 0 && (
       <div className="outside">
-        <p className="sub">{many ? `집 밖에 남은 살림이에요. 누르면 ${isSplit(home) ? '주방' : '거실'}에 놓아요.` : '방 밖에 남은 살림이에요. 누르면 방 가운데에 놓아요.'}</p>
+        <p className="sub">{many ? `집 밖에 남았어요. 누르면 ${isSplit(home) ? '주방' : '거실'}에 놓아요.` : '방 밖에 남았어요. 누르면 방 가운데에 놓아요.'}</p>
         <div>{outside.map((id) => { const it = items.find((i) => i.id === id); return it && (
           <button key={id} type="button" aria-label={`${label(id)} 방에 놓기`} style={{ width: pct(it.w, home.w + PAD * 2) }} onClick={() => { brought.current = id; onBring(id); }}><Alone it={it} /><span>{text(id)}</span></button>); })}</div>
       </div>

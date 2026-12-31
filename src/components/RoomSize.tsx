@@ -1,5 +1,6 @@
 'use client';
 import { SizeFields } from './SizeFields.tsx';
+import { ShapePlan } from './Plans.tsx';
 import type { PlannerData } from '@/lib/data.ts';
 import { dimsOf, type Dims } from '@/lib/home.ts';
 import { SHAPES, type Shape } from '@/lib/rooms.ts';
@@ -28,13 +29,13 @@ export function RoomSize({ data, pick, m2, onShape, onOwn }: { data: PlannerData
             <li><b>화장실</b><SizeFields name="화장실" value={own.bath} fields={wide(BATH)} onChange={(bath) => onOwn({ ...own, bath })} /></li>
             <li><b>싱크대</b><SizeFields name="싱크대" value={{ w: own.sink }} fields={[{ key: 'w', label: '가로', ...SINK }]} onChange={(v) => onOwn({ ...own, sink: v.w })} /></li>
           </ul>
-          <p className="sub">벽에서 벽까지 잰 길이를 넣어 주세요. 방문은 왼쪽 아래 구석에 있다고 보고 그려요.</p>
+          <p className="sub">벽에서 벽까지 잰 길이를 넣어 주세요.</p>
         </>
       ) : (
         <div className="shape">
           <span id="shape">{parted ? '집 모양' : '방 모양'}</span>
-          <div className="dt-seg" role="radiogroup" aria-labelledby="shape">
-            {(Object.keys(SHAPES) as Shape[]).filter((s) => !parted || s !== 'ell').map((s) => <label key={s}><input type="radio" name="shape" checked={pick.shape === s || (parted && s === 'box' && pick.shape === 'ell')} onChange={() => onShape(s)} /><span>{SHAPES[s]}</span></label>)}
+          <div className="plans" role="radiogroup" aria-labelledby="shape">
+            {(Object.keys(SHAPES) as Shape[]).filter((s) => !parted || s !== 'ell').map((s) => <label key={s}><input type="radio" name="shape" checked={pick.shape === s || (parted && s === 'box' && pick.shape === 'ell')} onChange={() => onShape(s)} /><ShapePlan shape={s} /><span>{SHAPES[s]}</span></label>)}
           </div>
         </div>
       )}

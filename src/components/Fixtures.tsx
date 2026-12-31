@@ -18,19 +18,18 @@ export function Extras({ data, pick, home, onPick }: { data: PlannerData; pick: 
   // 세탁기가 이미 있으면 세탁건조기는 사지 않아도 된다
   const had = useRef(false); // 켜기 전에 세탁건조기를 이미 꺼 두었는지
   const built = (on: boolean) => { if (on) had.current = pick.off.includes('washer'); onPick({ ...pick, built: on, off: on ? [...new Set([...pick.off, 'washer'])] : had.current ? pick.off : pick.off.filter((k) => k !== 'washer') }); };
-  const ask = (id: string, name: string, on: boolean, set: (x: boolean) => void) => <div className="shape">
-    <span id={id}>{name}</span>
-    <div className="dt-seg" role="radiogroup" aria-labelledby={id}>{[false, true].map((x) => <label key={String(x)}><input type="radio" name={id} checked={on === x} onChange={() => set(x)} /><span>{x ? '있음' : '없음'}</span></label>)}</div>
-  </div>;
+  const ask = (id: string, name: string, on: boolean, set: (x: boolean) => void) => <label className="shape have">
+    <span>{name}</span><input type="checkbox" role="switch" className="dt-switch-l" name={id} checked={on} onChange={() => set(!on)} />
+  </label>;
   return (
     <div className="fixtures">
       {ask('balcony', '베란다', pick.balcony > 0, (x) => balcony(x ? data.balcony.deep : 0))}
       {pick.balcony > 0 && <>
         <SizeFields name="베란다" value={{ deep: pick.balcony }} fields={[{ key: 'deep', label: '베란다 깊이', ...BALCONY }]} onChange={(v) => balcony(v.deep)} />
-        <p className="sub">세탁건조기와 건조대는 베란다에 먼저 놓아 봐요. 방 크기는 그대로예요. 깊이는 어림한 값이라 재서 고쳐 주세요.</p>
+        <p className="sub">깊이는 어림한 값이라 재서 고쳐 주세요.</p>
       </>}
       {ask('built', '싱크대 아래 세탁기', pick.built, built)}
-      {pick.built && <p className="sub">세탁기가 이미 있으니 살 것에서 세탁건조기는 뺐어요. 가구 메뉴에서 다시 켤 수 있어요.</p>}
+      {pick.built && <p className="sub">살 것에서 세탁건조기는 뺐어요.</p>}
     </div>
   );
 }
@@ -65,9 +64,9 @@ export function Fixtures({ data, pick, home, label, onPick }: { data: PlannerDat
               </li>
             ))}
           </ul>
-          <p className="sub">그림에서 실제 자리로 끌어다 놓으세요. 다시 놓아도 그 자리에 있어요.{closet && pick.off.includes('wardrobe') && ' 붙박이장이 있어서 옷장은 뺐어요. 가구 메뉴에서 다시 켤 수 있어요.'}</p>
+          <p className="sub">그림에서 실제 자리로 끌어다 놓으세요.{closet && pick.off.includes('wardrobe') && ' 살 것에서 옷장은 뺐어요.'}</p>
         </>
-      ) : <p className="sub">붙박이장이 있는 방이면 넣어 주세요. 그 자리를 피해서 놓아 볼게요.</p>}
+      ) : null}
     </div>
   );
 }

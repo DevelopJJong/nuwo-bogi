@@ -7,7 +7,7 @@ export function SetList({ title }: { title: string }) {
   return (
     <section className="block" aria-labelledby="set">
       <h2 id="set">{title}</h2>
-      <p className="lead">AI가 가장 많이 추천한 제품들이에요. 누르면 다른 제품과 크기를 볼 수 있어요.</p>
+      <p className="lead">누르면 다른 제품과 크기를 볼 수 있어요.</p>
       <ul className="rows">
         {items.map((i) => { const p = productsOf(i.key).find((x) => x.index === base.chosen[i.key])!; return (
           <li key={i.key}>

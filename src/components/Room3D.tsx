@@ -10,9 +10,9 @@ type Props = Shown & { first: Stand; label: (id: string) => string; title: strin
 type Key = [Parameters<typeof Icon>[0]['name'], string, (s: RoomScene) => void];
 
 const LOOK: Record<Stand, { name: string; how: string }> = {
-  out: { name: '밖에서 보기', how: '옷장이나 냉장고를 눌러 문을 열어 보세요. 밀면 집이 돌아가요.' },
-  walk: { name: '들어가 보기', how: '바닥을 누르면 거기까지 걸어가요. 밀면 둘러볼 수 있어요.' },
-  lie: { name: '누워 보기', how: '침대에 누우면 이렇게 보여요. 밀어서 둘러보세요.' },
+  out: { name: '밖에서 보기', how: '옷장이나 냉장고를 누르면 문이 열려요.' },
+  walk: { name: '들어가 보기', how: '바닥을 누르면 거기까지 걸어가요.' },
+  lie: { name: '누워 보기', how: '밀면 천장과 옆을 둘러볼 수 있어요.' },
 };
 const SIZE: Key[] = [['add', '크게 보기', (s) => s.scale(1.25)], ['less', '작게 보기', (s) => s.scale(0.8)]];
 const KEYS: Record<Stand, Key[]> = {
@@ -71,7 +71,7 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
 
   return (
     <div className="solid">
-      <div className="dt-seg stands" role="radiogroup" aria-label="체험하는 방법">
+      <div className="stands" role="radiogroup" aria-label="체험하는 방법">
         {(Object.keys(LOOK) as Stand[]).map((s) => <label key={s}><input type="radio" name="stand" checked={stand === s} disabled={state !== 'ready' || (s === 'lie' && !hasBed)} onChange={() => setWant(s)} /><span>{LOOK[s].name}</span></label>)}
       </div>
       <div className="solid-view" role="group" aria-label={title}>
@@ -88,7 +88,7 @@ export function Room3D({ first, label, title, shot, onDoor, ...shown }: Props) {
       </div>
       {state !== 'none' && <div className="keys solid-keys" role="group" aria-label={stand === 'out' ? '보는 방향' : '움직이기'}>
         {KEYS[stand].map(([i, t, f]) =>
-          <button key={t} type="button" className="dt-btn dt-btn--weak dt-btn--icon" aria-label={t} title={t} disabled={state !== 'ready'} onClick={() => { if (scene.current) f(scene.current); }}><Icon name={i} /></button>)}
+          <button key={t} type="button" className="dt-btn dt-btn--ghost dt-btn--icon" aria-label={t} title={t} disabled={state !== 'ready'} onClick={() => { if (scene.current) f(scene.current); }}><Icon name={i} /></button>)}
       </div>}
       {phone && stand === 'lie' && <div className="keys solid-keys">
         <button type="button" className="dt-btn dt-btn--weak" disabled={state !== 'ready'} onClick={() => { if (tilt === 'on') setTilt('off'); else void askTilt().then(setTilt); }}><Icon name="phone" />{tilt === 'on' ? '손으로만 둘러보기' : '휴대폰을 움직여 둘러보기'}</button>

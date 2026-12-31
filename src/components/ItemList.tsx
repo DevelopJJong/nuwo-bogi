@@ -4,6 +4,8 @@ import type { Choice, ItemInfo, PlannerData } from '@/lib/data.ts';
 import { cleanName, MAX_MORE, NAME } from '@/lib/share.ts';
 import type { Mine, Pick } from '@/lib/start.ts';
 import { josa, sizeText } from '@/lib/words.ts';
+import { Alone } from './Drawing.tsx';
+import { Icon } from './icons.tsx';
 import { nextId, THING_FIELDS } from './Fixtures.tsx';
 import { SizeFields } from './SizeFields.tsx';
 
@@ -12,24 +14,26 @@ const about = (c: Choice) => c.onTop ? '책상 위에 올리는 제품이라 바
 const without = (mine: Pick['mine'], key: string) => Object.fromEntries(Object.entries(mine).filter(([k]) => k !== key));
 
 /** 살림 하나. AI가 추천한 제품에서 고르거나, 가진 것을 재서 넣는다. */
-function Row({ info, week, pick, left, where, onPick }: { info: ItemInfo; week: string; pick: Pick; left: boolean; where: string; onPick: (p: Pick) => void }) {
+function Row({ info, pick, left, where, onPick }: { info: ItemInfo; pick: Pick; left: boolean; where: string; onPick: (p: Pick) => void }) {
   const [open, setOpen] = useState(false);
   const c = info.choices[pick.chosen[info.key]], on = !pick.off.includes(info.key), id = `more-${info.key}`, mine: Mine | undefined = pick.mine[info.key];
   const lit = pick.off.filter((o) => o !== info.key), start = (): Mine => { const p = c.place!; return { w: p.w, d: p.d, h: p.h, front: p.front }; };
+  const it = { ...c.place!, ...mine }, long = Math.max(it.w, it.d), big = 26 + 26 * Math.min(1, long / 215); // 작은 살림도 알아보게 조금 키운다
   return (
     <li className="item">
-      <label className="item-top">
-        <span><b>{info.label}</b><span className="sub num">{mine ? `${mine.w} x ${mine.d}cm` : about(c)}{left && `, ${where} 밖에 있어요`}</span></span>
+      <div className="item-row">
+        <button type="button" className="item-open" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+          <span className="item-pic" aria-hidden="true"><span style={{ width: big * it.w / long, height: big * it.d / long }}><Alone it={it} /></span></span>
+          <span><span className="item-label"><b>{info.label}</b><Icon name={open ? 'up' : 'down'} size={16} /></span>
+            <span>{mine ? '직접 잰 크기' : c.name}</span>
+            <span className="sub num">{mine ? `${mine.w} x ${mine.d}cm` : about(c)}{left && `, ${where} 밖에 있어요`}</span></span>
+        </button>
         <input type="checkbox" role="switch" className="dt-switch-l" checked={on} aria-label={`${info.label} ${where}에 놓기`}
           onChange={() => onPick({ ...pick, off: on ? [...pick.off, info.key] : lit })} />
-      </label>
-      {mine ? <p className="item-name">직접 잰 {info.label}</p>
-        : <p className="item-name">{c.name}{c.drawnAs && <span className="sub">{BRAND_ONLY.includes(info.key) ? '추천은 브랜드까지예요. ' : ''}{c.drawnAs} 크기로 그렸어요.</span>}</p>}
-      <div className="item-foot">
-        {mine ? <p className="sub">AI 직접 넣은 크기로 놨어요.</p> : <p className="sub">AI 추천 {c.rank}위, 답변 {info.question.answers}개 중 {c.mentions}개<br /><a href={info.question.url}>GenRank {week}</a></p>}
-        <button type="button" className="dt-btn dt-btn--weak dt-btn--s" aria-expanded={open} aria-controls={id} aria-label={`${info.label} 다른 제품이나 직접 잰 크기로 바꾸기`} onClick={() => setOpen(!open)}>{open ? '접기' : '바꾸기'}</button>
       </div>
+      {!mine && <p className="item-from"><a href={info.question.url}>GenRank {c.rank}위, AI 답변 {info.question.answers}개 중 {c.mentions}개</a></p>}
       <div id={id} hidden={!open} className="choices">
+        {!mine && c.drawnAs && <p className="sub">{BRAND_ONLY.includes(info.key) ? 'AI 추천은 브랜드까지예요. ' : ''}{c.drawnAs} 크기로 그렸어요.</p>}
         <div role="radiogroup" aria-label={`${info.label} 제품`} className="choices">
           {info.choices.map((x, i) => (x.rank <= 3 || x.place) && (
             <label key={x.id}>
@@ -59,7 +63,7 @@ function AddMore({ pick, onPick }: { pick: Pick; onPick: (p: Pick) => void }) {
       <label className="add-name"><span>이름</span><input value={name} maxLength={NAME} onChange={(e) => setName(e.target.value)} /></label>
       <SizeFields name="새 살림" value={size} fields={THING_FIELDS} onChange={setSize} />
       <button type="submit" className="dt-btn dt-btn--weak" disabled={!ok || full}>내 살림 놓기</button>
-      <p className="sub">{full ? `내 살림은 ${MAX_MORE}개까지 놓을 수 있어요.` : '피아노나 화장대처럼 적으면 돼요. 앞에 비울 자리는 문을 열거나 앉을 때 필요한 만큼이에요.'}</p>
+      <p className="sub">{full ? `내 살림은 ${MAX_MORE}개까지 놓을 수 있어요.` : '앞에 비울 자리는 문을 열거나 앉을 때 필요한 만큼이에요.'}</p>
     </form>
   );
 }
@@ -69,10 +73,10 @@ export function ItemList({ data, pick, left, where, onPick }: { data: PlannerDat
   return (
     <section className="block" aria-labelledby="items">
       <h2 id="items">{where}에 놓은 살림</h2>
-      <p className="lead">AI가 추천한 제품을 실제 크기로 놓았어요. 다른 제품으로 바꾸거나 필요 없는 건 빼 보세요. 이미 가진 살림은 재서 넣으면 돼요.</p>
-      <ul className="items">{data.items.map((i) => <Row key={i.key} info={i} week={data.week} pick={pick} left={left.includes(i.key)} where={where} onPick={onPick} />)}</ul>
+      <p className="lead">누르면 다른 제품이나 직접 잰 크기로 바꿀 수 있어요. GenRank {data.week} 순위예요.</p>
+      <ul className="items">{data.items.map((i) => <Row key={i.key} info={i} pick={pick} left={left.includes(i.key)} where={where} onPick={onPick} />)}</ul>
       <h3 id="extra">더 놓아 보기</h3>
-      <p className="sub">AI AI 추천은 아니고 흔한 크기예요. 놓은 뒤에 실제 크기로 고칠 수 있어요.</p>
+      <p className="sub">AI 추천이 아니라 흔한 크기예요.</p>
       <div className="chips" role="group" aria-labelledby="extra">
         {data.extras.map((e) => { const has = pick.extras.includes(e.key); return (
           <button key={e.key} type="button" className="dt-chip dt-chip--l" aria-pressed={has} onClick={() => onPick({ ...pick, extras: has ? pick.extras.filter((x) => x !== e.key) : [...pick.extras, e.key], mine: without(pick.mine, e.key) })}>{e.label}</button>); })}

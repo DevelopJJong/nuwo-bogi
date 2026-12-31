@@ -59,9 +59,9 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
   return (
     <div className="next">
       <button type="button" className={main ? 'dt-btn dt-btn--primary' : 'dt-btn dt-btn--weak'} onClick={send}><Icon name="send" />같이 볼 사람에게 보내기</button>
-      <button type="button" className="dt-btn dt-btn--weak" disabled={saved} onClick={() => { setUrl(''); setSaid(onSave()); }}><Icon name="add" />{saved ? '담은 방' : '이 방 담기'}</button>
-      <button type="button" className="dt-btn dt-btn--weak" disabled={drawing} onClick={save}><Icon name="image" />그림 저장하기</button>
-      <p role="status" className="sub">{said || (saved ? '' : '담아 두면 다른 방과 비교할 수 있어요.')}</p>
+      <button type="button" className="dt-btn dt-btn--ghost" disabled={saved} onClick={() => { setUrl(''); setSaid(onSave()); }}><Icon name="add" />{saved ? '담은 방' : '이 방 담기'}</button>
+      <button type="button" className="dt-btn dt-btn--ghost" disabled={drawing} onClick={save}><Icon name="image" />그림 저장하기</button>
+      <p role="status" className="sub">{said}</p>
       {url && <input readOnly value={url} aria-label="보낼 주소" onFocus={(e) => e.target.select()} />}
     </div>
   );
