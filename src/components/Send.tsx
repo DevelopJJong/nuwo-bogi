@@ -31,7 +31,7 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
   };
   const save = async (e: MouseEvent<HTMLButtonElement>) => {
     const svg = e.currentTarget.closest('.room')?.querySelector<SVGSVGElement>('.plan svg'), solid = shot.current?.();
-    if (!svg && !solid) return;
+    if (!svg && !solid) { setUrl(''); setSaid('지금은 3D 그림이 없어서 저장하지 못했어요. 위에서 놓기를 고르면 그 그림을 저장할 수 있어요.'); return; }
     setDrawing(true); setUrl('');
     try {
       const { home, placed, m2 } = view, many = roomsOf(home).length > 1, at = svg?.viewBox.baseVal;

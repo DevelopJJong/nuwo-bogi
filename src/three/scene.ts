@@ -4,6 +4,7 @@ import { AIR_GAP, type Aircon, type AirconSize } from '@/lib/aircon.ts';
 import type { Home } from '@/lib/home.ts';
 import type { Item, Placed, Rect } from '@/lib/layout.ts';
 import { leavesOf, tipOf, toHome, type Opened } from '@/lib/doors.ts';
+import { glOf, NoWebGL } from '@/lib/open3d.ts';
 import { entrance, groundOf, pathTo, stepOn, type Ground, type Point } from '@/lib/walk.ts';
 import { bathSpots, counterTurn, hallOf, inPart, THICK, wallsOf, within, zonesOfHome, type Spot, type Wall } from '@/lib/walls.ts';
 import { aircon } from './extras.ts';
@@ -22,7 +23,8 @@ export type Shown = {
 };
 /** out: 밖에서 집 전체 보기. walk: 안에 서서 걷기. lie: 침대에 누워 보기 */
 export type Stand = 'out' | 'walk' | 'lie';
-type Hooks = { tap: (id: string) => void; tags: () => Map<string, HTMLElement> };
+/** fail: 세우거나 그리다 오류가 났을 때. cut: 3D가 끊기면 true, 돌아오면 false */
+type Hooks = { tap: (id: string) => void; tags: () => Map<string, HTMLElement>; fail: (e: unknown) => void; cut: (off: boolean) => void };
 type Eye = { x: number; y: number; z: number; yaw: number; pitch: number; fov: number };
 export type Shot = { image: HTMLCanvasElement; width: number; height: number };
 
@@ -67,16 +69,21 @@ export class RoomScene {
   private off = new AbortController();
   private ray = new Raycaster();
 
-  constructor(private canvas: HTMLCanvasElement, private hooks: Hooks) {
-    this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-    this.gl.debug.checkShaderErrors = false; this.gl.shadowMap.enabled = true; this.gl.shadowMap.autoUpdate = false; this.gl.shadowMap.type = PCFShadowMap;
-    this.sun.castShadow = true; this.sun.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048); this.sun.shadow.radius = 7; this.sun.shadow.normalBias = 1.2; this.sun.shadow.bias = -0.0004; this.sun.shadow.intensity = 0.75;
+  /** light: 가장자리를 다듬지 않고 그림자도 그리지 않는 가벼운 설정 */
+  constructor(private canvas: HTMLCanvasElement, private hooks: Hooks, light = false) {
+    const context = glOf(canvas, light);
+    try { this.gl = new WebGLRenderer({ canvas, context, antialias: !light, alpha: true }); }
+    catch (e) { const lost = context.isContextLost(); context.getExtension('WEBGL_lose_context')?.loseContext(); throw lost ? new NoWebGL('준비하는 중에 끊겼어요') : e; }
+    this.gl.debug.checkShaderErrors = false; this.gl.shadowMap.enabled = !light; this.gl.shadowMap.autoUpdate = false; this.gl.shadowMap.type = PCFShadowMap;
+    this.sun.castShadow = !light; this.sun.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048); this.sun.shadow.radius = 7; this.sun.shadow.normalBias = 1.2; this.sun.shadow.bias = -0.0004; this.sun.shadow.intensity = 0.75;
     const sky = new HemisphereLight('#fffdf8', '#f3e9da', 2.35); // 반사 환경은 쓰지 않는다. 그것을 준비하느라 처음 열 때 화면이 멈춘다
     this.gl.toneMapping = NeutralToneMapping;
     this.scene.add(sky, this.sun, this.sun.target, this.shell, this.shade, this.marks, this.people, this.things);
     const on = <K extends keyof HTMLElementEventMap>(t: K, f: (e: HTMLElementEventMap[K]) => void, passive = true) => canvas.addEventListener(t, f, { signal: this.off.signal, passive });
     on('pointerdown', this.down); on('pointermove', this.move); on('pointerup', this.up); on('pointercancel', this.cancel);
-    canvas.addEventListener('webglcontextrestored', this.draw, { signal: this.off.signal });
+    canvas.addEventListener('webglcontextlost', () => this.hooks.cut(true), { signal: this.off.signal });
+    // 돌아오면 그림자부터 다시 그린다. 준비하던 중에 끊겼으면 그 준비는 끝나지 않으니 바로 그린다
+    canvas.addEventListener('webglcontextrestored', () => { this.stale = true; if (this.homeKey && this.groundKey) this.warm = true; this.draw(); this.hooks.cut(false); }, { signal: this.off.signal });
     on('touchstart', (e) => { if (e.touches.length > 1) e.preventDefault(); }, false);
     on('wheel', this.wheel, false);
   }
@@ -94,14 +101,16 @@ export class RoomScene {
     this.shownKey = all; this.stale = true; this.now = s;
     // 처음 열 때는 조금씩 나눠 세운다. 한꺼번에 하면 그동안 화면이 멈춘다
     const work = this.steps(s), job = ++this.job;
-    if (this.warm) { while (!work.next().done); return; }
-    const go = () => {
+    if (this.warm) { this.safe(() => { while (!work.next().done); }); return; }
+    const go = () => this.safe(() => {
       const end = performance.now() + 8;
       while (performance.now() < end) { if (job !== this.job || this.off.signal.aborted || work.next().done) return; }
       setTimeout(go);
-    };
+    });
     go();
   }
+  /** 세우거나 그리다 난 오류를 화면에 알린다. 3D가 끊겨서 난 것은 돌아올 때까지 기다린다. */
+  private safe(f: () => void) { try { f(); } catch (e) { if (!this.off.signal.aborted && !this.gl.getContext().isContextLost()) this.hooks.fail(e); } }
   private *steps(s: Shown): Generator<void> {
     const key = JSON.stringify([s.home, s.ceiling, s.sink]), fresh = key !== this.homeKey;
     if (fresh) { this.homeKey = ''; yield* this.build(s); this.homeKey = key; }
@@ -449,8 +458,8 @@ export class RoomScene {
 
   // 그리기 --------------------------------------------------------------------
   draw = () => { if (!this.frame && this.now && this.warm) this.frame = requestAnimationFrame(this.tick); };
-  private tick = (t: number) => {
-    this.frame = 0;
+  private tick = (t: number) => { this.frame = 0; this.safe(() => this.paint(t)); };
+  private paint(t: number) {
     if (!this.now) return;
     const before = this.last, dt = Math.min(50, t - this.last || 16), k = 1 - Math.exp(-dt / 70);
     this.last = t;
@@ -491,7 +500,7 @@ export class RoomScene {
     this.gl.render(this.scene, this.camera);
     this.names();
     if (more) this.draw();
-  };
+  }
   /** 움직이는 동안 느려지면 잠깐 덜 선명하게 그리고, 멈추면 다시 선명하게 그린다. */
   private focus(moving: boolean, gap: number) {
     if (moving && gap < 200) {

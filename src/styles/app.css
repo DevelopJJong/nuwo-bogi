@@ -196,12 +196,22 @@ h3 { font-size: var(--fs-body); font-weight: var(--fw-semibold); }
 .solid-view { position: relative; aspect-ratio: 1.12; min-height: 15rem; max-height: calc(100dvh - 21.5rem); overflow: hidden; border-radius: var(--r-card); background: var(--fill-subtle); user-select: none; -webkit-user-select: none; }
 .focus ~ .solid .solid-view { min-height: 11rem; max-height: calc(100dvh - 24.5rem); }
 .solid-view canvas { display: block; width: 100%; height: 100%; }
+.solid-view > canvas[hidden] { display: none; }
 .solid-view > canvas { touch-action: pan-y; cursor: grab; }
 .name { position: absolute; left: 0; top: 0; pointer-events: none; border: 0; margin: 0; padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, var(--paper) 90%, transparent); color: var(--ink); font: inherit; font-size: .75rem; font-weight: var(--fw-semibold); line-height: 1.25; white-space: nowrap; will-change: transform; }
 .name .num { margin-left: 4px; font-weight: var(--fw-regular); }
 .name[aria-expanded="true"] { background: var(--ink); color: #fff; z-index: 1; }
 .name:not(:focus-visible) { opacity: 0; }
 .solid-say { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-5); text-align: center; }
+.solid-say p { max-width: 30rem; word-break: keep-all; }
+/* 끊긴 동안에는 멈춘 그림 대신 글만 보인다 */
+.solid-cut { background: var(--fill-subtle); z-index: 2; }
+/* 3D를 못 쓰는 브라우저. 예시 그림과 글이 다 보이게 높이를 풀어 둔다 */
+.solid-view.solid-no { aspect-ratio: auto; max-height: none; }
+.solid-no .solid-say { position: static; }
+.solid-say figure { display: grid; justify-items: center; gap: var(--sp-2); margin: 0; }
+.solid-say figure img { width: min(100%, 17rem); height: auto; }
+.solid-say figcaption { color: var(--text-muted); font-size: var(--fs-small); }
 .keys.solid-keys { justify-content: center; padding-top: var(--sp-2); flex-wrap: nowrap; }
 @media (max-width: 359px) { .keys.solid-keys { gap: 2px; } }
 /* 보는 방법을 바꿀 때 잠깐 덮어 두는, 바꾸기 전 모습 */

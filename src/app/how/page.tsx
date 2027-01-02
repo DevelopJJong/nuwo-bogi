@@ -9,6 +9,7 @@ import { RankCite } from '@/components/RankCite.tsx';
 import { OpenHash } from '@/components/OpenHash.tsx';
 import { Still } from '@/components/Still.tsx';
 import { items, planner, region, rent, rules, shownSteps, sizes, slugs, week } from '@/lib/data.ts';
+import { SAY, WAIT, webglText } from '@/lib/open3d.ts';
 import { base, floorOf, HOME, label, productsOf, still, total } from '@/lib/pages.ts';
 import { askedLd, datasetLd } from '@/lib/ld.ts';
 import { MAKER } from '@/lib/maker.ts';
@@ -37,15 +38,19 @@ const { steps } = rent, top5 = narrowerOf(steps).slice(0, 5), guOf = (slug: stri
 const baths = rules.split_plans.map((p) => p[3]).map((n) => Math.round(n * 10) / 10);
 /** 맨 위 그림에 쓰는 냉장고와, 살림이 다 들어가는 가장 작은 쪽의 방 */
 const fridge = productsOf('fridge').find((p) => p.index === base.chosen.fridge)!.choice.place!, room = still(floorOf(Math.ceil(fit.need) + 2));
-/** 자료가 없거나 늦을 때 화면에 뜨는 글. LoadNotice.tsx, Planner.tsx, Room3D.tsx에 있는 글과 같은지 tests/notices.test.mjs가 본다 */
+/** 자료가 없거나 늦을 때 화면에 뜨는 글. 3D 글은 open3d.ts에서 화면과 같이 가져오고, 나머지는 LoadNotice.tsx, Planner.tsx에 있는 글과 같은지 tests/notices.test.mjs가 본다 */
 const here = region(HOME).name, next = region('seoul-dongjak').name;
 const notices = [
   { when: '지역 자료가 1초 넘게 걸릴 때', say: slowText(next, here), then: '그동안 보던 방은 그대로 쓸 수 있어요.' },
   { when: '15초가 지나거나 연결이 끊겼을 때', say: failedText(next, here), then: '“다시 가져오기”를 누르면 그 지역을 다시 불러와요.' },
   { when: '고른 조건으로 맺은 계약이 없을 때', say: `${next}에는 이 조건으로 맺은 원룸 계약이 없어요`, then: '계약이 있는 가장 가까운 월세로 보거나, 직접 잰 크기로 놓을 수 있어요.' },
   { when: '살림 자리를 찾는 데 1초 넘게 걸릴 때', say: '놓을 자리를 찾고 있어요', then: '금방 끝나요.' },
-  { when: '3D 방을 여는 동안', say: '방을 세우고 있어요.', then: '' },
-  { when: '3D 방을 못 불러왔을 때', say: '3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', then: '“다시 열기”를 누르면 다시 불러와요. 위에서 본 그림은 그대로 쓸 수 있어요.' },
+  { when: '3D 방을 여는 동안', say: SAY.loading, then: '안 되면 가벼운 설정으로 한 번 더 열어 봐요. 그때는 그림자가 없고 가장자리가 조금 거칠어요.' },
+  { when: '3D 방을 못 불러왔을 때', say: SAY.failed, then: `“${SAY.again}”를 누르면 다시 불러와요. ${SAY.still}` },
+  { when: '컴퓨터 브라우저가 3D를 못 그릴 때', say: webglText(false), then: `미리 그려 둔 예시 그림을 같이 보여 줘요. ${SAY.still}` },
+  { when: '휴대폰 브라우저가 3D를 못 그릴 때', say: webglText(true), then: `미리 그려 둔 예시 그림을 같이 보여 줘요. ${SAY.still}` },
+  { when: '3D를 여는 중에 다른 오류가 났을 때', say: SAY.broken, then: `“${SAY.again}”를 누르면 처음부터 다시 열어요. ${SAY.still}` },
+  { when: '쓰는 중에 3D가 끊겼을 때', say: SAY.cut, then: `${WAIT / 1000}초가 지나도 안 돌아오면 “${SAY.gone}”라고 알리고 “${SAY.again}” 단추를 보여 줘요.` },
   { when: '화면을 그리다 멈췄을 때', say: '화면을 보여 주지 못했어요', then: '“다시 해 보기”를 누르면 화면을 새로 열어요.' },
 ];
 
