@@ -17,7 +17,7 @@ export function GET() {
 - 살림은 GenRank.com이 잰 AI 답변에서 자주, 앞쪽에 나온 제품이에요. 제품이 좋다는 보증이 아니에요.
 - 크기는 제조사나 판매처가 적은 치수예요.
 - 자료가 없거나 늦거나 못 불러오면 화면에 그렇게 알리고 다시 가져오기 단추를 보여 줘요. 뜨는 글은 ${href('/how')}#wait 에 있어요.
-${top ? `- ${top.name} 월세 ${manwon(top.monthly)} 방 ${top.count}건 중 ${top.small}건은 AI 추천 살림 ${total}개를 다 놓기에 좁아요.\n` : ''}
+${top ? `- ${top.name} 월세 ${manwon(top.monthly)} 방 ${top.count}건 중 ${top.small}건은 AI 추천 살림 ${total}개를 다 놓기에 좁아요.\n` : ''}- 월세를 10만 원 더 낸 칸의 가운데 방이 늘 넓지는 않아요. 이웃한 월세 칸 ${rent.steps.compared}쌍 가운데 ${rent.steps.wider}쌍은 ${rent.steps.gap}㎡ 이상 넓었고 ${rent.steps.narrower}쌍은 ${rent.steps.gap}㎡ 이상 좁았어요. 보증금 ${manwon(rent.steps.deposit)} 이하로 이미 맺은 원룸 계약이고 넓이만 견줬어요. 자세한 것은 ${href('/how')}#wider 에 있어요.
 ## 주요 주소
 
 ${link('첫 화면', '/', '지역, 보증금, 월세를 고르고 살림을 놓아 봐요')}

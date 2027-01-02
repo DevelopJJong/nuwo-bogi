@@ -49,16 +49,16 @@ Node.js 22 이상에서 http://localhost:3210 을 열어요. 모아 둔 자료�
 ### 비었을 때, 느릴 때, 실패했을 때
 
 - **느릴 때(1초 뒤):** "사당 자료를 가져오고 있어요. 아래는 아직 신림 방이에요." [`src/components/LoadNotice.tsx` 12줄](src/components/LoadNotice.tsx#L12)
-- **실패했을 때(15초 뒤 멈추거나 연결이 끊기면):** "사당 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 신림 방이에요."와 "다시 가져오기" 단추. [`src/components/LoadNotice.tsx` 13줄](src/components/LoadNotice.tsx#L13), 시간을 재는 곳은 [`src/components/Planner.tsx` 143줄](src/components/Planner.tsx#L143)
-- **비었을 때:** "사당에는 이 조건으로 맺은 원룸 계약이 없어요"와 가까운 월세로 보는 단추. [`src/components/Planner.tsx` 337~339줄](src/components/Planner.tsx#L337-L339)
+- **실패했을 때(15초 뒤 멈추거나 연결이 끊기면):** "사당 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 신림 방이에요."와 "다시 가져오기" 단추. [`src/components/LoadNotice.tsx` 13줄](src/components/LoadNotice.tsx#L13), 시간을 재는 곳은 [`src/components/Planner.tsx` 145줄](src/components/Planner.tsx#L145)
+- **비었을 때:** "사당에는 이 조건으로 맺은 원룸 계약이 없어요"와 가까운 월세로 보는 단추. [`src/components/Planner.tsx` 342~344줄](src/components/Planner.tsx#L342-L344)
 - **3D:** "방을 세우고 있어요."와, 못 열면 "3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."와 "다시 열기" 단추. [`src/components/Room3D.tsx` 129~130줄](src/components/Room3D.tsx#L129-L130)
 - **화면이 멈췄을 때:** "화면을 보여 주지 못했어요"와 "다시 해 보기" 단추. [`src/app/error.tsx` 10~12줄](src/app/error.tsx#L10-L12). 모든 글은 [계산 방법 페이지](https://nuwo-bogi.vercel.app/how#wait)에도 있어요
 
 ### 휴대폰 화면
 
-- **폭 390px:** 한 줄로 쌓고, 조건은 접어 두고, 메뉴 다섯 개를 화면 아래에 붙여요. [`src/styles/app.css` 571줄](src/styles/app.css#L571)
-- **폭 820px:** 본문 폭을 640px로 묶어 가운데에 두고, 조건을 펼쳐요. 메뉴는 아래에 있어요. [`src/styles/app.css` 492줄](src/styles/app.css#L492)
-- **폭 1180px:** 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 498줄](src/styles/app.css#L498)
+- **폭 390px:** 한 줄로 쌓고, 조건은 접어 두고, 메뉴 다섯 개를 화면 아래에 붙여요. [`src/styles/app.css` 579줄](src/styles/app.css#L579)
+- **폭 820px:** 본문 폭을 640px로 묶어 가운데에 두고, 조건을 펼쳐요. 메뉴는 아래에 있어요. [`src/styles/app.css` 494줄](src/styles/app.css#L494)
+- **폭 1180px:** 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 500줄](src/styles/app.css#L500)
 - **누르는 자리:** 44px 이상이고, 손가락으로 쓰는 기기에서는 기본 높이를 48px로 키워요. [`src/styles/tokens.css` 86줄](src/styles/tokens.css#L86), [`src/styles/tokens.css` 241줄](src/styles/tokens.css#L241)
 - **글꼴과 색:** Pretendard와 색 값을 `tokens.css`에 모았고, 다크 모드는 기기 설정을 따르거나 직접 골라요. [`src/styles/tokens.css` 65줄](src/styles/tokens.css#L65), [`src/styles/tokens.css` 123줄](src/styles/tokens.css#L123). 잰 값은 [화면을 재 본 값](#screen-check)에 있어요
 
@@ -121,8 +121,8 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 | 심사 항목 | 조건 | 화면에서 보이는 것 | 코드 |
 |---|---|---|---|
 | 독창성 | 다른 참가작과 다른 점 | 추천 살림을 실제 계약된 방 크기에 맞춰 같이 놓고, 그 방에 들어가 누워 봐요. 위의 [다른 참가작과 다른 점](#다른-참가작과-다른-점)에 적었어요 | [`src/components/Room3D.tsx` 14~15줄](src/components/Room3D.tsx#L14-L15) |
-| 데이터의 새 쓰임 | 다른 데이터와 엮기 | 실거래가 계약의 방에 AI 추천 살림을 놓아 보고 좁은 방을 세요 | [`scripts/build-facts.mjs` 114줄](scripts/build-facts.mjs#L114), [`src/components/Fact.tsx` 8줄](src/components/Fact.tsx#L8) |
-| 데이터의 새 쓰임 | 핵심 결과를 API 응답으로 | 처음 놓는 살림과 바꿀 제품이 GenRank 1~5위예요 | [`src/lib/data.ts` 72줄](src/lib/data.ts#L72), [`src/lib/swap.ts` 25줄](src/lib/swap.ts#L25) |
+| 데이터의 새 쓰임 | 다른 데이터와 엮기 | 실거래가 계약의 방에 AI 추천 살림을 놓아 보고 좁은 방을 세요 | [`scripts/build-facts.mjs` 115줄](scripts/build-facts.mjs#L115), [`src/components/Fact.tsx` 8줄](src/components/Fact.tsx#L8) |
+| 데이터의 새 쓰임 | 핵심 결과를 API 응답으로 | 처음 놓는 살림과 바꿀 제품이 GenRank 1~5위예요 | [`src/lib/data.ts` 77줄](src/lib/data.ts#L77), [`src/lib/swap.ts` 25줄](src/lib/swap.ts#L25) |
 | 데이터의 새 쓰임 | 새 사실과 근거 | 첫 화면의 "신림 월세 40만 원 방 51건 중 24건"과 동네별 막대 | [`src/lib/pages.ts` 72줄](src/lib/pages.ts#L72), [`src/components/Narrow.tsx` 8줄](src/components/Narrow.tsx#L8) |
 | 사용자와 문제 | 누가 언제 쓰는지 | 첫 화면 제목 아래 한 줄 | [`src/components/Hero.tsx` 10줄](src/components/Hero.tsx#L10) |
 | 사용자와 문제 | 다시 올 이유 | 첫 화면의 이번 주 순위, 방 보러 가는 날, 담아 둔 방 | [`src/components/Again.tsx` 8줄](src/components/Again.tsx#L8), [`src/components/Weekly.tsx` 6줄](src/components/Weekly.tsx#L6), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10) |
@@ -135,7 +135,7 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 | GenRank.com 연결 | 저장과 주간 갱신 | 매일 아침 새 주를 확인하고, 실패하면 지난주 결과를 둬요 | [`.github/workflows/weekly.yml` 7줄](.github/workflows/weekly.yml#L7) |
 | 안정성 | 키 숨기기 | 키는 수집할 때만 환경 변수에서 읽어요. 올리기 전에 파일과 커밋 기록을 검사해요 | [`scripts/lib/genrank.mjs` 27줄](scripts/lib/genrank.mjs#L27), [`scripts/check-keys.mjs` 12줄](scripts/check-keys.mjs#L12) |
 | 안정성 | 느린 응답과 실패 | "자료를 가져오고 있어요", "다시 가져오기" 단추. 화면이 멈추면 "다시 해 보기" 단추 | [`src/components/LoadNotice.tsx` 12~13줄](src/components/LoadNotice.tsx#L12-L13), [`src/app/error.tsx` 12줄](src/app/error.tsx#L12) |
-| 안정성 | 빈 결과 | 계약이 없는 조건이면 가장 가까운 월세를 권해요 | [`src/components/Planner.tsx` 337줄](src/components/Planner.tsx#L337) |
+| 안정성 | 빈 결과 | 계약이 없는 조건이면 가장 가까운 월세를 권해요 | [`src/components/Planner.tsx` 342줄](src/components/Planner.tsx#L342) |
 | 안정성 | 저장이 막힌 브라우저 | 이번 방문 동안은 그대로 쓸 수 있어요 | [`src/lib/store.ts` 14줄](src/lib/store.ts#L14) |
 
 ## 자료를 엮어 찾은 것
@@ -152,6 +152,12 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 |---|---:|---:|
 | 6개 모두 | 257건 | 8% |
 | 소파를 뺀 5개 | 118건 | 4% |
+
+**월세를 10만 원 더 낸 칸의 방이 늘 더 넓지는 않아요.**
+
+- 같은 시군구에서 이웃한 월세 칸 262쌍을 견주니 98쌍은 2㎡ 이상 넓었고, 33쌍은 2㎡ 이상 좁았어요. 좁아진 쌍 가운데 21쌍은 월세가 높은 칸에 더 새 건물이 많았어요. [`scripts/lib/steps.mjs` 43줄](scripts/lib/steps.mjs#L43)
+- 놓아 보는 화면에는 이 중 더 확실한 19쌍만 보여요. 계약을 무작위로 10,000번 다시 뽑아도 95% 넘게 월세가 낮은 칸이 더 넓고, 그 칸의 계약 절반 이상이 같은 해에 지은 건물이 아닌 곳이에요. 누르면 월세를 낮춰 다시 놓아요. 표는 [계산 방법 페이지](https://nuwo-bogi.vercel.app/how#wider)에 있어요. [`src/components/Wider.tsx` 6줄](src/components/Wider.tsx#L6)
+- 보증금 1,000만 원 이하로 이미 맺은 원룸 계약이고 넓이만 견줬어요. 건물 나이와 위치, 관리비가 비슷한 방끼리 견준 것은 아니고, 지금 그런 방이 있다는 뜻도 아니에요. [`tests/steps.test.mjs` 14줄](tests/steps.test.mjs#L14)
 
 AI 추천 순위는 [GenRank](https://www.genrank.com/ko-kr) 2026년 53주차 기준이에요. 순위나 계약 자료를 새로 받으면 이 숫자도 다시 계산돼요.
 
@@ -330,7 +336,7 @@ flowchart LR
 
 ### 2. 국토교통부 실거래가
 
-**받아온 것.** 공공데이터포털의 연립다세대, 오피스텔 전월세 자료를 전국 시군구 256곳에서 2026년 7월부터 12월까지 받았어요. 주소는 `https://apis.data.go.kr/1613000/RTMSDataSvcRHRent`(연립다세대)와 `https://apis.data.go.kr/1613000/RTMSDataSvcOffiRent`(오피스텔)이고, 시군구와 달마다 [`scripts/collect-rent.mjs`](scripts/collect-rent.mjs)가 받아요. 모두 234,187건이고, 전용면적, 보증금, 월세를 써요.
+**받아온 것.** 공공데이터포털의 연립다세대, 오피스텔 전월세 자료를 전국 시군구 256곳에서 2026년 7월부터 12월까지 받았어요. 주소는 `https://apis.data.go.kr/1613000/RTMSDataSvcRHRent`(연립다세대)와 `https://apis.data.go.kr/1613000/RTMSDataSvcOffiRent`(오피스텔)이고, 시군구와 달마다 [`scripts/collect-rent.mjs`](scripts/collect-rent.mjs)가 받아요. 모두 234,187건이고, 전용면적, 보증금, 월세, 지은 해를 써요.
 
 **계산한 방법**
 

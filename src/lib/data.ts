@@ -6,6 +6,7 @@ import type { Shares } from './home.ts';
 import type { Item } from './layout.ts';
 import type { FixKind } from './start.ts';
 import { LIVING } from './living.ts';
+import { sureOf, type Step, type Steps } from './steps.ts';
 
 type Asked = {
   text: string; url: string; weeks: number; answers: number; top: { name: string; mentions: number }[];
@@ -31,7 +32,7 @@ type Week = {
 };
 type Extra = { label: string; w: number; d: number; h: number; front: number };
 type Assumptions = Rules & { bathKitchenEntry_m2: number; door_cm: number; walk_cm: number; ceiling: number; mattress: number; plain_height: number; aircon: { label: string; name: string; w: number; d: number; h: number; source: string; ask: string }; extras: Record<string, Extra>; fixtures: Record<FixKind, Extra>; balcony: { deep: number }; built: { counter: number; w: number; d: number; h: number; source: string }; split: Shares['split']; split_plans: [string, number, number | null, number, number][]; homes: { [K in 1 | 2 | 3]: Shares[K] & { to_m2: number | null } } };
-type Rent = { months: string[]; deposits: number[]; rents: number[]; cells: Record<string, Record<string, Cell[]>>; lows: { deposit: number; cells: Record<string, (number | null)[]> } };
+type Rent = { months: string[]; deposits: number[]; rents: number[]; cells: Record<string, Record<string, Cell[]>>; lows: { deposit: number; cells: Record<string, (number | null)[]> }; steps: Steps };
 
 const read = <T,>(...p: string[]) => JSON.parse(readFileSync(join(process.cwd(), 'data', ...p), 'utf8')) as T;
 const files = readdirSync(join(process.cwd(), 'data', 'weeks')).filter((f) => f.endsWith('.json')).sort();
@@ -51,6 +52,8 @@ export type ItemInfo = { key: ItemKey; label: string; question: { text: string; 
 export type RegionData = {
   /** wide: 지역 추천이 이 시군구가 아니라 더 넓은 곳의 값이면 그 이름. page: 지역 페이지가 있는지 */
   slug: string; name: string; wide: string | null; page: boolean; cells: Record<string, Cell[]>;
+  /** 월세가 10만 원 낮은 칸의 가운데 방이 더 넓은 곳. 확실한 쌍과 화면에서 고를 수 있는 월세만 */
+  steps: Step[];
   picks: { key: string; label: string; provisional: boolean; url: string; answers: number; top: { rank: number; name: string; mentions: number }[] }[];
 };
 export type PlannerData = {
@@ -61,6 +64,8 @@ export type PlannerData = {
   checks: { id: string; needs: string[]; title: string; about: string; answers: number; said: number; url: string }[];
   /** first: 시도를 바꿨을 때 처음 보여 줄 곳(계약이 가장 많은 곳) */
   sidos: { name: string; first: string }[]; regions: { slug: string; sido: string; gu: string; alias: string | null; name: string }[]; deposits: number[]; rents: number[]; months: string[]; bathKitchenEntry: number;
+  /** 월세 칸을 견준 계약의 보증금 */
+  stepDeposit: number;
   bedSide: number; shares: Shares; limits: { 1: number; 2: number }; fixtures: Record<FixKind, Extra>;
   /** balcony: 베란다의 처음 깊이. built: 세탁기가 든 싱크대의 가로와 그 세탁기 크기 */
   balcony: { deep: number }; built: { counter: number; w: number; d: number; h: number };
@@ -95,12 +100,14 @@ const PICKS: Record<string, string> = {
 export const slugs = Object.keys(week.regions);
 /** 지역 페이지에서 비교하려면 어느 월세든 원룸 계약이 FEW건은 있어야 한다. */
 export const FEW = 10;
+/** 놓아 보는 화면에 한 줄로 보이는 쌍 */
+export const shownSteps = sureOf(rent.steps).filter((p) => rent.rents.includes(p.low.monthly) && rent.rents.includes(p.high.monthly));
 export const hasPage = (slug: string) => rent.rents.some((m) => (rent.cells[slug][`${rent.lows.deposit}-${m}`]?.[0][0] ?? 0) >= FEW);
 export const pageSlugs = slugs.filter(hasPage);
 export function region(slug: string): RegionData {
   const g = week.regions[slug], picks = week.areas[g.area ?? ''] ?? {};
   return {
-    slug, name: g.name, wide: g.wide, page: hasPage(slug), cells: rent.cells[slug],
+    slug, name: g.name, wide: g.wide, page: hasPage(slug), cells: rent.cells[slug], steps: shownSteps.filter((p) => p.slug === slug),
     picks: Object.keys(PICKS).filter((k) => picks[k]).map((k) => {
       const p = picks[k];
       return { key: k, label: PICKS[k], provisional: p.provisional, url: p.categoryUrl, answers: p.answers, top: p.top.map((t) => ({ rank: t.rank, name: t.name.replace(/\s*[·—]\s*/g, ' '), mentions: t.mentions })) };
@@ -119,7 +126,7 @@ const askOf = (key: string) => { const a = asks.find((x) => x.slug === EXTRA_ASK
 
 export const planner: PlannerData = {
   living: Object.fromEntries(asks.filter((a) => a.now).map(({ slug, url, answers, top }) => [slug, { url, answers, top }])), livingCount: asks.length,
-  week: week.text, items, months: rent.months, deposits: rent.deposits, rents: rent.rents, bathKitchenEntry: rules.bathKitchenEntry_m2,
+  week: week.text, items, months: rent.months, deposits: rent.deposits, rents: rent.rents, bathKitchenEntry: rules.bathKitchenEntry_m2, stepDeposit: rent.steps.deposit,
   bedSide: rules.items.bed.side!, shares: { ...rules.homes, split: rules.split }, limits: { 1: rules.homes[1].to_m2!, 2: rules.homes[2].to_m2! }, fixtures: rules.fixtures, balcony: rules.balcony, built: rules.built, ceiling: rules.ceiling, mattress: rules.mattress, plainHeight: rules.plain_height,
   extras: Object.entries(rules.extras).map(([key, e]) => ({ key, label: e.label, place: { id: key, w: e.w, d: e.d, h: e.h, front: e.front }, ask: askOf(key) })), aircon: { w: rules.aircon.w, d: rules.aircon.d, h: rules.aircon.h },
   checks: week.checks.map(({ q, ...c }) => ({ ...c, url: week.items[q].url })),

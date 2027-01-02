@@ -334,7 +334,9 @@ table.facts tr:first-child > * { border-top: 0; padding-top: 0; }
 .goods th:first-child > * { display: block; }
 .goods th:first-child a { display: inline; }
 .goods .foot-print { max-width: 3.5rem; margin-bottom: var(--sp-1); }
-.goods caption { text-align: left; padding-bottom: var(--sp-1); font-size: var(--fs-small); color: var(--text-muted); }
+.pairs th:first-child { white-space: normal; word-break: keep-all; vertical-align: top; }
+.pairs tr + tr > * { border-top: 0; padding-top: 0; }
+.goods caption, .pairs caption { text-align: left; padding-bottom: var(--sp-1); font-size: var(--fs-small); color: var(--text-muted); }
 /* 페이지의 질문에 바로 답하는 두 문장 */
 .answer { margin-top: var(--sp-2); color: var(--text); max-width: 40rem; word-break: keep-all; }
 .facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--sp-3); padding-block: var(--sp-2); border-top: 1px solid var(--line); }
@@ -550,6 +552,12 @@ table.said th { width: 9rem; padding-right: var(--sp-2); }
 .find svg { flex: none; color: var(--icon-muted); }
 .find > button:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .cite a { padding-block: 6px; }
+/* 월세를 낮춘 칸이 더 넓은 곳에서만 보이는 한 줄 */
+.wider { display: block; width: 100%; min-height: var(--touch); margin-bottom: var(--sp-3); padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-small); line-height: 1.5; text-align: left; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer; }
+.wider b { color: var(--text-strong); font-weight: var(--fw-semibold); }
+.wider > span:last-child { color: var(--text-strong); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.wider:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ask-3d .wider { display: none; }
 /* 다시 올 때 볼 것 */
 .again { display: flex; margin-top: var(--sp-2); border-block: 1px solid var(--line); }
 .again button { flex: 1 1 0; min-width: 0; min-height: 3.25rem; display: grid; align-content: center; padding: 0; border: 0; background: none; color: var(--text-strong); font: inherit; font-size: var(--fs-small); line-height: 1.35; text-align: left; cursor: pointer; }

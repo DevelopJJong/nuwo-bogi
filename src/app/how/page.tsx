@@ -8,11 +8,12 @@ import { MiniRoom } from '@/components/MiniRoom.tsx';
 import { RankCite } from '@/components/RankCite.tsx';
 import { OpenHash } from '@/components/OpenHash.tsx';
 import { Still } from '@/components/Still.tsx';
-import { items, planner, region, rent, rules, sizes, slugs, week } from '@/lib/data.ts';
+import { items, planner, region, rent, rules, shownSteps, sizes, slugs, week } from '@/lib/data.ts';
 import { base, floorOf, HOME, label, productsOf, still, total } from '@/lib/pages.ts';
 import { askedLd, datasetLd } from '@/lib/ld.ts';
 import { MAKER } from '@/lib/maker.ts';
 import { meta } from '@/lib/site.ts';
+import { narrowerOf, spanText } from '@/lib/steps.ts';
 import { areaText, bothArea, josa, list, manwon, months, sizeText } from '@/lib/words.ts';
 import { Day, Months, Week } from '@/components/When.tsx';
 
@@ -27,10 +28,12 @@ const faq = [
   { q: '자리를 못 찾았다고 나오면 정말 안 들어가나요?', a: '그렇지는 않아요. 여러 순서로 놓아 봤지만 모든 방법을 다 해 본 것은 아니에요. 직접 옮기거나 방 모양을 바꾸면 들어갈 수도 있어요.' },
   { q: '순위는 언제 바뀌나요?', a: 'GenRank에 새 주가 나왔는지 매일 아침 확인하고, 나오면 순위와 좁은 방의 수를 다시 계산해요. 실패하면 지난주 결과를 그대로 보여 줘요.' },
 ];
-const parts = [['asked', '자주 묻는 것'], ['data', '쓰는 자료'], ['room', '방 크기'], ['place', '살림 놓기'], ['height', '3D와 높이'], ['doors', '문 열어 보기'], ['narrow', '좁은 방 세기'], ['rank', 'AI 추천 순위'], ['sizes', '제품 크기'], ['wait', '자료가 없거나 늦을 때'], ['limits', '알아 둘 점'], ['keep', '저장하는 것']];
+const parts = [['asked', '자주 묻는 것'], ['data', '쓰는 자료'], ['room', '방 크기'], ['wider', '월세와 넓이'], ['place', '살림 놓기'], ['height', '3D와 높이'], ['doors', '문 열어 보기'], ['narrow', '좁은 방 세기'], ['rank', 'AI 추천 순위'], ['sizes', '제품 크기'], ['wait', '자료가 없거나 늦을 때'], ['limits', '알아 둘 점'], ['keep', '저장하는 것']];
 const asked = [...new Map([...items.map((i) => i.question), ...week.checks.map((c) => week.items[c.q]), week.items.town].map((q) => [q.url, q])).values()];
 const usesOf = (url: string) => list([...items.filter((i) => i.question.url === url).map((i) => i.label), ...(week.checks.some((c) => week.items[c.q].url === url) ? ['확인할 것'] : []), ...(week.items.town.url === url ? ['지역 페이지'] : [])]);
 
+/** 월세가 한 칸 높은데 더 좁은 곳 가운데 차이가 큰 다섯 곳 */
+const { steps } = rent, top5 = narrowerOf(steps).slice(0, 5), guOf = (slug: string) => { const g = week.regions[slug]; return `${g.sido} ${g.gu}`; };
 const baths = rules.split_plans.map((p) => p[3]).map((n) => Math.round(n * 10) / 10);
 /** 맨 위 그림에 쓰는 냉장고와, 살림이 다 들어가는 가장 작은 쪽의 방 */
 const fridge = productsOf('fridge').find((p) => p.index === base.chosen.fridge)!.choice.place!, room = still(floorOf(Math.ceil(fit.need) + 2));
@@ -90,6 +93,24 @@ export default function How() {
             <p>베란다와 싱크대 아래 세탁기도 계약 기록에 없어서, 직접 켜고 꺼요. 방을 구하는 광고 사진 66곳을 보니 세탁기가 보인 원룸과 투룸에는 싱크대 아래에 있는 집이 많았어요. 그래서 원룸과 투룸은 세탁기가 있는 싱크대로 시작해요. 베란다는 방 위쪽 벽 너머에 깊이 {rules.balcony.deep}cm로 붙이고 방 크기는 줄이지 않아요. 세탁기가 든 싱크대는 가로를 {rules.built.counter}cm까지 늘리고, 원룸에서는 그만큼 화장실을 줄여요. 두 길이는 어림한 값이에요. 세탁기는 <a href={rules.built.source}>빌트인용 제품</a> 크기인 가로 {rules.built.w}cm, 깊이 {rules.built.d}cm로 봐요.</p>
             <p>원룸은 옷장과 책상도 원래 있는 것으로 시작해요. 광고에 적힌 옵션을 본 원룸 32곳 가운데 옷장은 22곳, 책상은 15곳에 있었어요. 직접 고른 광고라 전체 원룸의 비율은 아니에요. 전용면적 <Area v={20} /> 이상이고 벽이 넉넉하면 냉장고를 싱크대 끝에 놓아요.</p>
             <p>벽걸이 에어컨은 가로 {rules.aircon.w}cm, 높이 {rules.aircon.h}cm, 깊이 {rules.aircon.d}cm인 <a href={rules.aircon.source}>{rules.aircon.name}</a> 크기로 창 옆 벽 위쪽에 그려요. 창과 에어컨 자리는 어림한 것이고, 바닥을 차지하지 않아 살림 자리에는 영향을 주지 않아요.</p>
+          </details>
+
+          <details className="fold" id="wider">
+            <summary><h2>월세를 더 내면 방이 넓어질까요?</h2><span className="sub">넓어진 곳이 더 많지만, 좁아진 곳도 있어요</span></summary>
+            <p>원룸 계약을 월세 10만 원마다 칸으로 나누고, 같은 시군구에서 이웃한 두 칸의 가운데 넓이를 견줬어요. {steps.compared}쌍 가운데 {steps.wider}쌍은 월세가 높은 칸이 <Area v={steps.gap} /> 이상 넓었고, {steps.narrower}쌍은 <Area v={steps.gap} /> 이상 좁았어요. 나머지 {steps.compared - steps.wider - steps.narrower}쌍은 차이가 그보다 작았어요.</p>
+            <p>좁아진 {steps.narrower}쌍 가운데 {steps.newer}쌍은 월세가 높은 칸에 더 새 건물이 많았어요. 지은 해의 가운데 값으로 견줬어요.</p>
+            <p>놓아 보는 화면에는 이 중 더 확실한 {shownSteps.length}쌍만 보여요. 계약을 무작위로 {steps.draws.toLocaleString('ko')}번 다시 뽑아 봤을 때 {Math.round(steps.sure * 100)}% 넘게 월세가 낮은 칸이 더 넓었던 곳이에요. 월세가 낮은 칸의 계약 절반 이상이 같은 해에 지은 건물이면 한 건물에 몰렸을 수 있어서 뺐어요.</p>
+            <div className="scroll-x"><table className="rents pairs">
+              <caption>좁아진 곳 가운데 차이가 큰 {top5.length}곳</caption>
+              <thead><tr><th scope="col">동네</th><th scope="col">월세</th><th scope="col">가운데 넓이</th><th scope="col">계약</th></tr></thead>
+              {top5.map((p) => <tbody key={p.slug + p.high.monthly}>{[p.low, p.high].map((c, i) => <tr key={c.monthly}>{i === 0 && <th scope="rowgroup" rowSpan={2}>{guOf(p.slug)}</th>}<td>{spanText(c.monthly)}</td><td><Area v={Math.round(c.median * 10) / 10} /></td><td>{c.count.toLocaleString('ko')}건</td></tr>)}</tbody>)}
+            </table></div>
+            <ul className="dots">
+              <li>넓이만 견줬어요. 건물 나이와 위치, 관리비가 비슷한 방끼리 견준 것은 아니에요.</li>
+              <li><Months ym={rent.months} /> 이미 맺은 계약이라 지금 그런 방이 있다는 뜻은 아니에요.</li>
+              <li>보증금 {manwon(steps.deposit)} 이하로 맺은 새 계약만 썼어요.</li>
+              <li>두 칸 모두 계약이 {steps.least}건 이상인 곳만 견줬어요. 크기가 똑같은 계약이 {Math.round(steps.same * 100)}%를 넘는 칸은 한 건물에 쏠렸을 수 있어서 뺐어요.</li>
+            </ul>
           </details>
 
           <details className="fold" id="place">

@@ -6,6 +6,7 @@ import { ITEM_QUESTIONS, REGION_LEAVES, WINDOW } from './lib/questions.mjs';
 import { REGIONS, SIDOS } from './lib/regions.mjs';
 import { weekLabel, weekText } from './lib/week.mjs';
 import { leastFloor, swapFloors } from './lib/least.mjs';
+import { stepPairs } from './lib/steps.mjs';
 import { candidates, firstSet, toItem } from '../src/lib/furnish.ts';
 import { LIVING_SLUGS } from '../src/lib/living.ts';
 import { TOPICS, countTopic } from './lib/topics.mjs';
@@ -158,5 +159,8 @@ for (const g of REGIONS) {
   // 네 건 중 한 건은 이보다 작은 크기. 10건보다 적으면 말하지 않는다
   lows[g.slug] = rents.map((m) => { const hit = pick(QUARTER, m, one); return hit.length < 10 ? null : round(quarter(hit.map((r) => r.area))); });
 }
-await writeFile('data/rent.json', JSON.stringify({ months, source: out.source.rent, deposits, rents, cells, lows: { deposit: QUARTER, cells: lows } }));
+// 월세를 한 칸 더 내면 가운데 방이 넓어지는지, 좁아지는지
+const steps = stepPairs(fresh.filter((r) => kindOf(r.area) === 1), REGIONS);
+await writeFile('data/rent.json', JSON.stringify({ months, source: out.source.rent, deposits, rents, cells, lows: { deposit: QUARTER, cells: lows }, steps }));
+console.log(`이웃한 월세 칸 ${steps.compared}쌍: 넓어진 쌍 ${steps.wider}, 좁아진 쌍 ${steps.narrower}(그중 더 새 건물 ${steps.newer}), 화면에 보일 만큼 확실한 쌍 ${steps.shown}`);
 console.log(`${out.text}: 전국 ${Object.keys(items).length}개, 지역 질문 ${Object.values(measured).reduce((n, r) => n + Object.keys(r).length, 0)}개, 계약 ${fresh.length}건 → data/weeks/${out.label}.json`);

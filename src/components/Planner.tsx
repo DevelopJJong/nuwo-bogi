@@ -12,6 +12,7 @@ import { MAX_ROOMS, savedRooms, type SavedRoom } from '@/lib/saved.ts';
 import { CEILING, decode, encode, type Shared } from '@/lib/share.ts';
 import { keepPlaces, type Solved } from '@/lib/solve.ts';
 import { builtIn, cellOf, homeFor, isFirst, itemsFor, keyOf, tooTall, withBuilt, type Pick, type View } from '@/lib/start.ts';
+import { stepFor } from '@/lib/steps.ts';
 import { altsFor, findSwaps, type Alt, type Swap } from '@/lib/swap.ts';
 import { toMeasure } from '@/lib/visit.ts';
 import { josa, list, manwon } from '@/lib/words.ts';
@@ -37,6 +38,7 @@ import { SizeFields } from './SizeFields.tsx';
 import { Visit, VisitNote } from './Visit.tsx';
 import { Tabs } from './Tabs.tsx';
 import { Swaps } from './Swaps.tsx';
+import { Wider } from './Wider.tsx';
 import { Months, Week } from './When.tsx';
 
 type Props = { data: PlannerData; first: RegionData; start: { pick: Pick; view: View }; photo?: string; severe?: { name: string; monthly: number; count: number; small: number }; cite: ReactNode; fresh: string | null; children: ReactNode };
@@ -298,6 +300,8 @@ export function Planner({ data, first, start, photo, severe, cite, fresh, childr
   const fromAi = data.items.filter((i) => !pick.mine[i.key] && view.placed.some((p) => p.id === i.key)), allFirst = fromAi.every((i) => i.choices[pick.chosen[i.key]].rank === 1);
   // 원룸에 1위 살림을 그대로 놓을 때만 좁은 방을 세어 두었다
   const tight = goal && goal.count >= 10 && goal.small > 0 && isFirst(pick, data) ? goal : null;
+  // 누른 줄은 사라지므로 초점을 결과로 옮긴다
+  const lower = (monthly: number) => { setPick({ ...pick, monthly }); document.querySelector<HTMLElement>('.result h2')?.focus({ preventScroll: true }); };
   const name = region.name, sel = selected && view.placed.find((p) => p.id === selected);
   // 휴대폰에서는 고른 살림의 단추가 화면 아래에 붙는다. 그림이 그 뒤로 들어가지 않게 올린다.
   useEffect(() => { if (selected && matchMedia('(max-width: 1023px)').matches) document.querySelector('.plan')?.scrollIntoView({ block: 'nearest' }); }, [selected]);
@@ -323,6 +327,7 @@ export function Planner({ data, first, start, photo, severe, cite, fresh, childr
             {KIND_LIST.map(([x, s]) => <label key={`${x}${s}`}><input type="radio" name="kind" checked={pick.kind === x && pick.split === s} onChange={() => setKind(x, s)} /><KindPlan kind={x} split={s} /><span>{kindName(x, s)}</span></label>)}
           </div>
         </div>
+        <Wider step={load ? null : stepFor(region.steps, data.stepDeposit, pick)} gu={data.regions.find((r) => r.slug === region.slug)!.gu} onPick={lower} />
       </div>
 
       <div className="split app">
