@@ -22,7 +22,7 @@ ${top ? `- ${top.name} 월세 ${manwon(top.monthly)} 방 ${top.count}건 중 ${t
 
 ${link('첫 화면', '/', '지역, 보증금, 월세를 고르고 살림을 놓아 봐요')}
 ${link('지역별 원룸 크기', '/region', `시군구 ${pageSlugs.length}곳의 월세별 방 크기와 좁은 방의 수`)}
-${link('자취 준비', '/ready', `자취를 시작할 때 묻는 ${planner.livingCount}가지에 AI가 꼽은 이름`)}
+${link('자취 준비', '/ready', `자취를 시작할 때 묻는 ${planner.livingCount}가지에 AI가 꼽은 이름. 챙긴 것을 체크하면 단계마다 몇 가지를 챙겼는지 보이고, 기록은 쓰는 사람의 기기에만 남아요`)}
 ${link('계산 방법', '/how', '자료, 기준값, 제품 크기 출처, 한계')}
 
 ## 살림별 순위와 크기

@@ -56,9 +56,9 @@ Node.js 22 이상에서 http://localhost:3210 을 열어요. 모아 둔 자료�
 
 ### 휴대폰 화면
 
-- **폭 390px:** 한 줄로 쌓고, 조건은 접어 두고, 메뉴 다섯 개를 화면 아래에 붙여요. [`src/styles/app.css` 579줄](src/styles/app.css#L579)
-- **폭 820px:** 본문 폭을 640px로 묶어 가운데에 두고, 조건을 펼쳐요. 메뉴는 아래에 있어요. [`src/styles/app.css` 494줄](src/styles/app.css#L494)
-- **폭 1180px:** 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 500줄](src/styles/app.css#L500)
+- **폭 390px:** 한 줄로 쌓고, 조건은 접어 두고, 메뉴 다섯 개를 화면 아래에 붙여요. [`src/styles/app.css` 593줄](src/styles/app.css#L593)
+- **폭 820px:** 본문 폭을 640px로 묶어 가운데에 두고, 조건을 펼쳐요. 메뉴는 아래에 있어요. [`src/styles/app.css` 508줄](src/styles/app.css#L508)
+- **폭 1180px:** 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 514줄](src/styles/app.css#L514)
 - **누르는 자리:** 44px 이상이고, 손가락으로 쓰는 기기에서는 기본 높이를 48px로 키워요. [`src/styles/tokens.css` 86줄](src/styles/tokens.css#L86), [`src/styles/tokens.css` 241줄](src/styles/tokens.css#L241)
 - **글꼴과 색:** Pretendard와 색 값을 `tokens.css`에 모았고, 다크 모드는 기기 설정을 따르거나 직접 골라요. [`src/styles/tokens.css` 65줄](src/styles/tokens.css#L65), [`src/styles/tokens.css` 123줄](src/styles/tokens.css#L123). 잰 값은 [화면을 재 본 값](#screen-check)에 있어요
 
@@ -125,7 +125,7 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 | 데이터의 새 쓰임 | 핵심 결과를 API 응답으로 | 처음 놓는 살림과 바꿀 제품이 GenRank 1~5위예요 | [`src/lib/data.ts` 77줄](src/lib/data.ts#L77), [`src/lib/swap.ts` 25줄](src/lib/swap.ts#L25) |
 | 데이터의 새 쓰임 | 새 사실과 근거 | 첫 화면의 "신림 월세 40만 원 방 51건 중 24건"과 동네별 막대 | [`src/lib/pages.ts` 72줄](src/lib/pages.ts#L72), [`src/components/Narrow.tsx` 8줄](src/components/Narrow.tsx#L8) |
 | 사용자와 문제 | 누가 언제 쓰는지 | 첫 화면 제목 아래 한 줄 | [`src/components/Hero.tsx` 10줄](src/components/Hero.tsx#L10) |
-| 사용자와 문제 | 다시 올 이유 | 첫 화면의 이번 주 순위, 방 보러 가는 날, 담아 둔 방 | [`src/components/Again.tsx` 8줄](src/components/Again.tsx#L8), [`src/components/Weekly.tsx` 6줄](src/components/Weekly.tsx#L6), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10) |
+| 사용자와 문제 | 다시 올 이유 | 첫 화면의 이번 주 순위, 방 보러 가는 날, 담아 둔 방. 자취 준비 목록에서 챙긴 것을 체크해 두고 이어서 봐요 | [`src/components/Again.tsx` 9줄](src/components/Again.tsx#L9), [`src/components/Weekly.tsx` 6줄](src/components/Weekly.tsx#L6), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10), [`src/components/Took.tsx` 9줄](src/components/Took.tsx#L9), [`src/lib/took.ts` 4줄](src/lib/took.ts#L4) |
 | 핵심 기능 | 이어서 할 일 | 다른 순위로 바꾸기, 방 담기와 보내기, 그날 잴 것을 달력에 넣기 | [`src/components/Swaps.tsx` 10줄](src/components/Swaps.tsx#L10), [`src/components/Send.tsx` 20줄](src/components/Send.tsx#L20), [`src/lib/visit.ts` 36줄](src/lib/visit.ts#L36) |
 | 디자인과 만듦새 | 휴대폰 화면에 맞추기 | 가로 넘침, 누르는 칸 높이, 첫 화면에 보이는 것을 쟀어요. 아래 [화면을 재 본 값](#screen-check)에 적었어요 | [`src/styles/app.css` 7줄](src/styles/app.css#L7) |
 | 검색 노출 | 첫 HTML에 내용, 페이지마다 제목과 설명 | 지역, 살림, 제품, 자취 질문마다 따로 열리는 주소 | [`src/lib/pages.ts` 147줄](src/lib/pages.ts#L147), [`src/lib/asks.ts` 7줄](src/lib/asks.ts#L7), [`src/lib/site.ts` 9줄](src/lib/site.ts#L9), [`src/app/sitemap.ts` 7줄](src/app/sitemap.ts#L7) |
@@ -240,7 +240,11 @@ flowchart LR
 
 **쓴 곳: 자취 준비와 이 방에 맞춘 추천**
 
-자취를 준비하며 AI에게 묻는 질문 68개를 받아 [자취 준비](https://nuwo-bogi.vercel.app/ready) 페이지에 차례대로 모았어요. 두 번 이상 나온 이름만 3개까지 적어요. 질문마다 `/ready/원룸-행거` 같은 주소가 따로 있고, 거기에는 5위까지의 순위, AI마다 먼저 말한 이름, 지난주와 달라진 점을 적어요. 추천 칸에서는 지금 놓은 방에 맞는 질문을 먼저 보여 줘요. 소파 자리를 못 찾으면 소파베드, 베란다가 있으면 베란다용 선반이 나와요.
+자취를 준비하며 AI에게 묻는 질문 68개를 받아 [자취 준비](https://nuwo-bogi.vercel.app/ready) 페이지에 차례대로 모았어요. 두 번 이상 나온 이름만 3개까지 적어요. 질문마다 `/ready/원룸-행거` 같은 주소가 따로 있고, 거기에는 5위까지의 순위, AI마다 먼저 말한 이름, 지난주와 달라진 점을 적어요.
+
+질문마다 "챙겼어요"를 체크할 수 있어요. 단계마다 몇 가지를 챙겼는지 보이고, 안 챙긴 것만 골라 볼 수 있어요. 첫 화면에도 얼마나 챙겼는지 보여서 이사 준비를 하다 돌아와 이어서 봐요. 기록은 이 기기에만 남아요.
+
+추천 칸에서는 지금 놓은 방에 맞는 질문을 먼저 보여 줘요. 소파 자리를 못 찾으면 소파베드, 베란다가 있으면 베란다용 선반이 나와요.
 
 <details>
 <summary><b>자취 질문 68개 모두 보기</b></summary>
@@ -427,7 +431,7 @@ npm run build
 |---|---|
 | 폭 320, 390, 820, 1180, 1280px에서 가로 넘침 | 없음 |
 | 폭 390px에서 누르는 칸의 높이 | 머리줄 단추 44px, 살림의 "방에 놓기" 44px, 그 밖의 단추와 고르는 칸도 44px 이상. 바닥 그림의 TV처럼 작은 살림은 그림이 32px이고 누르는 자리만 44px |
-| 폭 390px, 높이 844px 첫 화면에 스크롤 없이 보이는 것 | 3D 방, "신림 월세 40만 원 방 51건 중 24건"과 GenRank 링크와 측정 주, 다시 올 때 볼 것 세 가지, 고른 조건, 바닥 그림의 윗부분 |
+| 폭 390px, 높이 844px 첫 화면에 스크롤 없이 보이는 것 | 3D 방, "신림 월세 40만 원 방 51건 중 24건"과 GenRank 링크와 측정 주, 다시 올 때 볼 것 네 가지, 고른 조건, 바닥 그림의 윗부분 |
 | 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 1.9초 |
 | 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 이하 |
 | PC 3D를 화면 가득 돌릴 때 한 장면(Intel UHD 620, 1920 x 1080) | 16.7ms, 초당 60번 |

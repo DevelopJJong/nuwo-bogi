@@ -344,8 +344,9 @@ table.facts tr:first-child > * { border-top: 0; padding-top: 0; }
 .facts dt { color: var(--text-muted); }
 .facts a { position: relative; }
 .facts a::after { content: ""; position: absolute; inset: -10px 0; }
-.links { display: flex; flex-wrap: wrap; column-gap: var(--sp-4); }
-.links a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: var(--touch); margin-inline: -4px; }
+/* 글자는 제목과 같은 자리에서 시작하고, 누르는 영역은 글자 양옆 15px까지 넓힌다. 글자 사이 간격은 늘 30px이다 */
+.links { display: flex; flex-wrap: wrap; margin-inline: -15px; }
+.links a { display: inline-flex; align-items: center; min-height: var(--touch); padding-inline: 15px; }
 .links a::after { content: none !important; }
 .dots { display: grid; gap: var(--sp-2); }
 .dots li { padding-left: var(--sp-4); position: relative; }
@@ -480,6 +481,19 @@ body:has(.menu) .foot { padding-bottom: calc(var(--sp-8) + 3.5rem + env(safe-are
 .living h3 a { display: inline-flex; align-items: center; min-height: 1.75rem; position: relative; }
 .living h3 a::after { content: ""; position: absolute; inset: -8px 0; }
 .living ol { display: grid; gap: 2px; }
+/* 자취 준비에서 챙긴 것 */
+.took { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding-bottom: var(--sp-4); }
+.took p { flex: 1 1 14rem; min-width: 0; display: grid; }
+.took b { color: var(--text-strong); font-weight: var(--fw-semibold); }
+.took .dt-chip { min-height: var(--touch); }
+.took-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.took-head h3 { min-width: 0; overflow-wrap: anywhere; }
+.took-head label { flex: none; display: flex; align-items: center; gap: var(--sp-2); min-height: var(--touch); font-size: var(--fs-small); color: var(--text); cursor: pointer; }
+.rows > li[hidden] { display: none; }
+.stage-fold > summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+.stage-fold > summary::after { grid-column: 3; }
+.stage-fold > summary > .num { grid-column: 2; }
+.stage-fold > summary > .num + .sub { grid-column: 1 / span 2; }
 .one-ask > * + * { margin-top: var(--sp-10); }
 table.said th { width: 9rem; padding-right: var(--sp-2); }
 .said td { word-break: keep-all; overflow-wrap: anywhere; }
@@ -558,13 +572,13 @@ table.said th { width: 9rem; padding-right: var(--sp-2); }
 .wider > span:last-child { color: var(--text-strong); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .wider:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
 .ask-3d .wider { display: none; }
-/* 다시 올 때 볼 것 */
-.again { display: flex; margin-top: var(--sp-2); border-block: 1px solid var(--line); }
-.again button { flex: 1 1 0; min-width: 0; min-height: 3.25rem; display: grid; align-content: center; padding: 0; border: 0; background: none; color: var(--text-strong); font: inherit; font-size: var(--fs-small); line-height: 1.35; text-align: left; cursor: pointer; }
-.again button + button { padding-left: var(--sp-3); }
+/* 다시 올 때 볼 것. 휴대폰에서는 두 줄, 넓으면 한 줄 */
+.again { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-3); margin-top: var(--sp-2); border-block: 1px solid var(--line); }
+.again > * { min-width: 0; min-height: var(--touch); display: grid; align-content: center; padding: 0; border: 0; background: none; color: var(--text-strong); font: inherit; font-size: var(--fs-small); line-height: 1.35; text-align: left; text-decoration: none; cursor: pointer; }
+@media (min-width: 744px) { .again { grid-template-columns: repeat(4, minmax(0, 1fr)); } .again > * { min-height: 3.25rem; } }
 .again span { color: var(--text-muted); font-size: .75rem; }
 .again b { font-weight: var(--fw-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.again button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 6px; }
+.again > :focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 6px; }
 /* 휴대폰에서는 고른 조건을 한 줄로 보여 주고, 누르면 칸이 펼쳐진다 */
 .cond { width: 100%; min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-1) 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; }
 .cond b { display: block; color: var(--text-strong); font-size: var(--fs-body); }

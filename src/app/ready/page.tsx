@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import { Crumbs } from '@/components/Crumbs.tsx';
 import { Ld } from '@/components/Ld.tsx';
 import { OpenHash } from '@/components/OpenHash.tsx';
-import { living, week } from '@/lib/data.ts';
+import { living, planner, week } from '@/lib/data.ts';
 import { answerOf } from '@/lib/asks.ts';
 import { askPath } from '@/lib/living.ts';
 import { askedLd } from '@/lib/ld.ts';
 import { meta } from '@/lib/site.ts';
 import { Said } from '@/components/Said.tsx';
+import { TookCount, TookDone, TookList, TookRow } from '@/components/Took.tsx';
 import { Week } from '@/components/When.tsx';
 
 const count = living.reduce((n, s) => n + s.asks.length, 0);
@@ -23,21 +24,23 @@ export default function Ready() {
       <div className="split read">
         <div className="main">
           <p className="lead ready-lead">방을 구하고, 이사하고, 살림을 채우는 차례로 모았어요. 최근 4주 동안 AI가 자주, 앞쪽에 말한 순서예요. 이름을 누르면 AI마다 먼저 말한 것을 볼 수 있어요.</p>
-          {living.map((s, i) => (
-            <details key={s.id} id={s.id} className="fold" open={i === 0}>
-              <summary><h2>{s.name}</h2><span className="sub">{s.say}</span></summary>
-              <ul className="rows living">
-                {s.asks.map((a) => (
-                  <li key={a.slug}>
-                    <h3 id={a.slug}><a href={askPath(a.name)}>{a.name}</a></h3>
-                    <p>{answerOf(a)}</p>
-                    <Said answers={a.answers} top={a.top} />
-                    <p className="sub">“{a.text}” <a href={a.url}>GenRank <Week t={week.text} /></a>{a.weeks < 2 && `. 한 주만 잰 결과예요`}</p>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ))}
+          <TookList slugs={planner.livingSlugs}>
+            {living.map((s, i) => { const slugs = s.asks.map((a) => a.slug); return (
+              <details key={s.id} id={s.id} className="fold stage-fold" open={i === 0}>
+                <summary><h2>{s.name}</h2><TookCount slugs={slugs} /><span className="sub">{s.say}</span></summary>
+                <TookDone slugs={slugs} />
+                <ul className="rows living">
+                  {s.asks.map((a) => (
+                    <TookRow key={a.slug} slug={a.slug} name={a.name} head={<h3 id={a.slug}><a href={askPath(a.name)}>{a.name}</a></h3>}>
+                      <p>{answerOf(a)}</p>
+                      <Said answers={a.answers} top={a.top} />
+                      <p className="sub">“{a.text}” <a href={a.url}>GenRank <Week t={week.text} /></a>{a.weeks < 2 && `. 한 주만 잰 결과예요`}</p>
+                    </TookRow>
+                  ))}
+                </ul>
+              </details>
+            ); })}
+          </TookList>
           <p>순위는 AI가 자주, 앞쪽에 말한 정도예요. 업체나 제품이 좋다는 보증은 아니에요. 두 번 이상 나온 이름이 없는 질문은 뺐어요. <a href="/how#rank">순위를 매긴 방법</a></p>
         </div>
         <div className="side">

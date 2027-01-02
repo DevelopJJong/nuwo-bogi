@@ -189,7 +189,7 @@ export default function How() {
 
           <details className="fold" id="keep">
             <summary><h2>저장하는 것</h2><span className="sub">고른 것은 이 기기에만 남아요</span></summary>
-            <p>담아 둔 방, 체크한 것, 지난번에 고른 살림은 이 기기에만 저장해요. 보내기로 만든 주소에는 고른 조건이 # 뒤에 들어가고, # 뒤의 내용은 서버로 가지 않아요.</p>
+            <p>담아 둔 방, 체크한 것, 지난번에 고른 살림은 이 기기에만 저장해요. <a href="/ready">자취 준비</a>에서 챙겼다고 체크한 것은 질문 이름만 남기고, 목록에서 빠진 질문은 세지 않아요. 보내기로 만든 주소에는 고른 조건이 # 뒤에 들어가고, # 뒤의 내용은 서버로 가지 않아요.</p>
           </details>
           {MAKER.name && MAKER.contact && <section className="block maker" aria-labelledby="maker"><h2 id="maker">만든 사람과 연락할 곳</h2><p>{MAKER.name}, {MAKER.contact}</p></section>}
           <a className="dt-btn dt-btn--primary" href="/">내 방에 놓아 보기</a>

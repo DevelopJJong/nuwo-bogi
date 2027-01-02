@@ -58,7 +58,7 @@ export type RegionData = {
 };
 export type PlannerData = {
   /** 방에 따라 먼저 보여 줄 수 있는 질문만. 나머지는 /ready에 있다 */
-  living: Record<string, Answer>; livingCount: number;
+  living: Record<string, Answer>; livingCount: number; /** 자취 준비 질문 모두. 챙긴 것을 셀 때 쓴다 */ livingSlugs: string[];
   week: string; items: ItemInfo[]; /** ask: 그 살림을 물은 AI 질문의 답. brand면 가구 브랜드만 추천한 질문이다 */
   extras: { key: string; label: string; place: Item; ask: (Answer & { brand: boolean }) | null }[]; aircon: { w: number; d: number; h: number };
   checks: { id: string; needs: string[]; title: string; about: string; answers: number; said: number; url: string }[];
@@ -125,7 +125,7 @@ const BRANDS = 'furniture-brands-small-apartments-ko', EXTRA_ASK: Record<string,
 const askOf = (key: string) => { const a = asks.find((x) => x.slug === EXTRA_ASK[key]); return a ? { url: a.url, answers: a.answers, top: a.top, brand: a.slug === BRANDS } : null; };
 
 export const planner: PlannerData = {
-  living: Object.fromEntries(asks.filter((a) => a.now).map(({ slug, url, answers, top }) => [slug, { url, answers, top }])), livingCount: asks.length,
+  living: Object.fromEntries(asks.filter((a) => a.now).map(({ slug, url, answers, top }) => [slug, { url, answers, top }])), livingCount: asks.length, livingSlugs: asks.map((a) => a.slug),
   week: week.text, items, months: rent.months, deposits: rent.deposits, rents: rent.rents, bathKitchenEntry: rules.bathKitchenEntry_m2, stepDeposit: rent.steps.deposit,
   bedSide: rules.items.bed.side!, shares: { ...rules.homes, split: rules.split }, limits: { 1: rules.homes[1].to_m2!, 2: rules.homes[2].to_m2! }, fixtures: rules.fixtures, balcony: rules.balcony, built: rules.built, ceiling: rules.ceiling, mattress: rules.mattress, plainHeight: rules.plain_height,
   extras: Object.entries(rules.extras).map(([key, e]) => ({ key, label: e.label, place: { id: key, w: e.w, d: e.d, h: e.h, front: e.front }, ask: askOf(key) })), aircon: { w: rules.aircon.w, d: rules.aircon.d, h: rules.aircon.h },
