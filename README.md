@@ -90,12 +90,12 @@ Node.js 22 이상에서 http://localhost:3210 을 열어요. 모아 둔 자료�
 | 3D 방을 여는 동안과 파일을 못 받았을 때 | "방을 세우고 있어요.", "3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."와 "다시 열기" 단추 | [`src/lib/open3d.ts` 27~28줄](src/lib/open3d.ts#L27-L28) |
 | 브라우저가 3D를 못 그릴 때 | 예시 그림과 "이 방의 모습이 아니라 예시 그림이에요.", "이 브라우저에서는 지금 3D를 그리지 못해요."와 기기에 맞는 방법, "다시 열기" 단추. 컴퓨터에서는 브라우저를 껐다 켜기와 그래픽 가속을, 휴대폰에서는 다른 브라우저를 말해요 | [`src/lib/open3d.ts` 37줄](src/lib/open3d.ts#L37), [`src/components/Room3D.tsx` 148~150줄](src/components/Room3D.tsx#L148-L150) |
 | 3D를 여는 중에 다른 오류가 났을 때 | "3D를 여는 중에 문제가 생겼어요. 위에서 놓기는 그대로 쓸 수 있어요."와 "다시 열기" 단추 | [`src/components/Room3D.tsx` 151줄](src/components/Room3D.tsx#L151) |
-| 쓰는 중에 3D가 끊겼을 때 | "3D가 잠깐 끊겼어요. 돌아오면 저절로 다시 그려요." 5초가 지나도 안 돌아오면 "3D가 끊긴 뒤 돌아오지 않았어요."와 "다시 열기" 단추 | [`src/lib/open3d.ts` 30~31줄](src/lib/open3d.ts#L30-L31), [`src/components/Room3D.tsx` 93~96줄](src/components/Room3D.tsx#L93-L96) |
+| 쓰는 중에 3D가 끊겼을 때 | "3D가 잠깐 끊겼어요. 돌아오면 저절로 다시 그려요." 5초가 지나도 안 돌아오면 "3D가 끊긴 뒤 돌아오지 않았어요."와 "다시 열기" 단추 | [`src/lib/open3d.ts` 30~31줄](src/lib/open3d.ts#L30-L31), [`src/components/Room3D.tsx` 74~77줄](src/components/Room3D.tsx#L74-L77) |
 | 화면을 그리다 멈췄을 때 | "화면을 보여 주지 못했어요"와 "다시 해 보기" 단추 | [`src/app/error.tsx` 10~12줄](src/app/error.tsx#L10-L12) |
 
 2027년 1월 2일에 빌드한 화면에서 앞의 세 가지를 일부러 일으켜 봤어요. 사당 자료의 응답을 막으니 1.0초에 첫째 글이, 15.0초에 둘째 글과 단추가 떴고, 막은 것을 풀고 단추를 누르니 사당 방이 열렸어요. 신림에서 보증금 300만 원, 월세 90만 원을 고르니 셋째 글이 떴어요. 기다리는 동안 보던 방은 그대로 쓸 수 있고, 모든 글은 [계산 방법 페이지](https://nuwo-bogi.vercel.app/how#wait)에도 있어요.
 
-3D가 안 열리면 까닭을 먼저 갈라요. 브라우저가 WebGL 그림판을 내주지 않은 것과 그 밖의 오류를 나누고([`src/lib/open3d.ts` 6줄](src/lib/open3d.ts#L6), [`src/lib/open3d.ts` 9~19줄](src/lib/open3d.ts#L9-L19)), 가장자리 다듬기와 그림자를 끈 가벼운 설정으로 한 번 더 열어 본 뒤에도 안 되면 안내를 보여 줘요([`src/three/scene.ts` 79~83줄](src/three/scene.ts#L79-L83)). 까닭은 콘솔에 남겨요.
+3D가 안 열리면 까닭을 먼저 갈라요. 브라우저가 WebGL 그림판을 내주지 않은 것과 그 밖의 오류를 나누고([`src/lib/open3d.ts` 6줄](src/lib/open3d.ts#L6), [`src/lib/open3d.ts` 9~19줄](src/lib/open3d.ts#L9-L19)), 가장자리 다듬기와 그림자를 끈 가벼운 설정으로 한 번 더 열어 본 뒤에도 안 되면 안내를 보여 줘요([`src/three/scene.ts` 74~78줄](src/three/scene.ts#L74-L78)). 까닭은 콘솔에 남겨요.
 
 2027년 1월 2일에 Chrome에서 그림판 만들기를 막고, 오류를 일부러 내고, 쓰는 중에 3D를 끊어 봤어요. 안내가 모두 상황에 맞게 떴고, 첫 번째만 막았을 때는 가벼운 설정으로 열렸어요. 끊었다가 돌려놓으면 끊기 전과 같은 그림이 저절로 다시 그려졌고, 돌려놓지 않으면 5.0초에 단추가 떴어요. 실제 휴대폰에서 끊기는 것은 확인하지 못했어요. 까닭을 가르는 시험은 [`tests/open3d.test.mjs`](tests/open3d.test.mjs)에 있어요.
 
@@ -156,7 +156,7 @@ export const failedText = (to: string, now: string) => `${to} 자료를 가져�
   --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem;
 ```
 
-폭 390px에서는 한 줄로 쌓고 메뉴를 화면 아래에 붙여요. 폭 820px에서는 본문을 640px로 묶어 가운데에 두고, 폭 1180px에서는 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 616줄](src/styles/app.css#L616), [`src/styles/app.css` 532줄](src/styles/app.css#L532), [`src/styles/app.css` 551줄](src/styles/app.css#L551)
+폭 390px에서는 한 줄로 쌓고 메뉴를 화면 아래에 붙여요. 폭 820px에서는 본문을 640px로 묶어 가운데에 두고, 폭 1180px에서는 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 606줄](src/styles/app.css#L606), [`src/styles/app.css` 522줄](src/styles/app.css#L522), [`src/styles/app.css` 541줄](src/styles/app.css#L541)
 
 <a id="screen-check"></a>
 
@@ -250,14 +250,14 @@ AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침
 
 | 심사 항목 | 조건 | 화면에서 보이는 것 | 코드 |
 |---|---|---|---|
-| 독창성 | 다른 참가작과 다른 점 | 추천 살림을 실제 계약된 방 크기에 맞춰 같이 놓고, 그 방에 들어가 누워 봐요. 누운 채로 휴대폰을 움직이면 시선이 따라 움직여요. 위의 [다른 참가작과 다른 점](#다른-참가작과-다른-점)에 적었어요 | [`src/components/Room3D.tsx` 18~19줄](src/components/Room3D.tsx#L18-L19), 휴대폰 움직임 [`src/components/Room3D.tsx` 118~128줄](src/components/Room3D.tsx#L118-L128), [`src/lib/tilt.ts` 25~35줄](src/lib/tilt.ts#L25-L35) |
+| 독창성 | 다른 참가작과 다른 점 | 추천 살림을 실제 계약된 방 크기에 맞춰 같이 놓고, 그 방에 들어가 누워 봐요. 누운 채로 휴대폰을 움직이면 시선이 따라 움직여요. 위의 [다른 참가작과 다른 점](#다른-참가작과-다른-점)에 적었어요 | [`src/components/Room3D.tsx` 16~17줄](src/components/Room3D.tsx#L16-L17), 휴대폰 움직임 [`src/components/Room3D.tsx` 118~128줄](src/components/Room3D.tsx#L118-L128), [`src/lib/tilt.ts` 25~35줄](src/lib/tilt.ts#L25-L35) |
 | 데이터의 새 쓰임 | 다른 데이터와 엮기 | 실거래가 계약의 방에 AI 추천 살림을 놓아 보고 좁은 방을 세요 | [`scripts/build-facts.mjs` 117줄](scripts/build-facts.mjs#L117), [`src/components/Fact.tsx` 8줄](src/components/Fact.tsx#L8) |
 | 데이터의 새 쓰임 | 핵심 결과를 API 응답으로 | 처음 놓는 살림과 바꿀 제품이 GenRank 1~5위예요 | [`src/lib/data.ts` 77줄](src/lib/data.ts#L77), [`src/lib/swap.ts` 25줄](src/lib/swap.ts#L25) |
 | 데이터의 새 쓰임 | 새 사실과 근거 | 첫 화면의 "신림 월세 40만 원 방 51건 중 24건"과 동네별 막대 | [`src/lib/pages.ts` 72줄](src/lib/pages.ts#L72), [`src/components/Narrow.tsx` 8줄](src/components/Narrow.tsx#L8) |
 | 사용자와 문제 | 누가 언제 쓰는지 | 첫 화면 제목 아래 첫 줄 | [`src/components/Hero.tsx` 10줄](src/components/Hero.tsx#L10) |
 | 사용자와 문제 | 다시 올 이유 | 첫 화면의 이번 주 순위, 방 보러 가는 날, 담아 둔 방. 자취 준비 목록에서 챙긴 것을 체크해 두고 이어서 봐요 | [`src/components/Again.tsx` 9줄](src/components/Again.tsx#L9), [`src/components/Weekly.tsx` 6줄](src/components/Weekly.tsx#L6), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10), [`src/components/Took.tsx` 9줄](src/components/Took.tsx#L9), [`src/lib/took.ts` 4줄](src/lib/took.ts#L4) |
 | 핵심 기능 | 이어서 할 일 | 다른 순위로 바꾸기, 방 담기와 보내기, 그날 잴 것을 달력에 넣기 | [`src/components/Swaps.tsx` 10줄](src/components/Swaps.tsx#L10), [`src/components/Send.tsx` 20줄](src/components/Send.tsx#L20), [`src/lib/visit.ts` 36줄](src/lib/visit.ts#L36) |
-| 디자인과 만듦새 | 휴대폰 화면에 맞추기 | 무엇을 왜 이 순서로 놓았는지와 정한 색, 글자 크기, 여백을 [DESIGN.md](DESIGN.md)에 적었어요. 자리, 가로 넘침, 글자 대비, 누르는 칸은 스크립트로 재요. 위의 [휴대폰 화면](#휴대폰-화면)에도 있어요 | [`scripts/measure.mjs`](scripts/measure.mjs), [`src/styles/app.css` 616줄](src/styles/app.css#L616), [`src/styles/tokens.css` 67~73줄](src/styles/tokens.css#L67-L73) |
+| 디자인과 만듦새 | 휴대폰 화면에 맞추기 | 무엇을 왜 이 순서로 놓았는지와 정한 색, 글자 크기, 여백을 [DESIGN.md](DESIGN.md)에 적었어요. 자리, 가로 넘침, 글자 대비, 누르는 칸은 스크립트로 재요. 위의 [휴대폰 화면](#휴대폰-화면)에도 있어요 | [`scripts/measure.mjs`](scripts/measure.mjs), [`src/styles/app.css` 606줄](src/styles/app.css#L606), [`src/styles/tokens.css` 67~73줄](src/styles/tokens.css#L67-L73) |
 | 검색 노출 | 첫 HTML에 내용, 페이지마다 제목과 설명 | 지역, 살림, 제품, 자취 질문마다 따로 열리는 주소 | [`src/lib/pages.ts` 147줄](src/lib/pages.ts#L147), [`src/lib/asks.ts` 7줄](src/lib/asks.ts#L7), [`src/lib/site.ts` 9줄](src/lib/site.ts#L9), [`src/app/sitemap.ts` 7줄](src/app/sitemap.ts#L7) |
 | 검색 노출 | 공유 그림 | 페이지마다 그 방과 결과, 또는 AI가 꼽은 이름을 그린 그림 | [`src/app/og/[file]/route.tsx` 21줄](src/app/og/%5Bfile%5D/route.tsx#L21) |
 | 검색 노출 | 구조화 데이터 | 제품 크기, 순위, 방 크기 자료, 질문과 답 | [`src/lib/ld.ts` 13~32줄](src/lib/ld.ts#L13-L32) |

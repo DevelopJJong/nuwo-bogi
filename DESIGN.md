@@ -16,7 +16,7 @@ npm run measure
 1. **3D 방이 맨 위예요.** 이 서비스가 무엇인지 글로 설명하면 길어요. 살림을 놓은 방을 보여 주면 바로 알 수 있어서, 제목 바로 아래에 방을 두고 "누워서 둘러보기" 단추를 방 위에 올렸어요.
 2. **그다음이 좁은 방의 수예요.** 방 그림만 보면 "다 들어가겠지" 하고 지나치기 쉬워요. "신림 월세 40만 원 방 51건 중 24건은 AI 추천 살림을 다 놓기에 좁아요"를 이어서 읽으면 직접 놓아 볼 까닭이 생겨요. 그 숫자에 쓴 GenRank 질문은 바로 밑에서 열 수 있어요.
 3. **다시 온 사람의 것은 그 아래예요.** 이번 주 순위, 방 보러 가는 날, 담아 둔 방, 자취 준비예요. 처음 온 사람이 먼저 볼 것을 밀어내지 않을 만큼만 작게 뒀어요.
-4. **조건은 한 줄로 접어요.** 휴대폰에서 지역, 보증금, 월세 칸을 펼쳐 두면 바닥 그림이 화면 밖으로 밀려요. 고른 값만 한 줄로 보이고, 누르면 펼쳐져요. [`src/styles/app.css` 616줄](src/styles/app.css#L616)
+4. **조건은 한 줄로 접어요.** 휴대폰에서 지역, 보증금, 월세 칸을 펼쳐 두면 바닥 그림이 화면 밖으로 밀려요. 고른 값만 한 줄로 보이고, 누르면 펼쳐져요. [`src/styles/app.css` 606줄](src/styles/app.css#L606)
 5. **메뉴는 화면 아래에 고정해요.** 가구, 방 설정처럼 자주 누르는 것이라 엄지가 닿는 곳에 둬요.
 
 ## 잰 값
@@ -75,7 +75,7 @@ npm run measure
 
 ## 이 서비스를 위해 정한 것
 
-**색.** 색은 방 그림이 가져가고, 단추와 글자는 먹색과 회색으로 눌러요. 노란 장판과 파란 이불이 먼저 보여야 방이 읽히기 때문이에요. 채운 노란 단추는 첫 화면의 "누워서 둘러보기" 하나예요. [`src/styles/app.css` 581줄](src/styles/app.css#L581)
+**색.** 색은 방 그림이 가져가고, 단추와 글자는 먹색과 회색으로 눌러요. 노란 장판과 파란 이불이 먼저 보여야 방이 읽히기 때문이에요. 채운 노란 단추는 첫 화면의 "누워서 둘러보기" 하나예요. [`src/styles/app.css` 571줄](src/styles/app.css#L571)
 
 | 쓰는 곳 | 밝은 화면 | 어두운 화면 |
 |---|---|---|
@@ -99,7 +99,7 @@ npm run measure
 
 **누르는 칸.** 44px보다 낮게 만들지 않고, 손가락으로 쓰는 기기에서는 기본 높이를 48px로 키워요. 바닥 그림에 놓인 작은 살림은 그림은 그대로 두고 누르는 자리만 넓혀요. [`src/styles/tokens.css` 86줄](src/styles/tokens.css#L86), [`src/styles/tokens.css` 241줄](src/styles/tokens.css#L241)
 
-**폭마다 바뀌는 것.** 743px까지는 한 줄로 쌓고 메뉴를 아래에 붙여요. 744px부터는 본문을 640px로 묶어 가운데에 두고 조건을 펼쳐요. 1024px부터는 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 532줄](src/styles/app.css#L532), [`src/styles/app.css` 551줄](src/styles/app.css#L551)
+**폭마다 바뀌는 것.** 743px까지는 한 줄로 쌓고 메뉴를 아래에 붙여요. 744px부터는 본문을 640px로 묶어 가운데에 두고 조건을 펼쳐요. 1024px부터는 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 522줄](src/styles/app.css#L522), [`src/styles/app.css` 541줄](src/styles/app.css#L541)
 
 [`src/styles/tokens.css` 67~73줄](src/styles/tokens.css#L67-L73), [`src/styles/tokens.css` 86줄](src/styles/tokens.css#L86), [`src/styles/tokens.css` 96~97줄](src/styles/tokens.css#L96-L97), [`src/styles/tokens.css` 100~103줄](src/styles/tokens.css#L100-L103)을 그대로 옮겼어요.
 
@@ -120,7 +120,7 @@ npm run measure
   --r-sheet: 20px;     /* 바텀시트, 대화상자 */
 ```
 
-[`src/styles/app.css` 532줄](src/styles/app.css#L532)과 [`src/styles/app.css` 551줄](src/styles/app.css#L551)을 그대로 옮겼어요. 앞줄은 744px부터, 뒷줄은 1024px부터 써요.
+[`src/styles/app.css` 522줄](src/styles/app.css#L522)과 [`src/styles/app.css` 541줄](src/styles/app.css#L541)을 그대로 옮겼어요. 앞줄은 744px부터, 뒷줄은 1024px부터 써요.
 
 ```css
   .ask, .split { max-width: var(--content-max); margin-inline: auto; }
