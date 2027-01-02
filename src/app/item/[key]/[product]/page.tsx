@@ -8,6 +8,7 @@ import { RentFit } from '@/components/RentFit.tsx';
 import { Still } from '@/components/Still.tsx';
 import { planner, region, sizes, week } from '@/lib/data.ts';
 import type { ItemKey } from '@/lib/furnish.ts';
+import { nameUrl } from '@/lib/genrank.ts';
 import { productLd } from '@/lib/ld.ts';
 import { BRAND_ONLY, changeOf, fits, floorOf, groundOf, HOME, nameOf, planHref, productAnswer, productNote, productPath, products, productsOf, still, withProduct } from '@/lib/pages.ts';
 import { meta } from '@/lib/site.ts';
@@ -69,6 +70,7 @@ export default async function ProductPage({ params }: Props) {
           <section className="block" aria-labelledby="rank">
             <h2 id="rank">AI 추천 {c.rank}위</h2>
             <p>“{question.text}”라고 물은 답변 {question.answers}개 중 {c.mentions}개에 나왔어요. <a href={question.url}>GenRank <Week t={week.text} /></a></p>
+            <p className="sub"><a href={nameUrl(c.slug)}>GenRank에서 {c.name} 보기</a></p>
             <p className="sub"><a href={`/item/${key}`}>{info.label} 순위와 크기 모두 보기</a></p>
           </section>
           <ItemChecks item={key} />

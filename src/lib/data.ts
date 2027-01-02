@@ -11,7 +11,7 @@ import { sureOf, type Step, type Steps } from './steps.ts';
 type Asked = {
   text: string; url: string; weeks: number; answers: number; top: { name: string; mentions: number }[];
   /** 질문 페이지에만 쓴다. 5위까지, 지난주 1~5위, AI마다 앞쪽에 말한 이름과 그 답변을 잰 주 */
-  more: { name: string; mentions: number; ai: number }[]; before: string[]; by: { ai: string; said: string[] }[]; seen: string;
+  more: { slug: string; name: string; mentions: number; ai: number }[]; before: string[]; by: { ai: string; said: string[] }[]; seen: string;
 };
 type Answer = { url: string; answers: number; top: Asked['top'] };
 type Pick = Question & { provisional: boolean; categoryUrl: string };
@@ -54,7 +54,7 @@ export type RegionData = {
   slug: string; name: string; wide: string | null; page: boolean; cells: Record<string, Cell[]>;
   /** 월세가 10만 원 낮은 칸의 가운데 방이 더 넓은 곳. 확실한 쌍과 화면에서 고를 수 있는 월세만 */
   steps: Step[];
-  picks: { key: string; label: string; provisional: boolean; url: string; answers: number; top: { rank: number; name: string; mentions: number }[] }[];
+  picks: { key: string; label: string; provisional: boolean; url: string; answers: number; top: { rank: number; slug: string; name: string; mentions: number }[] }[];
 };
 export type PlannerData = {
   /** 방에 따라 먼저 보여 줄 수 있는 질문만. 나머지는 /ready에 있다 */
@@ -110,7 +110,7 @@ export function region(slug: string): RegionData {
     slug, name: g.name, wide: g.wide, page: hasPage(slug), cells: rent.cells[slug], steps: shownSteps.filter((p) => p.slug === slug),
     picks: Object.keys(PICKS).filter((k) => picks[k]).map((k) => {
       const p = picks[k];
-      return { key: k, label: PICKS[k], provisional: p.provisional, url: p.categoryUrl, answers: p.answers, top: p.top.map((t) => ({ rank: t.rank, name: t.name.replace(/\s*[·—]\s*/g, ' '), mentions: t.mentions })) };
+      return { key: k, label: PICKS[k], provisional: p.provisional, url: p.categoryUrl, answers: p.answers, top: p.top.map((t) => ({ rank: t.rank, slug: t.slug, name: t.name.replace(/\s*[·—]\s*/g, ' '), mentions: t.mentions })) };
     }),
   };
 }

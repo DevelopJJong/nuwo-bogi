@@ -2,7 +2,7 @@
  "week": "2026-12-27",
  "label": "2026-53",
  "text": "2026년 53주차",
- "built": "2027-01-02T00:00:46.665Z",
+ "built": "2027-01-02T06:32:14.939Z",
  "source": {
   "genrank": "GenRank.com",
   "rent": "국토교통부 실거래가"
@@ -966,26 +966,31 @@
    ],
    "more": [
     {
+     "slug": "네이버-부동산",
      "name": "네이버 부동산",
      "mentions": 18,
      "ai": 6
     },
     {
+     "slug": "직방",
      "name": "직방",
      "mentions": 18,
      "ai": 6
     },
     {
+     "slug": "다방",
      "name": "다방",
      "mentions": 18,
      "ai": 6
     },
     {
+     "slug": "호갱노노",
      "name": "호갱노노",
      "mentions": 12,
      "ai": 5
     },
     {
+     "slug": "피터팬의-좋은-방-구하기",
      "name": "피터팬의 좋은 방 구하기",
      "mentions": 6,
      "ai": 5
@@ -1071,26 +1076,31 @@
    ],
    "more": [
     {
+     "slug": "네이버-부동산",
      "name": "네이버 부동산",
      "mentions": 22,
      "ai": 6
     },
     {
+     "slug": "다방",
      "name": "다방",
      "mentions": 22,
      "ai": 6
     },
     {
+     "slug": "직방",
      "name": "직방",
      "mentions": 22,
      "ai": 6
     },
     {
+     "slug": "피터팬의-좋은-방-구하기",
      "name": "피터팬의 좋은 방 구하기",
      "mentions": 15,
      "ai": 6
     },
     {
+     "slug": "hug-안심전세앱",
      "name": "HUG 안심전세앱",
      "mentions": 9,
      "ai": 4
@@ -1168,26 +1178,31 @@
    ],
    "more": [
     {
+     "slug": "경기-안심-부동산",
      "name": "경기 안심 부동산",
      "mentions": 19,
      "ai": 6
     },
     {
+     "slug": "네이버-부동산",
      "name": "네이버 부동산",
      "mentions": 12,
      "ai": 5
     },
     {
+     "slug": "주택도시보증공사",
      "name": "주택도시보증공사",
      "mentions": 11,
      "ai": 4
     },
     {
+     "slug": "직방",
      "name": "직방",
      "mentions": 9,
      "ai": 5
     },
     {
+     "slug": "한국주택금융공사",
      "name": "한국주택금융공사",
      "mentions": 9,
      "ai": 4
@@ -1265,26 +1280,31 @@
    ],
    "more": [
     {
+     "slug": "피터팬의-좋은-방-구하기",
      "name": "피터팬의 좋은 방 구하기",
      "mentions": 17,
      "ai": 6
     },
     {
+     "slug": "당근-부동산",
      "name": "당근 부동산",
      "mentions": 14,
      "ai": 5
     },
     {
+     "slug": "복덕빵",
      "name": "복덕빵",
      "mentions": 11,
      "ai": 5
     },
     {
+     "slug": "집판다",
      "name": "집판다",
      "mentions": 13,
      "ai": 5
     },
     {
+     "slug": "다방",
      "name": "다방",
      "mentions": 6,
      "ai": 2
@@ -1370,26 +1390,31 @@
    ],
    "more": [
     {
+     "slug": "신림",
      "name": "신림",
      "mentions": 17,
      "ai": 5
     },
     {
+     "slug": "관악구",
      "name": "관악구",
      "mentions": 17,
      "ai": 5
     },
     {
+     "slug": "봉천",
      "name": "봉천",
      "mentions": 17,
      "ai": 5
     },
     {
+     "slug": "노원구",
      "name": "노원구",
      "mentions": 11,
      "ai": 4
     },
     {
+     "slug": "강서구",
      "name": "강서구",
      "mentions": 12,
      "ai": 4
@@ -1467,26 +1492,31 @@
    ],
    "more": [
     {
+     "slug": "공덕",
      "name": "공덕",
      "mentions": 8,
      "ai": 5
     },
     {
+     "slug": "마포구",
      "name": "마포구",
      "mentions": 7,
      "ai": 3
     },
     {
+     "slug": "성동구",
      "name": "성동구",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "강동구",
      "name": "강동구",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "왕십리",
      "name": "왕십리",
      "mentions": 5,
      "ai": 3
@@ -1564,26 +1594,31 @@
    ],
    "more": [
     {
+     "slug": "셰어하우스-우주-woozoo",
      "name": "셰어하우스 우주 (WOOZOO)",
      "mentions": 6,
      "ai": 5
     },
     {
+     "slug": "에피소드",
      "name": "에피소드",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "우주-woozoo-셰어하우스-브랜드",
      "name": "우주 (WOOZOO 셰어하우스 브랜드)",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "맹그로브-코리빙-브랜드",
      "name": "맹그로브 (코리빙 브랜드)",
      "mentions": 5,
      "ai": 3
     },
     {
+     "slug": "로컬스티치",
      "name": "로컬스티치",
      "mentions": 4,
      "ai": 2
@@ -1661,26 +1696,31 @@
    ],
    "more": [
     {
+     "slug": "리마크빌",
      "name": "리마크빌",
      "mentions": 16,
      "ai": 6
     },
     {
+     "slug": "에피소드",
      "name": "에피소드",
      "mentions": 16,
      "ai": 6
     },
     {
+     "slug": "맹그로브-코리빙-브랜드",
      "name": "맹그로브 (코리빙 브랜드)",
      "mentions": 11,
      "ai": 4
     },
     {
+     "slug": "위브스위트-위브리빙",
      "name": "위브스위트 (위브리빙)",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "지웰홈스",
      "name": "지웰홈스",
      "mentions": 3,
      "ai": 2
@@ -1766,26 +1806,31 @@
    ],
    "more": [
     {
+     "slug": "짐싸",
      "name": "짐싸",
      "mentions": 12,
      "ai": 3
     },
     {
+     "slug": "숨고",
      "name": "숨고",
      "mentions": 12,
      "ai": 4
     },
     {
+     "slug": "미소-kr",
      "name": "미소.kr",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "당근",
      "name": "당근",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "센디",
      "name": "센디",
      "mentions": 5,
      "ai": 3
@@ -1863,26 +1908,31 @@
    ],
    "more": [
     {
+     "slug": "짐싸",
      "name": "짐싸",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "영구크린",
      "name": "영구크린",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "24번가",
      "name": "24번가",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "통인-익스프레스",
      "name": "통인 익스프레스",
      "mentions": 6,
      "ai": 4
     },
     {
+     "slug": "미소-kr",
      "name": "미소.kr",
      "mentions": 6,
      "ai": 2
@@ -1951,26 +2001,31 @@
    ],
    "more": [
     {
+     "slug": "영구크린",
      "name": "영구크린",
      "mentions": 11,
      "ai": 4
     },
     {
+     "slug": "통인-익스프레스",
      "name": "통인 익스프레스",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "짐싸",
      "name": "짐싸",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "숨고",
      "name": "숨고",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "미소-kr",
      "name": "미소.kr",
      "mentions": 5,
      "ai": 2
@@ -2039,26 +2094,31 @@
    ],
    "more": [
     {
+     "slug": "오이사-oh24",
      "name": "오이사 (OH24)",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "통인-익스프레스",
      "name": "통인 익스프레스",
      "mentions": 9,
      "ai": 5
     },
     {
+     "slug": "영구크린",
      "name": "영구크린",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "스테이박스",
      "name": "스테이박스",
      "mentions": 8,
      "ai": 3
     },
     {
+     "slug": "통인스토리지",
      "name": "통인스토리지",
      "mentions": 3,
      "ai": 1
@@ -2136,26 +2196,31 @@
    ],
    "more": [
     {
+     "slug": "미니창고-다락",
      "name": "미니창고 다락",
      "mentions": 10,
      "ai": 4
     },
     {
+     "slug": "편안창고",
      "name": "편안창고",
      "mentions": 9,
      "ai": 5
     },
     {
+     "slug": "엑스트라-스페이스-extra-space-korea",
      "name": "엑스트라 스페이스 (Extra Space Korea)",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "엑스트라-스페이스-코리아",
      "name": "엑스트라 스페이스 코리아",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "스토어허브",
      "name": "스토어허브",
      "mentions": 3,
      "ai": 3
@@ -2240,26 +2305,31 @@
    ],
    "more": [
     {
+     "slug": "보쉬-glm-40-12",
      "name": "보쉬 GLM 40-12",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "보쉬-glm-40",
      "name": "보쉬 GLM 40",
      "mentions": 6,
      "ai": 2
     },
     {
+     "slug": "샤오미-스마트-레이저-거리측정기-bhr5596gl",
      "name": "샤오미 스마트 레이저 거리측정기 (BHR5596GL)",
      "mentions": 5,
      "ai": 3
     },
     {
+     "slug": "보쉬-glm-50-27-cg",
      "name": "보쉬 GLM 50-27 CG",
      "mentions": 7,
      "ai": 4
     },
     {
+     "slug": "solid-s-cm40-laser-distance-meter",
      "name": "Solid S-CM40 laser distance meter",
      "mentions": 6,
      "ai": 3
@@ -2344,26 +2414,31 @@
    ],
    "more": [
     {
+     "slug": "숨고",
      "name": "숨고",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "미소",
      "name": "미소",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "클린벨",
      "name": "클린벨",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "청소한날n홈케어",
      "name": "청소한날n홈케어",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "오늘의집",
      "name": "오늘의집",
      "mentions": 2,
      "ai": 1
@@ -2438,26 +2513,31 @@
    ],
    "more": [
     {
+     "slug": "세스코",
      "name": "세스코",
      "mentions": 10,
      "ai": 4
     },
     {
+     "slug": "바로방역",
      "name": "바로방역",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "해피존",
      "name": "해피존",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "숨고",
      "name": "숨고",
      "mentions": 7,
      "ai": 3
     },
     {
+     "slug": "미소",
      "name": "미소",
      "mentions": 6,
      "ai": 2
@@ -2533,26 +2613,31 @@
    ],
    "more": [
     {
+     "slug": "kt",
      "name": "KT",
      "mentions": 14,
      "ai": 6
     },
     {
+     "slug": "lg-u",
      "name": "LG유플러스",
      "mentions": 16,
      "ai": 6
     },
     {
+     "slug": "sk브로드밴드",
      "name": "SK브로드밴드",
      "mentions": 14,
      "ai": 6
     },
     {
+     "slug": "sk텔레콤",
      "name": "SK텔레콤",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "kt스카이라이프",
      "name": "KT스카이라이프",
      "mentions": 3,
      "ai": 2
@@ -2622,26 +2707,31 @@
    ],
    "more": [
     {
+     "slug": "숨고",
      "name": "숨고",
      "mentions": 11,
      "ai": 5
     },
     {
+     "slug": "쿠팡",
      "name": "쿠팡",
      "mentions": 5,
      "ai": 2
     },
     {
+     "slug": "네이버-쇼핑",
      "name": "네이버 쇼핑",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "당근",
      "name": "당근",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "미소",
      "name": "미소",
      "mentions": 5,
      "ai": 2
@@ -2703,26 +2793,31 @@
    ],
    "more": [
     {
+     "slug": "에스원",
      "name": "에스원",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "adt캡스",
      "name": "ADT캡스",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "헤이홈",
      "name": "헤이홈",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "xiaomi",
      "name": "Xiaomi",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "kt텔레캅",
      "name": "KT텔레캅",
      "mentions": 2,
      "ai": 2
@@ -2787,26 +2882,31 @@
    ],
    "more": [
     {
+     "slug": "숨고",
      "name": "숨고",
      "mentions": 11,
      "ai": 5
     },
     {
+     "slug": "미소",
      "name": "미소",
      "mentions": 6,
      "ai": 2
     },
     {
+     "slug": "삼성",
      "name": "삼성",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "lg전자",
      "name": "LG전자",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "캐리어",
      "name": "캐리어",
      "mentions": 3,
      "ai": 1
@@ -2882,21 +2982,25 @@
    ],
    "more": [
     {
+     "slug": "숨고",
      "name": "숨고",
      "mentions": 4,
      "ai": 4
     },
     {
+     "slug": "미소",
      "name": "미소",
      "mentions": 4,
      "ai": 4
     },
     {
+     "slug": "한샘",
      "name": "한샘",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "당근",
      "name": "당근",
      "mentions": 2,
      "ai": 2
@@ -2958,26 +3062,31 @@
    ],
    "more": [
     {
+     "slug": "빼기-앱",
      "name": "빼기 (앱)",
      "mentions": 5,
      "ai": 5
     },
     {
+     "slug": "여기로",
      "name": "여기로",
      "mentions": 5,
      "ai": 5
     },
     {
+     "slug": "오늘수거",
      "name": "오늘수거",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "커버링-수거-서비스",
      "name": "커버링 (수거 서비스)",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "가져가",
      "name": "가져가",
      "mentions": 2,
      "ai": 2
@@ -3054,26 +3163,31 @@
    ],
    "more": [
     {
+     "slug": "당근",
      "name": "당근",
      "mentions": 18,
      "ai": 6
     },
     {
+     "slug": "번개장터",
      "name": "번개장터",
      "mentions": 18,
      "ai": 6
     },
     {
+     "slug": "중고나라",
      "name": "중고나라",
      "mentions": 17,
      "ai": 6
     },
     {
+     "slug": "kream",
      "name": "KREAM",
      "mentions": 7,
      "ai": 3
     },
     {
+     "slug": "후루츠패밀리",
      "name": "후루츠패밀리",
      "mentions": 5,
      "ai": 2
@@ -3159,26 +3273,31 @@
    ],
    "more": [
     {
+     "slug": "이케아",
      "name": "이케아",
      "mentions": 24,
      "ai": 6
     },
     {
+     "slug": "마켓비",
      "name": "마켓비",
      "mentions": 16,
      "ai": 6
     },
     {
+     "slug": "두닷",
      "name": "두닷",
      "mentions": 13,
      "ai": 6
     },
     {
+     "slug": "일룸",
      "name": "일룸",
      "mentions": 11,
      "ai": 4
     },
     {
+     "slug": "먼데이하우스",
      "name": "먼데이하우스",
      "mentions": 13,
      "ai": 5
@@ -3258,11 +3377,13 @@
    ],
    "more": [
     {
+     "slug": "삼익가구-유즈-3인용-아쿠아텍스-접이식-소파베드",
      "name": "삼익가구 유즈 3인용 아쿠아텍스 접이식 소파베드",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "에보니아-주드-3단-접이식-소파베드",
      "name": "에보니아 주드 3단 접이식 소파베드",
      "mentions": 2,
      "ai": 2
@@ -3333,6 +3454,7 @@
    ],
    "more": [
     {
+     "slug": "바네스데코-디어",
      "name": "바네스데코 디어",
      "mentions": 2,
      "ai": 2
@@ -3404,26 +3526,31 @@
    ],
    "more": [
     {
+     "slug": "유니홈-28mm-튼튼한-이동식-행거",
      "name": "유니홈 28mm 튼튼한 이동식 행거",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "유니홈-30mm-2단-보강형",
      "name": "유니홈 30mm 2단 보강형",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "왕자-네오스페이스-베이직-2단",
      "name": "왕자 네오스페이스 베이직 2단",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "fodoss-접이식-행거",
      "name": "FODOSS 접이식 행거",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "투에스리빙-이동식-철제-수납-행거",
      "name": "투에스리빙 이동식 철제 수납 행거",
      "mentions": 2,
      "ai": 1
@@ -3500,26 +3627,31 @@
    ],
    "more": [
     {
+     "slug": "이케아",
      "name": "이케아",
      "mentions": 16,
      "ai": 6
     },
     {
+     "slug": "무인양품",
      "name": "무인양품",
      "mentions": 16,
      "ai": 6
     },
     {
+     "slug": "다이소",
      "name": "다이소",
      "mentions": 11,
      "ai": 5
     },
     {
+     "slug": "한샘",
      "name": "한샘",
      "mentions": 5,
      "ai": 3
     },
     {
+     "slug": "올리빙",
      "name": "올리빙",
      "mentions": 6,
      "ai": 4
@@ -3605,26 +3737,31 @@
    ],
    "more": [
     {
+     "slug": "코멧-이동식-틈새선반",
      "name": "코멧 이동식 틈새선반",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "청년리빙-슬림-틈새-선반-이동식-트롤리-4단",
      "name": "청년리빙 슬림 틈새 선반 이동식 트롤리 4단",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "코멧-슬림서랍장",
      "name": "코멧 슬림서랍장",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "이동식-슬림-틈새-선반-3단",
      "name": "이동식 슬림 틈새 선반 3단",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "아이리스-코리아-200-ub-2단",
      "name": "아이리스 코리아 200 UB 2단",
      "mentions": 3,
      "ai": 1
@@ -3702,26 +3839,31 @@
    ],
    "more": [
     {
+     "slug": "스피드랙",
      "name": "스피드랙",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "울트라랙",
      "name": "울트라랙",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "팬물산-이지라이프-경량랙",
      "name": "팬물산 이지라이프 경량랙",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "랙셈블",
      "name": "랙셈블",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "코멧-무볼트-철재-선반",
      "name": "코멧 무볼트 철재 선반",
      "mentions": 3,
      "ai": 2
@@ -3806,26 +3948,31 @@
    ],
    "more": [
     {
+     "slug": "로렌드-초강력-흡착식-다크-그레이",
      "name": "로렌드 초강력 흡착식 다크 그레이",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "캐디디자인-알테그리츠-sts304-일자형",
      "name": "캐디디자인 알테그리츠 STS304 일자형",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "한평한뼘-무타공-코너형",
      "name": "한평한뼘 무타공 코너형",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "올지-무타공-sus304-스테인리스-욕실선반",
      "name": "올지 무타공 SUS304 스테인리스 욕실선반",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "스파이더락-스마트-접착-스텐-선반",
      "name": "스파이더락 스마트 접착 스텐 선반",
      "mentions": 2,
      "ai": 2
@@ -3902,26 +4049,31 @@
    ],
    "more": [
     {
+     "slug": "아이리스",
      "name": "아이리스",
      "mentions": 14,
      "ai": 6
     },
     {
+     "slug": "창신리빙",
      "name": "창신리빙",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "코멕스",
      "name": "코멕스",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "코멧-홈",
      "name": "코멧 홈",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "한샘",
      "name": "한샘",
      "mentions": 5,
      "ai": 2
@@ -4006,26 +4158,31 @@
    ],
    "more": [
     {
+     "slug": "씰리-sealy",
      "name": "씰리 (Sealy)",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "qicco-무음-포켓스프링-바닥-매트리스",
      "name": "Qicco 무음 포켓스프링 바닥 매트리스",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "지누스-그린티-메모리폼-매트리스",
      "name": "지누스 그린티 메모리폼 매트리스",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "tempur-pedic-2",
      "name": "Tempur-Pedic",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "kurua-독립스프링",
      "name": "KURUA 독립스프링",
      "mentions": 2,
      "ai": 1
@@ -4111,26 +4268,31 @@
    ],
    "more": [
     {
+     "slug": "몽제-딥슬립-토퍼",
      "name": "몽제 딥슬립 토퍼",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "oyeah-토퍼",
      "name": "OYEAH 토퍼",
      "mentions": 4,
      "ai": 1
     },
     {
+     "slug": "누잠-더블업-토퍼",
      "name": "누잠 더블업 토퍼",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "삼분의일-바닥-토퍼",
      "name": "삼분의일 바닥 토퍼",
      "mentions": 5,
      "ai": 2
     },
     {
+     "slug": "리보아-메모리폼-토퍼-7cm",
      "name": "리보아 메모리폼 토퍼 7cm",
      "mentions": 4,
      "ai": 1
@@ -4216,26 +4378,31 @@
    ],
    "more": [
     {
+     "slug": "허먼밀러-에어론",
      "name": "허먼밀러 에어론",
      "mentions": 15,
      "ai": 4
     },
     {
+     "slug": "sidiz-t80",
      "name": "Sidiz T80",
      "mentions": 10,
      "ai": 4
     },
     {
+     "slug": "sidiz-t50",
      "name": "Sidiz T50",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "시디즈-t50-2세대",
      "name": "시디즈 T50 2세대",
      "mentions": 4,
      "ai": 1
     },
     {
+     "slug": "시디즈-t20-탭플러스",
      "name": "시디즈 T20 탭플러스",
      "mentions": 5,
      "ai": 2
@@ -4321,26 +4488,31 @@
    ],
    "more": [
     {
+     "slug": "데스커",
      "name": "데스커",
      "mentions": 5,
      "ai": 5
     },
     {
+     "slug": "루나랩",
      "name": "루나랩",
      "mentions": 5,
      "ai": 5
     },
     {
+     "slug": "핏쳐",
      "name": "핏쳐",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "카멜마운트",
      "name": "카멜마운트",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "롱코",
      "name": "롱코",
      "mentions": 3,
      "ai": 3
@@ -4420,26 +4592,31 @@
    ],
    "more": [
     {
+     "slug": "한샘",
      "name": "한샘",
      "mentions": 5,
      "ai": 5
     },
     {
+     "slug": "리바트",
      "name": "리바트",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "일룸",
      "name": "일룸",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "삼익가구",
      "name": "삼익가구",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "얼라이브즈",
      "name": "얼라이브즈",
      "mentions": 2,
      "ai": 2
@@ -4511,26 +4688,31 @@
    ],
    "more": [
     {
+     "slug": "한샘",
      "name": "한샘",
      "mentions": 14,
      "ai": 6
     },
     {
+     "slug": "리바트",
      "name": "리바트",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "이케아",
      "name": "이케아",
      "mentions": 7,
      "ai": 3
     },
     {
+     "slug": "일룸",
      "name": "일룸",
      "mentions": 6,
      "ai": 4
     },
     {
+     "slug": "보니애가구",
      "name": "보니애가구",
      "mentions": 6,
      "ai": 5
@@ -4616,26 +4798,31 @@
    ],
    "more": [
     {
+     "slug": "리바트",
      "name": "리바트",
      "mentions": 4,
      "ai": 4
     },
     {
+     "slug": "한샘",
      "name": "한샘",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "동서가구",
      "name": "동서가구",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "로포텐",
      "name": "로포텐",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "까사미아",
      "name": "까사미아",
      "mentions": 2,
      "ai": 2
@@ -4715,26 +4902,31 @@
    ],
    "more": [
     {
+     "slug": "오늘의집",
      "name": "오늘의집",
      "mentions": 18,
      "ai": 6
     },
     {
+     "slug": "한샘몰",
      "name": "한샘몰",
      "mentions": 13,
      "ai": 5
     },
     {
+     "slug": "29cm",
      "name": "29CM",
      "mentions": 12,
      "ai": 5
     },
     {
+     "slug": "이케아",
      "name": "이케아",
      "mentions": 10,
      "ai": 4
     },
     {
+     "slug": "리바트",
      "name": "리바트",
      "mentions": 5,
      "ai": 3
@@ -4820,26 +5012,31 @@
    ],
    "more": [
     {
+     "slug": "삼성-인버터-6평형-ar06d1150hz",
      "name": "삼성 인버터 6평형 (AR06D1150HZ)",
      "mentions": 15,
      "ai": 5
     },
     {
+     "slug": "캐리어-인버터-벽걸이",
      "name": "캐리어 인버터 벽걸이",
      "mentions": 7,
      "ai": 3
     },
     {
+     "slug": "lg전자-휘센-인버터-벽걸이-에어컨-sq06ez1wbs",
      "name": "LG전자 휘센 인버터 벽걸이 에어컨 (SQ06EZ1WBS)",
      "mentions": 10,
      "ai": 4
     },
     {
+     "slug": "캐리어-darb-0061gawsd",
      "name": "캐리어 DARB-0061GAWSD",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "캐리어-carrier-인버터-6평형",
      "name": "캐리어 (Carrier) 인버터 6평형",
      "mentions": 2,
      "ai": 1
@@ -4925,26 +5122,31 @@
    ],
    "more": [
     {
+     "slug": "파세코",
      "name": "파세코",
      "mentions": 14,
      "ai": 5
     },
     {
+     "slug": "lg전자",
      "name": "LG전자",
      "mentions": 13,
      "ai": 6
     },
     {
+     "slug": "samsung-electronics-2",
      "name": "Samsung Electronics",
      "mentions": 11,
      "ai": 4
     },
     {
+     "slug": "위닉스",
      "name": "위닉스",
      "mentions": 14,
      "ai": 6
     },
     {
+     "slug": "캐리어",
      "name": "캐리어",
      "mentions": 11,
      "ai": 5
@@ -5030,26 +5232,31 @@
    ],
    "more": [
     {
+     "slug": "쿠쿠-인스퓨어-mini100-정수기",
      "name": "쿠쿠 인스퓨어 MINI100 정수기",
      "mentions": 8,
      "ai": 5
     },
     {
+     "slug": "코웨이-아이콘-얼음정수기-미니",
      "name": "코웨이 아이콘 얼음정수기 미니",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "sk매직-초소형-플러스-직수-정수기",
      "name": "SK매직 초소형 플러스 직수 정수기",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "sk매직-초소형-플러스",
      "name": "SK매직 초소형 플러스",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "코웨이-아이콘-2-정수기",
      "name": "코웨이 아이콘 2 정수기",
      "mentions": 3,
      "ai": 3
@@ -5134,26 +5341,31 @@
    ],
    "more": [
     {
+     "slug": "samsung-the-freestyle-2nd-gen",
      "name": "Samsung The Freestyle 2nd Gen",
      "mentions": 10,
      "ai": 5
     },
     {
+     "slug": "xgimi-mogo-4",
      "name": "XGIMI MoGo 4",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "xgimi-mogo-3-pro",
      "name": "XGIMI MoGo 3 Pro",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "lg-시네빔-큐브-2026년형",
      "name": "LG 시네빔 큐브 2026년형",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "benq-gv50-2",
      "name": "BenQ GV50",
      "mentions": 2,
      "ai": 1
@@ -5239,26 +5451,31 @@
    ],
    "more": [
     {
+     "slug": "위닉스",
      "name": "위닉스",
      "mentions": 15,
      "ai": 6
     },
     {
+     "slug": "lg전자",
      "name": "LG전자",
      "mentions": 10,
      "ai": 5
     },
     {
+     "slug": "lg-휘센",
      "name": "LG 휘센",
      "mentions": 12,
      "ai": 5
     },
     {
+     "slug": "캐리어",
      "name": "캐리어",
      "mentions": 11,
      "ai": 6
     },
     {
+     "slug": "삼성",
      "name": "삼성",
      "mentions": 8,
      "ai": 4
@@ -5344,26 +5561,31 @@
    ],
    "more": [
     {
+     "slug": "신일전자-bldc-에어-서큘레이터",
      "name": "신일전자 BLDC 에어 서큘레이터",
      "mentions": 5,
      "ai": 2
     },
     {
+     "slug": "신일-sif-gy804c",
      "name": "신일 SIF-GY804C",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "아이리스-pcf-hd15n",
      "name": "아이리스 PCF-HD15N",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "신일-air-s11-sif-dh09wh",
      "name": "신일 air S11 (SIF-DH09WH)",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "보네이도-633dc",
      "name": "보네이도 633DC",
      "mentions": 4,
      "ai": 2
@@ -5449,26 +5671,31 @@
    ],
    "more": [
     {
+     "slug": "경동나비엔",
      "name": "경동나비엔",
      "mentions": 18,
      "ai": 6
     },
     {
+     "slug": "일월",
      "name": "일월",
      "mentions": 17,
      "ai": 6
     },
     {
+     "slug": "스팀보이",
      "name": "스팀보이",
      "mentions": 15,
      "ai": 5
     },
     {
+     "slug": "한일의료기",
      "name": "한일의료기",
      "mentions": 5,
      "ai": 3
     },
     {
+     "slug": "비나잇",
      "name": "비나잇",
      "mentions": 5,
      "ai": 2
@@ -5554,26 +5781,31 @@
    ],
    "more": [
     {
+     "slug": "쿠쿠-파워클론-제트-슬림",
      "name": "쿠쿠 파워클론 제트 슬림",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "lg전자-코드제로-a5",
      "name": "LG전자 코드제로 A5",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "드리미-x1-slim",
      "name": "드리미 X1 Slim",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "미닉스-더슬림",
      "name": "미닉스 더슬림",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "삼성-제트-핏",
      "name": "삼성 제트 핏",
      "mentions": 2,
      "ai": 1
@@ -5659,26 +5891,31 @@
    ],
    "more": [
     {
+     "slug": "홈플래닛-5l-에어프라이어",
      "name": "홈플래닛 5L 에어프라이어",
      "mentions": 7,
      "ai": 4
     },
     {
+     "slug": "oyeah-저소음-에어프라이어-4-5l",
      "name": "OYEAH 저소음 에어프라이어 4.5L",
      "mentions": 7,
      "ai": 4
     },
     {
+     "slug": "재원전자-버디쿡-에어프라이어-3-9l",
      "name": "재원전자 버디쿡 에어프라이어 3.9L",
      "mentions": 7,
      "ai": 4
     },
     {
+     "slug": "홈플래닛-af-611",
      "name": "홈플래닛 AF-611",
      "mentions": 5,
      "ai": 3
     },
     {
+     "slug": "홈플래닛-미니-에어프라이어",
      "name": "홈플래닛 미니 에어프라이어",
      "mentions": 3,
      "ai": 1
@@ -5763,26 +6000,31 @@
    ],
    "more": [
     {
+     "slug": "쿠첸-브레인-듀얼프레셔-ih-6인용-crh-tws0610w",
      "name": "쿠첸 브레인 듀얼프레셔 IH 6인용 CRH-TWS0610W",
      "mentions": 6,
      "ai": 4
     },
     {
+     "slug": "쿠쿠-cuckoo-트윈프레셔-마스터셰프",
      "name": "쿠쿠(CUCKOO) 트윈프레셔 / 마스터셰프",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "쿠쿠-crp-dhp0610fd",
      "name": "쿠쿠 CRP-DHP0610FD",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "쿠쿠-6인용-ih전기압력밥솥-그레이스-화이트-crp-dhpnl0615fgw",
      "name": "쿠쿠 6인용 IH전기압력밥솥 그레이스 화이트 CRP-DHPNL0615FGW",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "쿠쿠-트윈프레셔-마스터셰프-ih-전기압력밥솥-6인용",
      "name": "쿠쿠 트윈프레셔 마스터셰프 IH 전기압력밥솥 6인용",
      "mentions": 2,
      "ai": 2
@@ -5860,26 +6102,31 @@
    ],
    "more": [
     {
+     "slug": "삼성-nz63dg403cfk",
      "name": "삼성 NZ63DG403CFK",
      "mentions": 5,
      "ai": 4
     },
     {
+     "slug": "lg전자-오브제컬렉션-bei3hkhle",
      "name": "LG전자 오브제컬렉션 BEI3HKHLE",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "경동나비엔-eri-4203af",
      "name": "경동나비엔 ERI-4203AF",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "bei3qebloe",
      "name": "BEI3QEBLOE",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "lg-디오스-bef3asmle",
      "name": "LG 디오스 BEF3ASMLE",
      "mentions": 3,
      "ai": 2
@@ -5956,26 +6203,31 @@
    ],
    "more": [
     {
+     "slug": "미닉스-더-플렌더-pro",
      "name": "미닉스 더 플렌더 PRO",
      "mentions": 17,
      "ai": 6
     },
     {
+     "slug": "미닉스-더플렌더-mini",
      "name": "미닉스 더플렌더 mini",
      "mentions": 13,
      "ai": 6
     },
     {
+     "slug": "쿠쿠-에코웨일-큐브-2l",
      "name": "쿠쿠 에코웨일 큐브 2L",
      "mentions": 5,
      "ai": 3
     },
     {
+     "slug": "루메나-더키친-fd20",
      "name": "루메나 더키친 FD20",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "코웨이-제로-분쇄형-wmg-2005",
      "name": "코웨이 제로 분쇄형 WMG-2005",
      "mentions": 4,
      "ai": 2
@@ -6061,26 +6313,31 @@
    ],
    "more": [
     {
+     "slug": "lg-스타일러",
      "name": "LG 스타일러",
      "mentions": 9,
      "ai": 5
     },
     {
+     "slug": "삼성-에어드레서",
      "name": "삼성 에어드레서",
      "mentions": 12,
      "ai": 6
     },
     {
+     "slug": "lg전자-스타일러",
      "name": "LG전자 스타일러",
      "mentions": 5,
      "ai": 5
     },
     {
+     "slug": "삼성-비스포크-에어드레서",
      "name": "삼성 비스포크 에어드레서",
      "mentions": 3,
      "ai": 3
     },
     {
+     "slug": "삼성-비스포크-ai-에어드레서",
      "name": "삼성 비스포크 AI 에어드레서",
      "mentions": 2,
      "ai": 2
@@ -6165,26 +6422,31 @@
    ],
    "more": [
     {
+     "slug": "쿠쿠",
      "name": "쿠쿠",
      "mentions": 13,
      "ai": 5
     },
     {
+     "slug": "코웨이",
      "name": "코웨이",
      "mentions": 13,
      "ai": 6
     },
     {
+     "slug": "sk매직",
      "name": "SK매직",
      "mentions": 13,
      "ai": 6
     },
     {
+     "slug": "청호나이스",
      "name": "청호나이스",
      "mentions": 10,
      "ai": 4
     },
     {
+     "slug": "lg전자",
      "name": "LG전자",
      "mentions": 10,
      "ai": 6
@@ -6270,26 +6532,31 @@
    ],
    "more": [
     {
+     "slug": "워시엔조이",
      "name": "워시엔조이",
      "mentions": 16,
      "ai": 6
     },
     {
+     "slug": "크린토피아-코인워시",
      "name": "크린토피아 코인워시",
      "mentions": 10,
      "ai": 6
     },
     {
+     "slug": "크린토피아",
      "name": "크린토피아",
      "mentions": 10,
      "ai": 5
     },
     {
+     "slug": "월드크리닝",
      "name": "월드크리닝",
      "mentions": 9,
      "ai": 5
     },
     {
+     "slug": "워시프렌즈",
      "name": "워시프렌즈",
      "mentions": 6,
      "ai": 5
@@ -6375,26 +6642,31 @@
    ],
    "more": [
     {
+     "slug": "런드리고",
      "name": "런드리고",
      "mentions": 15,
      "ai": 5
     },
     {
+     "slug": "세탁특공대",
      "name": "세탁특공대",
      "mentions": 15,
      "ai": 5
     },
     {
+     "slug": "크린토피아",
      "name": "크린토피아",
      "mentions": 11,
      "ai": 5
     },
     {
+     "slug": "월드크리닝-홈",
      "name": "월드크리닝 홈",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "크린에이드",
      "name": "크린에이드",
      "mentions": 2,
      "ai": 1
@@ -6469,26 +6741,31 @@
    ],
    "more": [
     {
+     "slug": "마틸라",
      "name": "마틸라",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "보넬라-사계절-차렵이불-세트",
      "name": "보넬라 사계절 차렵이불 세트",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "코멧-홈",
      "name": "코멧 홈",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "디오프-간절기-항균-알러지케어-먼지없는-차렵이불",
      "name": "디오프 간절기 항균 알러지케어 먼지없는 차렵이불",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "바숨-사계절-차렵-이불세트",
      "name": "바숨 사계절 차렵 이불세트",
      "mentions": 3,
      "ai": 1
@@ -6573,26 +6850,31 @@
    ],
    "more": [
     {
+     "slug": "템퍼",
      "name": "템퍼",
      "mentions": 12,
      "ai": 5
     },
     {
+     "slug": "가누다",
      "name": "가누다",
      "mentions": 9,
      "ai": 5
     },
     {
+     "slug": "슬립앤슬립",
      "name": "슬립앤슬립",
      "mentions": 6,
      "ai": 5
     },
     {
+     "slug": "돌레란",
      "name": "돌레란",
      "mentions": 2,
      "ai": 2
     },
     {
+     "slug": "리브맘",
      "name": "리브맘",
      "mentions": 3,
      "ai": 1
@@ -6678,26 +6960,31 @@
    ],
    "more": [
     {
+     "slug": "코멧-홈-단열-아일렛-암막-커튼",
      "name": "코멧 홈 단열 아일렛 암막 커튼",
      "mentions": 7,
      "ai": 3
     },
     {
+     "slug": "사라하우스-99-99-빛차단-암막커튼",
      "name": "사라하우스 99.99% 빛차단 암막커튼",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "fasen-3중직-암막커튼",
      "name": "FASEN 3중직 암막커튼",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "라멜리-초강력-무타공-암막커튼",
      "name": "라멜리 초강력 무타공 암막커튼",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "오늘의집",
      "name": "오늘의집",
      "mentions": 2,
      "ai": 1
@@ -6773,26 +7060,31 @@
    ],
    "more": [
     {
+     "slug": "레토-블루라이트-차단-led-스탠드",
      "name": "레토 블루라이트 차단 LED 스탠드",
      "mentions": 6,
      "ai": 3
     },
     {
+     "slug": "인비오-light-duo",
      "name": "인비오 LIGHT DUO",
      "mentions": 5,
      "ai": 3
     },
     {
+     "slug": "홈플래닛-led-안티-블루라이트-스탠드",
      "name": "홈플래닛 LED 안티 블루라이트 스탠드",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "벤큐-mindduo-2",
      "name": "벤큐 MindDuo 2",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "키스미스-듀얼-led-와이드",
      "name": "키스미스 듀얼 LED 와이드",
      "mentions": 4,
      "ai": 2
@@ -6877,26 +7169,31 @@
    ],
    "more": [
     {
+     "slug": "yopence-물결-무선-무드등",
      "name": "YOPENCE 물결 무선 무드등",
      "mentions": 5,
      "ai": 2
     },
     {
+     "slug": "루메나-무드등-space-s",
      "name": "루메나 무드등 SPACE S",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "이케아-fado-테이블램프",
      "name": "이케아 FADO 테이블램프",
      "mentions": 2,
      "ai": 1
     },
     {
+     "slug": "the-mood-시력보호-스탠드",
      "name": "THE MOOD 시력보호 스탠드",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "이케아-storsegel-스토르세겔",
      "name": "이케아 STORSEGEL 스토르세겔",
      "mentions": 2,
      "ai": 1
@@ -6982,26 +7279,31 @@
    ],
    "more": [
     {
+     "slug": "이케아",
      "name": "이케아",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "무인양품",
      "name": "무인양품",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "헤이",
      "name": "헤이",
      "mentions": 6,
      "ai": 4
     },
     {
+     "slug": "ferm-living",
      "name": "Ferm Living",
      "mentions": 5,
      "ai": 2
     },
     {
+     "slug": "크로우캐년",
      "name": "크로우캐년",
      "mentions": 3,
      "ai": 1
@@ -7086,26 +7388,31 @@
    ],
    "more": [
     {
+     "slug": "탐사-수공구세트-취향의시작",
      "name": "탐사 수공구세트 취향의시작",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "켄도-86128n",
      "name": "켄도 86128N",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "벡스톤-가정용-다용도-공구세트-gx-01a",
      "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "스마토-ts41b-공구세트",
      "name": "스마토 TS41B 공구세트",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "토네-비트라쳇-세트-brs20",
      "name": "토네 비트라쳇 세트 BRS20",
      "mentions": 3,
      "ai": 1
@@ -7190,26 +7497,31 @@
    ],
    "more": [
     {
+     "slug": "바디럽-퓨어썸-샤워기",
      "name": "바디럽 퓨어썸 샤워기",
      "mentions": 7,
      "ai": 3
     },
     {
+     "slug": "듀벨-와이즈",
      "name": "듀벨 와이즈",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "3m-스탠다드-샤워필터",
      "name": "3M 스탠다드 샤워필터",
      "mentions": 3,
      "ai": 1
     },
     {
+     "slug": "코멧-홈-파워수압-필터",
      "name": "코멧 홈 파워수압 필터",
      "mentions": 4,
      "ai": 3
     },
     {
+     "slug": "대림바스-디클린-수압상승-필터-샤워기",
      "name": "대림바스 디클린 / 수압상승 필터 샤워기",
      "mentions": 4,
      "ai": 2
@@ -7294,26 +7606,31 @@
    ],
    "more": [
     {
+     "slug": "홈스타-곰팡이-싹",
      "name": "홈스타 곰팡이 싹",
      "mentions": 12,
      "ai": 6
     },
     {
+     "slug": "유한락스-곰팡이제거제",
      "name": "유한락스 곰팡이제거제",
      "mentions": 11,
      "ai": 5
     },
     {
+     "slug": "홈스타-뿌리는-곰팡이-싹",
      "name": "홈스타 뿌리는 곰팡이 싹",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "유한락스-멀티액션-곰팡이제거제",
      "name": "유한락스 멀티액션 곰팡이제거제",
      "mentions": 4,
      "ai": 2
     },
     {
+     "slug": "스웰데이-곰팡이-제거제-젤타입",
      "name": "스웰데이 곰팡이 제거제 젤타입",
      "mentions": 2,
      "ai": 2
@@ -7390,26 +7707,31 @@
    ],
    "more": [
     {
+     "slug": "햇반",
      "name": "햇반",
      "mentions": 5,
      "ai": 2
     },
     {
+     "slug": "오뚜기밥",
      "name": "오뚜기밥",
      "mentions": 6,
      "ai": 2
     },
     {
+     "slug": "cj-비비고-왕교자",
      "name": "CJ 비비고 왕교자",
      "mentions": 5,
      "ai": 4
     },
     {
+     "slug": "오뚜기-컵밥-시리즈",
      "name": "오뚜기 컵밥 시리즈",
      "mentions": 3,
      "ai": 2
     },
     {
+     "slug": "오뚜기-흰밥",
      "name": "오뚜기 흰밥",
      "mentions": 3,
      "ai": 2
@@ -7494,26 +7816,31 @@
    ],
    "more": [
     {
+     "slug": "자취요리신",
      "name": "자취요리신",
      "mentions": 9,
      "ai": 5
     },
     {
+     "slug": "하루한끼",
      "name": "하루한끼",
      "mentions": 10,
      "ai": 5
     },
     {
+     "slug": "1분요리-뚝딱이형",
      "name": "1분요리 뚝딱이형",
      "mentions": 9,
      "ai": 4
     },
     {
+     "slug": "백종원의-요리비책",
      "name": "백종원의 요리비책",
      "mentions": 8,
      "ai": 4
     },
     {
+     "slug": "찬밥식당",
      "name": "찬밥식당",
      "mentions": 8,
      "ai": 4
@@ -7599,26 +7926,31 @@
    ],
    "more": [
     {
+     "slug": "컬리-kurly",
      "name": "컬리 (Kurly)",
      "mentions": 11,
      "ai": 5
     },
     {
+     "slug": "오아시스",
      "name": "오아시스",
      "mentions": 14,
      "ai": 6
     },
     {
+     "slug": "ssg",
      "name": "SSG",
      "mentions": 10,
      "ai": 6
     },
     {
+     "slug": "쿠팡-로켓프레시",
      "name": "쿠팡 로켓프레시",
      "mentions": 6,
      "ai": 6
     },
     {
+     "slug": "쿠팡",
      "name": "쿠팡",
      "mentions": 6,
      "ai": 6
@@ -26393,6 +26725,33 @@
    "about": "추가 비용을",
    "answers": 24,
    "said": 21
+  }
+ ],
+ "space": [
+  {
+   "q": "bed",
+   "answers": 24,
+   "said": 1
+  },
+  {
+   "q": "sofa",
+   "answers": 24,
+   "said": 0
+  },
+  {
+   "q": "tv",
+   "answers": 24,
+   "said": 0
+  },
+  {
+   "q": "fridge",
+   "answers": 24,
+   "said": 12
+  },
+  {
+   "q": "hanger",
+   "answers": 24,
+   "said": 11
   }
  ]
 }

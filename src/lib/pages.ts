@@ -64,7 +64,7 @@ export function storyOf(slug: string) {
   const main = by((r) => r.count), top = by((r) => r.small / r.count), tight = top?.small ? top : null;
   const last = enough.findLastIndex((r) => r.small / r.count >= 0.1), easy = tight && last >= 0 ? enough[last + 1] ?? null : null;
   const g = week.regions[slug], rank = g.sido === '서울' ? week.items.town.top.find((t) => t.name === g.name || t.name === g.gu) : undefined; // 질문이 서울 이야기다
-  return { rows, main, tight, easy, contracts: rows.reduce((s, r) => s + r.count, 0), town: rank ? { rank: rank.rank, name: rank.name, url: week.items.town.url, text: week.items.town.text } : null };
+  return { rows, main, tight, easy, contracts: rows.reduce((s, r) => s + r.count, 0), town: rank ? { rank: rank.rank, slug: rank.slug, name: rank.name, url: week.items.town.url, text: week.items.town.text } : null };
 }
 
 const NARROW_FEW = 30;

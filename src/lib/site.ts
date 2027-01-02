@@ -1,7 +1,7 @@
 // 주소와 페이지마다 다른 제목, 설명, 공유 그림
 import type { Metadata } from 'next';
 
-export const NAME = '내 보증금으로 누워 보기';
+export const NAME = '누워보기';
 /** 배포 주소. 빌드할 때 SITE_URL로 넣는다. */
 export const SITE = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3210')).replace(/\/+$/, '');
 

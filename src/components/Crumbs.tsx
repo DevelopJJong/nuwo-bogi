@@ -4,7 +4,7 @@ import { Ld } from './Ld.tsx';
 
 /** 지금 보는 곳. 검색 결과에도 같은 길이 보이게 한다. */
 export function Crumbs({ to }: { to: { name: string; path: string }[] }) {
-  const all = [{ name: '누워 보기', path: '/' }, ...to];
+  const all = [{ name: '누워보기', path: '/' }, ...to];
   const data = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: i ? c.name : NAME, item: new URL(c.path, SITE).href })) };
   return (
     <nav aria-label="지금 보는 곳" className="crumbs">

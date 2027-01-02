@@ -476,7 +476,10 @@ body:has(.menu) .foot { padding-bottom: calc(var(--sp-8) + 3.5rem + env(safe-are
 .picks h3 { display: flex; gap: var(--sp-2); align-items: baseline; }
 .picks li { display: flex; justify-content: space-between; gap: var(--sp-3); }
 .picks li .sub { flex: none; }
-.picks a { font-size: var(--fs-small); color: var(--text-muted); justify-self: start; padding-block: var(--sp-1); }
+.picks li a { min-width: 0; overflow-wrap: anywhere; }
+.picks li a::after { inset: -2px 0; }
+@media (pointer: coarse) { .picks li { align-items: center; } .picks li a { display: flex; align-items: center; min-height: var(--touch); } }
+.picks > div > a { font-size: var(--fs-small); color: var(--text-muted); justify-self: start; padding-block: var(--sp-1); }
 .ready-lead { margin-block: var(--sp-2) var(--sp-5); }
 .living h3 a { display: inline-flex; align-items: center; min-height: 1.75rem; position: relative; }
 .living h3 a::after { content: ""; position: absolute; inset: -8px 0; }
@@ -545,8 +548,8 @@ table.said th { width: 9rem; padding-right: var(--sp-2); }
 .undo > .dt-btn--ghost { margin: -4px 0 -4px -0.875rem; }
 
 /* 맨 위에 크게 보이는 방의 3D 모습 */
-.hero { position: relative; height: clamp(16rem, 33dvh, 19rem); margin-inline: calc(var(--page-x) * -1); overflow: hidden; background: var(--hero); color: var(--text-strong); }
-.hero img { position: absolute; left: 62%; bottom: var(--sp-2); width: auto; height: calc(100% - 6.75rem); transform: translateX(-50%); }
+.hero { position: relative; height: clamp(17.25rem, 35dvh, 20.25rem); margin-inline: calc(var(--page-x) * -1); overflow: hidden; background: var(--hero); color: var(--text-strong); }
+.hero img { position: absolute; left: 62%; bottom: var(--sp-2); width: auto; height: calc(100% - 8rem); transform: translateX(-50%); }
 .hero-say { position: absolute; z-index: 1; inset: var(--sp-3) var(--page-x) auto; }
 .hero h1 { color: var(--text-strong); }
 .hero-say p { font-size: var(--fs-small); font-weight: var(--fw-medium); }

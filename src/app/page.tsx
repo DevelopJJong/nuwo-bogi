@@ -16,5 +16,5 @@ const fresh = !moves ? null : firsts.length === 1 ? `${firsts[0].label} 1위 바
 
 export default function Home() {
   const first = region(HOME);
-  return <main className="page"><Ld data={siteLd('첫 자취방을 구하는 사람이 살림을 결제하기 전에, AI가 추천한 살림이 내 보증금으로 구할 방에 다 들어가는지 놓아 보는 서비스')} /><Planner data={planner} first={first} start={startOf(planner, first, FIRST)} severe={narrow.list[0]} cite={<RankCite />} fresh={fresh} photo={room.src}><Weekly /><Narrow /><Fact /></Planner></main>;
+  return <main className="page"><Ld data={siteLd('AI가 추천한 살림을 방에 실제 크기로 놓아 보고 누워 보는 서비스. 첫 자취방을 구하는 사람이 살림을 결제하기 전에, 내 보증금으로 구할 방에 다 들어가는지 봐요')} /><Planner data={planner} first={first} start={startOf(planner, first, FIRST)} severe={narrow.list[0]} cite={<RankCite />} fresh={fresh} photo={room.src}><Weekly /><Narrow /><Fact /></Planner></main>;
 }

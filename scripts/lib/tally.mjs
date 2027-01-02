@@ -1,7 +1,7 @@
 // 답변 글과 인용 주소는 빼고, 순위 계산에 필요한 것만 남긴 주별 기록. data/tally/{주 시작일}.json
 // AI마다 몇 번째로 무엇을 말했는지와, 확인할 것 목록(topics.mjs)에 있는 이야기를 했는지만 적는다.
 import { readFile, writeFile, readdir } from 'node:fs/promises';
-import { TOPICS } from './topics.mjs';
+import { SPACE, TOPICS } from './topics.mjs';
 import { ITEM_QUESTIONS } from './questions.mjs';
 
 export const TALLY = 'data/tally';
@@ -10,7 +10,7 @@ const json = (p) => readFile(p, 'utf8').then(JSON.parse, (e) => { if (e.code ===
 /** 질문 하나의 결과를 줄인다. 같은 AI가 두 번 나오면 순위 계산과 같이 처음 것만 쓴다. */
 export function pack(q, slug) {
   if (q.notMeasured) return { notMeasured: true };
-  const topics = TOPICS.filter((t) => ITEM_QUESTIONS[t.q] === slug), seen = new Set();
+  const topics = [...TOPICS, ...SPACE].filter((t) => ITEM_QUESTIONS[t.q] === slug), seen = new Set();
   return {
     text: q.question.text,
     answers: q.responses.filter((r) => !seen.has(r.model_id) && seen.add(r.model_id)).map((r) => ({

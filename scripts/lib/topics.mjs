@@ -17,6 +17,13 @@ export const TOPICS = [
   { id: 'moving-extra', q: 'moving', needs: [], title: '이사 견적에 추가 비용이 들어 있는지 묻기', about: '추가 비용을', words: /추가 ?(비용|요금|금)|사다리차/ },
 ];
 
+// 방 크기나 놓을 자리를 재거나 확인하라고 한 답변. 놓을 자리를 가리키는 말 뒤, 같은 문장 안에 재거나 확인하라는 말이 와야 센다.
+// 2026년 53주차의 답변 120개를 하나씩 읽고 가려 둔 것과 견줘, 센 답변이 모두 같게 맞췄다. 확인할 것 목록이 아니라 표로 보여 주므로 0개도 남긴다.
+const SPOT = /방 ?크기|천장 높이|벽면 폭|공간 ?치수|여유를 미리|(?:설치|배치|놓)(?:할|될|을)? ?(?:벽면|공간|자리|곳|장소)(?! ?(?:및|과|와) 소음)|[둘갈] 자[리라의]|[열릴는닫]{1,2} (?:때 필요한 )?(?:여유 )?공간/;
+const MEASURE = /재[ 고보두세는면]|잰다|실측|측정|확인|고려/;
+const space = new RegExp(`(?:${SPOT.source})(?:(?![다요]\\. )[^\\n]){0,70}?(?:${MEASURE.source})`);
+export const SPACE = ['bed', 'sofa', 'tv', 'fridge', 'hanger'].map((q) => ({ id: `${q}-space`, q, words: space }));
+
 /** weeks: 최근 4주 질문 결과, models: 순위 계산에 쓰는 AI. 순위와 똑같이 AI마다 주에 한 번만 센다. */
 export function countTopic(topic, weeks, models) {
   const known = new Set(models.map((m) => m.model_id));

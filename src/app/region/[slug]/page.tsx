@@ -9,6 +9,7 @@ import { SetList } from '@/components/SetList.tsx';
 import { Still } from '@/components/Still.tsx';
 import { pageSlugs, region, rent, rules, week } from '@/lib/data.ts';
 import { DEPOSIT, FEW, fits, floorOf, label, nextOf, planHref, share, still, storyOf, total } from '@/lib/pages.ts';
+import { nameUrl } from '@/lib/genrank.ts';
 import { datasetLd } from '@/lib/ld.ts';
 import { meta } from '@/lib/site.ts';
 import { areaText, bothArea, josa, list, manwon, mean } from '@/lib/words.ts';
@@ -76,7 +77,7 @@ export default async function RegionPage({ params }: Props) {
           </section>
         </div>
         <div className="side">
-          {town && <section className="block" aria-labelledby="town"><h2 id="town">AI도 자취하기 좋은 동네로 꼽았어요</h2><p>“{town.text}”라고 물은 답변에서 {josa(town.name, '이/가')} {town.rank}위였어요. <a href={town.url}>GenRank <Week t={week.text} /></a></p></section>}
+          {town && <section className="block" aria-labelledby="town"><h2 id="town">AI도 자취하기 좋은 동네로 꼽았어요</h2><p>“{town.text}”라고 물은 답변에서 <a href={nameUrl(town.slug)}>{town.name}</a>{josa(town.name, '이/가').slice(town.name.length)} {town.rank}위였어요. <a href={town.url}>GenRank <Week t={week.text} /></a></p></section>}
           <SetList title={`놓아 본 살림 ${total}개`} />
           <section className="block" aria-labelledby="next">
             <h2 id="next">다른 지역도 보기</h2>

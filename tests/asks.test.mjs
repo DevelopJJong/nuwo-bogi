@@ -14,6 +14,7 @@ test('질문 페이지의 순위는 앞에서 보여 준 순위와 같고, 답�
   for (const a of asks) {
     assert.deepEqual(a.more.slice(0, 3).map((t) => t.name), a.top.map((t) => t.name), a.slug);
     assert.ok(a.more.every((t) => t.mentions > 1 && t.mentions <= a.answers && t.ai >= 1 && t.ai <= 6 && t.ai <= t.mentions), a.slug);
+    assert.ok(a.more.every((t) => t.slug && !/[\s/?#]/.test(t.slug)), a.slug); // GenRank의 이름 페이지 주소에 쓴다
     assert.ok(a.by.length && a.by.every((b) => b.said.length && b.said.length <= 3), a.slug);
   }
 });

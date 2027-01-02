@@ -9,7 +9,7 @@ import { leastFloor, swapFloors } from './lib/least.mjs';
 import { stepPairs } from './lib/steps.mjs';
 import { candidates, firstSet, toItem } from '../src/lib/furnish.ts';
 import { LIVING_SLUGS } from '../src/lib/living.ts';
-import { TOPICS, countTopic } from './lib/topics.mjs';
+import { SPACE, TOPICS, countTopic } from './lib/topics.mjs';
 import { readWeek, TALLY, unpack, weeksIn } from './lib/tally.mjs';
 import { readContracts } from './lib/contracts.mjs';
 
@@ -49,7 +49,7 @@ for (const slug of LIVING_SLUGS) {
   const sets = await load(slug, week), r = rankWindow(sets, models.national), top = often(r).slice(0, 3);
   const last = rankWindow(await load(slug, windowFrom(week)[1]), models.national);
   if (r.latest && top.length) living[slug] = { text: r.latest.question.text, url: page(slug), weeks: r.weeks, answers: r.answers, top: top.map((e) => ({ name: e.name, mentions: e.mentions })),
-    more: often(r).slice(0, 5).map((e) => ({ name: e.name, mentions: e.mentions, ai: e.ai })), before: often(last).slice(0, 5).map((e) => e.name),
+    more: often(r).slice(0, 5).map((e) => ({ slug: e.slug, name: e.name, mentions: e.mentions, ai: e.ai })), before: often(last).slice(0, 5).map((e) => e.name),
     seen: weekText(windowFrom(week)[sets.indexOf(r.latest)]),
     by: models.national.flatMap((m) => {
       const a = r.latest.responses.find((x) => x.model_id === m.model_id && x.status === 'ok'), said = a?.entities.filter((e) => e.rank).sort((x, y) => x.rank - y.rank).map((e) => e.name);
@@ -108,6 +108,10 @@ for (const t of TOPICS) {
   if (c.said) checks.push({ id: t.id, q: t.q, needs: t.needs, title: t.title, about: t.about, ...c });
 }
 
+// 방 크기나 놓을 자리를 확인하라고 한 답변. 하나도 없는 것도 사실이라 그대로 남긴다.
+const space = [];
+for (const t of SPACE) { const c = countTopic(t, await load(ITEM_QUESTIONS[t.q], week), models.national); if (c.answers) space.push({ q: t.q, ...c }); }
+
 const budget = { deposit: 1000, monthly: 60 };
 const mine = pick(budget.deposit, budget.monthly);
 const byRegion = REGIONS.filter((g) => g.sido === '서울').map((g) => {
@@ -136,7 +140,7 @@ const out = {
     // 화장실, 부엌, 현관 몫을 1㎡씩 다르게 봤을 때
     range: [-1, 0, 1].map((x) => ({ bathKitchenEntry: round(A.bathKitchenEntry_m2 + x), tooSmall: small(mine, need + x), dropped: small(mine, drop.need + x) })),
   },
-  checks,
+  checks, space,
 };
 await mkdir('data/weeks', { recursive: true });
 await writeFile(`data/weeks/${out.label}.json`, JSON.stringify(out, null, 1));

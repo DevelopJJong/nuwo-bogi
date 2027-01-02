@@ -13,6 +13,7 @@
     "facts": "node --no-warnings scripts/build-facts.mjs",
     "check:keys": "node scripts/check-keys.mjs",
     "check:pages": "node scripts/check-pages.mjs",
+    "measure": "node scripts/measure.mjs",
     "test": "node --no-warnings --test tests/*.test.mjs",
     "dev": "next dev -p 3210",
     "build": "next build",

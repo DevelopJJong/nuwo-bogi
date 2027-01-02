@@ -1,14 +1,20 @@
-![내 보증금으로 누워 보기. AI가 추천한 살림, 내가 구할 방에 다 들어갈까요?](.github/readme/cover.png)
+![누워보기. AI가 추천한 살림을 방에 놓아 보고, 그 방에 들어가 누워 봐요](.github/readme/cover.png)
 
-# 내 보증금으로 누워 보기
+# 누워보기
 
-**AI가 추천한 살림 한 벌이 내 보증금으로 구할 방에 다 들어가는지, 사기 전에 놓아 보는 서비스예요.**
+**AI가 추천한 살림을 방에 실제 크기로 놓아 보고, 그 방에 들어가 누워 보는 서비스예요.**
 
-첫 자취방을 구하는 사람은 AI에게 침대, 냉장고, 소파를 추천받아 장바구니에 담아요. 하나씩 보면 다 좋은데, 한 방에 같이 놓으면 어떨까요? 결제하기 전에 실제 크기로 놓고, 3D 방에 들어가 누워 봐요.
+침대에 누운 채로 단추를 켜고 휴대폰을 움직이면, 시선이 따라 움직여 천장과 옆이 보여요. 누워 보는 방은 내 보증금과 월세로 실제 계약된 방들의 가운데 크기예요. 첫 자취방을 구하는 사람이 AI에게 추천받은 침대, 냉장고, 소파를 결제하기 전에, 한 방에 같이 놓아도 되는지 봐요.
 
 ### [바로 써 보기: nuwo-bogi.vercel.app](https://nuwo-bogi.vercel.app)
 
 ### [시연 영상 보기: YouTube, 1분 40초](https://youtu.be/7JmaAfyqv2c)
+
+### 다시 여는 때
+
+- **방을 보러 갈 때:** 정해 둔 날이 며칠 남았는지와 담아 둔 방이 첫 화면에 보여요. 그날 잴 것을 달력에 넣고, 잰 크기로 다시 놓아 봐요. [`src/components/Again.tsx` 15~16줄](src/components/Again.tsx#L15-L16), [`src/lib/visit.ts` 36줄](src/lib/visit.ts#L36)
+- **새 주 순위가 나왔을 때:** 지난번에 놓은 살림 가운데 순위가 바뀐 것이 몇 개인지 알려 줘요. [`src/components/Again.tsx` 14줄](src/components/Again.tsx#L14), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10)
+- **이사 준비를 이어갈 때:** 자취 준비 68가지 가운데 몇 가지를 챙겼는지 보이고, 안 챙긴 것만 골라 볼 수 있어요. [`src/components/Again.tsx` 18줄](src/components/Again.tsx#L18), [`src/lib/took.ts` 4줄](src/lib/took.ts#L4)
 
 <br>
 
@@ -23,7 +29,7 @@ GenRank는 매주 여러 AI에게 같은 질문을 하고 답변을 모아요. �
 | 이사, 매물 앱, 수납 같은 자취 질문 68개 | 자취 준비 페이지, 질문마다 따로 열리는 페이지, 놓은 방에 맞춘 추천 |
 | 지역별 중개업소, 청소, 카페 추천 | 지역 페이지 |
 
-순서는 받아온 답변에 [GenRank가 공개한 식](https://www.genrank.com/methodology?hl=ko)을 그대로 써서 매겼어요. 순위 옆에는 몇 번째 주 자료인지 적고, 누르면 GenRank의 그 질문으로 가요. 받은 값과 계산한 방법은 [아래](#받아온-자료와-쓴-방법)에 모두 적었어요. 출처: [GenRank.com](https://www.genrank.com/ko-kr) 2026년 53주차
+순서는 받아온 답변에 [GenRank가 공개한 식](https://www.genrank.com/methodology?hl=ko)을 그대로 써서 매겼어요. 순위 옆에는 몇 번째 주 자료인지 적고, 누르면 GenRank의 그 질문으로 가요. 질문, 살림, 제품, 지역 페이지에서는 이름을 눌러 GenRank의 그 이름 페이지로도 가요. 받은 값과 계산한 방법은 [아래](#받아온-자료와-쓴-방법)에 모두 적었어요. 출처: [GenRank.com](https://www.genrank.com/ko-kr) 2026년 53주차
 
 ### 쓴 GenRank API 경로
 
@@ -37,6 +43,33 @@ GenRank는 매주 여러 AI에게 같은 질문을 하고 답변을 모아요. �
 | `https://www.genrank.com/api/v2/questions/results?slugs=…` | [`scripts/collect-genrank.mjs` 61줄](scripts/collect-genrank.mjs#L61) | 방에 놓는 살림의 순위, 확인할 것, 자취 준비 질문 68개, 지역 추천 |
 | `https://www.genrank.com/api/v2/questions/{질문}/results?week=…` | [`scripts/collect-genrank.mjs` 73줄](scripts/collect-genrank.mjs#L73) | 같은 곳. 지난 주 답변을 채워 최근 4주로 순위를 계산 |
 
+### 화면마다 GenRank로 가는 링크
+
+2027년 1월 2일에 빌드한 첫 HTML에서 `https://www.genrank.com`으로 가는 `<a>`를 모두 셌어요. 자바스크립트가 돌기 전에 이미 들어 있는 링크예요. 순위가 바뀌면 수도 달라질 수 있어요.
+
+| 화면 | 보이는 자료 | 링크가 가는 GenRank 페이지 | 링크를 만드는 코드 | 링크 수 |
+|---|---|---|---|---:|
+| 첫 화면 [`/`](https://nuwo-bogi.vercel.app/) | 놓은 살림의 순위, 좁은 방의 수, 이번 주에 바뀐 순위, 동네에서 AI가 꼽은 곳 | 질문 58, 이름 15, 지역 카테고리 5, GenRank 첫 화면 2 | [`src/components/RankCite.tsx` 9줄](src/components/RankCite.tsx#L9), [`src/components/ItemList.tsx` 35줄](src/components/ItemList.tsx#L35), [`src/components/RegionPicks.tsx` 16줄](src/components/RegionPicks.tsx#L16) | 80 |
+| 살림 [`/item/bed`](https://nuwo-bogi.vercel.app/item/bed) | 침대 1~5위, 크기, 답변 수 | 질문 19, 이름 5, GenRank 첫 화면 1 | [`src/app/item/[key]/page.tsx` 41줄](src/app/item/%5Bkey%5D/page.tsx#L41), [`src/app/item/[key]/page.tsx` 60줄](src/app/item/%5Bkey%5D/page.tsx#L60) | 25 |
+| 제품 [`/item/bed/쏠앤까사…`](https://nuwo-bogi.vercel.app/item/bed/%EC%8F%A0%EC%95%A4%EA%B9%8C%EC%82%AC-%EB%A3%A8%EB%82%98-%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4-%EC%9B%90%EB%AA%A9-%ED%8F%89%EC%83%81%ED%98%95) | 그 제품의 순위, 답변 수, 다른 순위와 견준 크기 | 질문 18, 이름 1, GenRank 첫 화면 1 | [`src/app/item/[key]/[product]/page.tsx` 72~73줄](src/app/item/%5Bkey%5D/%5Bproduct%5D/page.tsx#L72-L73) | 20 |
+| 자취 준비 [`/ready`](https://nuwo-bogi.vercel.app/ready) | 자취 질문 68개와 질문마다 앞쪽 이름 | 질문 68, GenRank 첫 화면 1 | [`src/app/ready/page.tsx` 37줄](src/app/ready/page.tsx#L37) | 69 |
+| 질문 [`/ready/전월세-매물-앱`](https://nuwo-bogi.vercel.app/ready/%EC%A0%84%EC%9B%94%EC%84%B8-%EB%A7%A4%EB%AC%BC-%EC%95%B1) | 1~5위, AI마다 먼저 말한 이름, 지난주와 견준 순위 | 질문 15, 이름 5, GenRank 첫 화면 1 | [`src/app/ready/[ask]/page.tsx` 35줄](src/app/ready/%5Bask%5D/page.tsx#L35), [`src/app/ready/[ask]/page.tsx` 38줄](src/app/ready/%5Bask%5D/page.tsx#L38) | 21 |
+| 지역 [`/region/seoul-gwanak`](https://nuwo-bogi.vercel.app/region/seoul-gwanak) | 월세마다 좁은 방의 수, 동네에서 AI가 꼽은 곳 | 질문 12, 이름 16, 지역 카테고리 5, GenRank 첫 화면 1 | [`src/components/RegionPicks.tsx` 16줄](src/components/RegionPicks.tsx#L16), [`src/components/Said.tsx` 7줄](src/components/Said.tsx#L7), [`src/app/region/[slug]/page.tsx` 80줄](src/app/region/%5Bslug%5D/page.tsx#L80) | 34 |
+
+빌드한 뒤 이렇게 셀 수 있어요: `grep -oE '<a [^>]*href="https://www\.genrank\.com[^"]*"' out/index.html | wc -l`
+
+숫자 옆의 질문 링크는 [`src/components/RankCite.tsx` 7~9줄](src/components/RankCite.tsx#L7-L9)에서, 이름 링크는 [`src/lib/genrank.ts` 2줄](src/lib/genrank.ts#L2)에서 만들어요.
+
+```tsx
+const asked = [...new Map(items.filter((i) => week.fit.set.some((s) => s.item === i.key)).map((i) => [i.question.url, i])).values()]
+  .map((i) => ({ url: i.question.url, name: items.filter((x) => x.question.url === i.question.url).length > 1 ? '가구' : label(i.key) }));
+export const RankCite = () => <span className="cite">GenRank <Week t={week.text} /> 순위 {asked.map((a, n) => <span key={a.url}>{n > 0 && ', '}<a href={a.url}>{a.name}</a></span>)}</span>;
+```
+
+```ts
+export const nameUrl = (slug: string) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`;
+```
+
 ### 내 컴퓨터에서 실행하기
 
 ```bash
@@ -48,25 +81,105 @@ Node.js 22 이상에서 http://localhost:3210 을 열어요. 모아 둔 자료�
 
 ### 비었을 때, 느릴 때, 실패했을 때
 
-- **느릴 때(1초 뒤):** "사당 자료를 가져오고 있어요. 아래는 아직 신림 방이에요." [`src/components/LoadNotice.tsx` 12줄](src/components/LoadNotice.tsx#L12)
-- **실패했을 때(15초 뒤 멈추거나 연결이 끊기면):** "사당 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 신림 방이에요."와 "다시 가져오기" 단추. [`src/components/LoadNotice.tsx` 13줄](src/components/LoadNotice.tsx#L13), 시간을 재는 곳은 [`src/components/Planner.tsx` 145줄](src/components/Planner.tsx#L145)
-- **비었을 때:** "사당에는 이 조건으로 맺은 원룸 계약이 없어요"와 가까운 월세로 보는 단추. [`src/components/Planner.tsx` 342~344줄](src/components/Planner.tsx#L342-L344)
-- **3D:** "방을 세우고 있어요."와, 못 열면 "3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."와 "다시 열기" 단추. [`src/components/Room3D.tsx` 129~130줄](src/components/Room3D.tsx#L129-L130)
-- **화면이 멈췄을 때:** "화면을 보여 주지 못했어요"와 "다시 해 보기" 단추. [`src/app/error.tsx` 10~12줄](src/app/error.tsx#L10-L12). 모든 글은 [계산 방법 페이지](https://nuwo-bogi.vercel.app/how#wait)에도 있어요
+| 상황 | 화면에 나오는 글 | 파일과 줄 |
+|---|---|---|
+| 지역 자료가 1초 넘게 걸릴 때 | "사당 자료를 가져오고 있어요. 아래는 아직 신림 방이에요." | [`src/components/LoadNotice.tsx` 6줄](src/components/LoadNotice.tsx#L6), [`src/components/LoadNotice.tsx` 12줄](src/components/LoadNotice.tsx#L12) |
+| 15초가 지나거나 연결이 끊겼을 때 | "사당 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 신림 방이에요."와 "다시 가져오기" 단추 | [`src/components/LoadNotice.tsx` 7줄](src/components/LoadNotice.tsx#L7), [`src/components/LoadNotice.tsx` 13줄](src/components/LoadNotice.tsx#L13) |
+| 고른 조건으로 맺은 계약이 없을 때 | "신림에는 이 조건으로 맺은 원룸 계약이 없어요"와 "월세 70만 원으로 보기", "직접 잰 크기로 놓기" 단추 | [`src/components/Planner.tsx` 342~345줄](src/components/Planner.tsx#L342-L345) |
+| 살림 자리를 찾는 데 1초 넘게 걸릴 때 | "놓을 자리를 찾고 있어요" | [`src/components/Planner.tsx` 132줄](src/components/Planner.tsx#L132), [`src/components/Planner.tsx` 387줄](src/components/Planner.tsx#L387) |
+| 3D 방을 여는 동안과 못 열었을 때 | "방을 세우고 있어요.", "3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."와 "다시 열기" 단추 | [`src/components/Room3D.tsx` 129~130줄](src/components/Room3D.tsx#L129-L130) |
+| 화면을 그리다 멈췄을 때 | "화면을 보여 주지 못했어요"와 "다시 해 보기" 단추 | [`src/app/error.tsx` 10~12줄](src/app/error.tsx#L10-L12) |
+
+2027년 1월 2일에 빌드한 화면에서 앞의 세 가지를 일부러 일으켜 봤어요. 사당 자료의 응답을 막으니 1.0초에 첫째 글이, 15.0초에 둘째 글과 단추가 떴고, 막은 것을 풀고 단추를 누르니 사당 방이 열렸어요. 신림에서 보증금 300만 원, 월세 90만 원을 고르니 셋째 글이 떴어요. 기다리는 동안 보던 방은 그대로 쓸 수 있고, 모든 글은 [계산 방법 페이지](https://nuwo-bogi.vercel.app/how#wait)에도 있어요.
+
+글을 만들고 보여 주는 곳이에요. [`src/components/LoadNotice.tsx` 6~7줄](src/components/LoadNotice.tsx#L6-L7), [`src/components/LoadNotice.tsx` 12~13줄](src/components/LoadNotice.tsx#L12-L13)
+
+```tsx
+export const slowText = (to: string, now: string) => `${to} 자료를 가져오고 있어요. 아래는 아직 ${now} 방이에요.`;
+export const failedText = (to: string, now: string) => `${to} 자료를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 아래는 아직 ${now} 방이에요.`;
+
+      {load?.state === 'slow' && <p className="notice">{slowText(to, now)}</p>}
+      {load?.state === 'failed' && <div className="notice"><p>{failedText(to, now)}</p><button type="button" className="dt-btn dt-btn--weak" onClick={load.again}>다시 가져오기</button></div>}
+```
+
+1초와 15초를 재는 곳이에요. [`src/components/Planner.tsx` 145줄](src/components/Planner.tsx#L145)
+
+```tsx
+    const late = setTimeout(() => setLoad({ slug: to, state: 'slow', again }), 1000), stop = setTimeout(() => c.abort('late'), 15000);
+```
 
 ### 휴대폰 화면
 
-- **폭 390px:** 한 줄로 쌓고, 조건은 접어 두고, 메뉴 다섯 개를 화면 아래에 붙여요. [`src/styles/app.css` 593줄](src/styles/app.css#L593)
-- **폭 820px:** 본문 폭을 640px로 묶어 가운데에 두고, 조건을 펼쳐요. 메뉴는 아래에 있어요. [`src/styles/app.css` 508줄](src/styles/app.css#L508)
-- **폭 1180px:** 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 514줄](src/styles/app.css#L514)
-- **누르는 자리:** 44px 이상이고, 손가락으로 쓰는 기기에서는 기본 높이를 48px로 키워요. [`src/styles/tokens.css` 86줄](src/styles/tokens.css#L86), [`src/styles/tokens.css` 241줄](src/styles/tokens.css#L241)
-- **글꼴과 색:** Pretendard와 색 값을 `tokens.css`에 모았고, 다크 모드는 기기 설정을 따르거나 직접 골라요. [`src/styles/tokens.css` 65줄](src/styles/tokens.css#L65), [`src/styles/tokens.css` 123줄](src/styles/tokens.css#L123). 잰 값은 [화면을 재 본 값](#screen-check)에 있어요
+무엇을 왜 이 순서로 놓았는지, 색과 글자 크기와 여백을 어떻게 정했는지는 [DESIGN.md](DESIGN.md)에 적었어요. 표의 숫자는 [`scripts/measure.mjs`](scripts/measure.mjs)가 빌드한 화면을 열어 재요. `npm run measure`로 다시 잴 수 있어요.
+
+폭 390px, 높이 844px에서 첫 화면을 열고 스크롤하지 않은 채 잰 자리예요.
+
+| 차례 | 보이는 것 | 위쪽 끝 | 아래쪽 끝 |
+| ---: | --- | ---: | ---: |
+| 1 | 로고, 평과 ㎡, 계산 방법, 밝기 | 0px | 56px |
+| 2 | 제목과 설명 두 줄 | 68px | 175px |
+| 3 | 살림을 놓은 방의 3D 그림 | 176px | 343px |
+| 4 | GenRank 출처와 "누워서 둘러보기" 단추 | 291px | 339px |
+| 5 | 좁은 방의 수를 말하는 문장 | 363px | 411px |
+| 6 | 그 숫자에 쓴 GenRank 질문 링크 | 419px | 435px |
+| 7 | 다시 올 때 볼 것 네 칸 | 452px | 550px |
+| 8 | 고른 지역, 보증금, 월세 | 550px | 603px |
+| 9 | 2D와 3D 고르기 | 623px | 671px |
+| 10 | 바닥 그림 | 731px | 1024px |
+| 11 | 화면 아래에 고정한 메뉴 | 787px | 844px |
+
+여백 단위, 좌우 여백, 글자 크기, 누르는 칸은 이 값을 써요. [`src/styles/tokens.css` 67~69줄](src/styles/tokens.css#L67-L69), [`src/styles/tokens.css` 86줄](src/styles/tokens.css#L86), [`src/styles/tokens.css` 88줄](src/styles/tokens.css#L88), [`src/styles/tokens.css` 96줄](src/styles/tokens.css#L96)
+
+```css
+  --fs-caption: 0.8125rem;  /* 13 */
+  --fs-small: 0.875rem;     /* 14 */
+  --fs-body: 1rem;          /* 16 */
+  --touch: 2.75rem;         /* 최소 터치 영역 44 */
+  --page-x: 1.25rem;        /* 화면 좌우 여백 20 (태블릿 세로 24, 가로 32) */
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem;
+```
+
+폭 390px에서는 한 줄로 쌓고 메뉴를 화면 아래에 붙여요. 폭 820px에서는 본문을 640px로 묶어 가운데에 두고, 폭 1180px에서는 왼쪽에 방, 오른쪽에 메뉴와 칸을 나란히 둬요. [`src/styles/app.css` 596줄](src/styles/app.css#L596), [`src/styles/app.css` 512줄](src/styles/app.css#L512), [`src/styles/app.css` 531줄](src/styles/app.css#L531)
+
+<a id="screen-check"></a>
+
+**화면을 재 본 값**
+
+2027년 1월 2일에 빌드한 화면을 Chrome으로 쟀어요. 휴대폰 크기로 흉내 낸 화면이고, 실제 휴대폰에서 잰 값은 아니에요. 앞의 네 줄은 `npm run measure`가 낸 값이고 페이지마다 나눈 표는 DESIGN.md에 있어요. 나머지는 따로 쟀어요.
+
+| 잰 것 | 값 |
+|---|---|
+| 폭 320, 390, 820, 1180, 1280px에서 가로 넘침. 일곱 쪽, 밝은 화면과 어두운 화면 | 0px |
+| 가장 낮은 글자 대비, 일곱 쪽 | 밝은 화면 4.71, 어두운 화면 5.66 |
+| 가장 작은 글자 | 12px |
+| 가장 낮은 누르는 칸 | 44px |
+| 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 1.8초 |
+| 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 |
+| PC 3D를 1920 x 1080으로 돌릴 때 한 장면(Intel UHD 620, 180장면의 가운데값) | 16.7ms, 초당 60번 |
+
+꾸밈 파일에 그라데이션, 이모지, 한쪽 색 띠, 유리 효과는 없어요. 3D 방의 그늘에 쓴 그라데이션 하나와, 세는 명령은 [DESIGN.md](DESIGN.md#쓰지-않은-것)에 적었어요.
 
 ### 매주 갱신
 
 - **새 주 확인:** GitHub Actions가 매일 아침 6시 17분쯤 GenRank에 새 주가 나왔는지 보도록 예약했어요. [`.github/workflows/weekly.yml` 7줄](.github/workflows/weekly.yml#L7)
 - **새 주가 나오면:** 답변을 받아 저장하고, 순위와 좁은 방의 수를 다시 계산해 올려요. 시험이 실패하면 지난주 결과가 남아요. [`.github/workflows/weekly.yml` 29~68줄](.github/workflows/weekly.yml#L29-L68)
-- **페이지마다 다른 제목과 설명:** 주소, 제목, 설명, 공유 그림을 [`src/lib/site.ts` 9~12줄](src/lib/site.ts#L9-L12)의 `meta`에서 만들어요. 쓰는 곳은 살림 [`src/app/item/[key]/page.tsx` 23줄](src/app/item/%5Bkey%5D/page.tsx#L23), 질문 [`src/app/ready/[ask]/page.tsx` 19줄](src/app/ready/%5Bask%5D/page.tsx#L19), 지역 [`src/app/region/[slug]/page.tsx` 23줄](src/app/region/%5Bslug%5D/page.tsx#L23)이에요
+
+### 페이지마다 다른 제목, 설명, 공유 그림
+
+2027년 1월 2일에 확인한 값이에요. 순위나 계약이 바뀌면 설명도 바뀌어요.
+
+| 주소 | title | description | og:image |
+|---|---|---|---|
+| `/` | 누워보기: AI 추천 살림으로 해 보는 원룸 가구 배치 | AI가 추천한 침대, 냉장고, 소파를 방에 실제 크기로 놓아 보고 누워 봐요. 방은 내 보증금과 월세로 구할 원룸 크기예요. 출처 GenRank.com, 국토교통부 실거래가. | `/og/home.png` |
+| `/how` | 원룸 크기와 살림 자리를 계산한 방법 | 실거래가 계약에서 방 크기를 구하고 AI 추천 살림 6개를 놓는 기준이에요. 쓴 자료, 문 앞과 통로 기준값, 제품 크기 출처를 적었어요. | `/og/how.png` |
+| `/ready` | 자취 준비, AI가 추천한 것 68가지 | 원룸 이사 업체, 전월세 앱, 행거, 이불까지 자취를 시작할 때 묻는 68가지에 AI가 먼저 꼽은 이름이에요. 2026년 53주차 GenRank 결과예요. | `/og/ready.png` |
+| `/ready/원룸-행거` | 원룸 행거 추천, AI가 먼저 꼽은 이름 | 원룸 행거, AI가 앞쪽에 꼽은 이름은 유니홈 28mm 튼튼한 이동식 행거, 유니홈 30mm 2단 보강형이에요. AI 5개가 먼저 말한 이름을 견줬어요. | `/og/ready-home-storage-best-shelving-hanger-2.png` |
+| `/item/bed` | AI가 추천한 원룸 침대 순위와 크기 | AI가 원룸 침대로 꼽은 1위는 쏠앤까사 루나 고무나무 원목 평상형이에요. 5위까지 침대 크기와 좁은 방의 수를 견줬어요. | `/og/item-bed.png` |
+| `/item/bed/쏠앤까사-루나-고무나무-원목-평상형` | 쏠앤까사 루나 고무나무 원목 평상형 크기 120 x 215cm | 쏠앤까사 루나 고무나무 원목 평상형 120 x 215cm. 다른 AI 추천 살림과 함께 놓으면 서울 월세 60만 원 방 3,108건 중 257건이 좁아요. | `/og/item-bed-ff67f0fc.png` |
+| `/region` | 지역별 원룸 크기, 같은 월세로 얼마나 넓을까요 | 월세 40만 원 원룸의 가운데 크기는 인천 8.3평, 서울 5.7평이에요. 시군구 157곳의 월세별 방 크기를 견줘 봐요. | `/og/region.png` |
+| `/region/seoul-gwanak` | 신림 원룸 크기와 AI 추천 살림 배치 | 신림 월세 60만 원 원룸은 가운데 크기가 전용 5.3평이에요. 월세 40만 원 방 51건 중 24건은 AI 추천 살림을 다 놓기에 좁아요. | `/og/region-seoul-gwanak.png` |
+
+페이지는 모두 257개이고, [sitemap.xml](https://nuwo-bogi.vercel.app/sitemap.xml)에 다 들어 있어요([`src/app/sitemap.ts` 7줄](src/app/sitemap.ts#L7)). 제목, 설명, 공유 그림은 [`src/lib/site.ts` 9~12줄](src/lib/site.ts#L9-L12)의 `meta`가 만들어요. 쓰는 곳은 첫 화면 [`src/app/layout.tsx` 19~20줄](src/app/layout.tsx#L19-L20), 살림 [`src/app/item/[key]/page.tsx` 24줄](src/app/item/%5Bkey%5D/page.tsx#L24), 질문 [`src/app/ready/[ask]/page.tsx` 20줄](src/app/ready/%5Bask%5D/page.tsx#L20), 지역 [`src/app/region/[slug]/page.tsx` 24줄](src/app/region/%5Bslug%5D/page.tsx#L24)이에요. 그림은 [`src/app/og/[file]/route.tsx` 21줄](src/app/og/%5Bfile%5D/route.tsx#L21)에서 그려요.
 
 <br>
 
@@ -84,7 +197,7 @@ AI가 1위로 꼽은 침대, 냉장고, TV, 소파를 놓으면 이 방에서는
 
 ![03 3D로 체험하기. 밖에서 본 방, 걸어 들어간 방, 침대에 누워 본 방](.github/readme/03-walk.png)
 
-밖에서 돌려 보고, 내 키의 눈높이로 걸어 다니고, 침대에 누워 천장과 옆을 둘러봐요. 휴대폰을 움직인 쪽이 보이게 할 수도 있어요.
+밖에서 돌려 보고, 내 키의 눈높이로 걸어 다니고, 침대에 누워 천장과 옆을 둘러봐요. 휴대폰에서는 "휴대폰을 움직여 둘러보기"를 켜면, 휴대폰을 움직인 만큼 누운 시선이 따라 돌아요. 아이폰은 먼저 허락을 물어요.
 
 <br>
 
@@ -108,30 +221,30 @@ AI가 1위로 꼽은 침대, 냉장고, TV, 소파를 놓으면 이 방에서는
 
 ## 다른 참가작과 다른 점
 
+자취방을 다루는 참가작 가운데에는 내 방을 찍어 같은 돈의 동네 방과 크기를 겹쳐 보는 작품도 있어요. 그 작품이 방과 방을 견준다면, 여기서는 AI가 추천한 살림이 그 방에 다 들어가는지 놓아 보고, 남는 살림이 있으면 바꿀 제품을 찾아요.
+
 AI 추천 순위를 보여 주는 데서 멈추지 않아요. 1위로 꼽힌 침대, 냉장고, TV, 소파를 제조사나 판매처가 적은 크기 그대로 한 방에 같이 놓아 봐요.
 
 방은 지어낸 크기가 아니에요. 고른 동네에서 그 보증금과 월세로 실제 계약된 방의 가운데 크기예요. 그래서 같은 살림이라도 신림 40만 원과 사당 60만 원의 결과가 달라요.
 
 다 안 들어가면 5위 안에서 무엇을 바꾸면 되는지 알려 주고, 3D 방에 들어가 걸어 보고 누워 볼 수 있어요.
 
-자취방을 다루는 참가작 가운데에는 내 방을 찍어 같은 돈의 동네 방과 크기를 겹쳐 보는 작품도 있어요. 그 작품이 방과 방을 견준다면, 여기서는 AI가 추천한 살림이 그 방에 다 들어가는지 놓아 보고, 남는 살림이 있으면 바꿀 제품을 찾아요.
-
 ## 심사 조건과 코드 위치
 
 | 심사 항목 | 조건 | 화면에서 보이는 것 | 코드 |
 |---|---|---|---|
-| 독창성 | 다른 참가작과 다른 점 | 추천 살림을 실제 계약된 방 크기에 맞춰 같이 놓고, 그 방에 들어가 누워 봐요. 위의 [다른 참가작과 다른 점](#다른-참가작과-다른-점)에 적었어요 | [`src/components/Room3D.tsx` 14~15줄](src/components/Room3D.tsx#L14-L15) |
-| 데이터의 새 쓰임 | 다른 데이터와 엮기 | 실거래가 계약의 방에 AI 추천 살림을 놓아 보고 좁은 방을 세요 | [`scripts/build-facts.mjs` 115줄](scripts/build-facts.mjs#L115), [`src/components/Fact.tsx` 8줄](src/components/Fact.tsx#L8) |
+| 독창성 | 다른 참가작과 다른 점 | 추천 살림을 실제 계약된 방 크기에 맞춰 같이 놓고, 그 방에 들어가 누워 봐요. 누운 채로 휴대폰을 움직이면 시선이 따라 움직여요. 위의 [다른 참가작과 다른 점](#다른-참가작과-다른-점)에 적었어요 | [`src/components/Room3D.tsx` 14~15줄](src/components/Room3D.tsx#L14-L15), 휴대폰 움직임 [`src/components/Room3D.tsx` 99~109줄](src/components/Room3D.tsx#L99-L109), [`src/lib/tilt.ts` 25~35줄](src/lib/tilt.ts#L25-L35) |
+| 데이터의 새 쓰임 | 다른 데이터와 엮기 | 실거래가 계약의 방에 AI 추천 살림을 놓아 보고 좁은 방을 세요 | [`scripts/build-facts.mjs` 117줄](scripts/build-facts.mjs#L117), [`src/components/Fact.tsx` 8줄](src/components/Fact.tsx#L8) |
 | 데이터의 새 쓰임 | 핵심 결과를 API 응답으로 | 처음 놓는 살림과 바꿀 제품이 GenRank 1~5위예요 | [`src/lib/data.ts` 77줄](src/lib/data.ts#L77), [`src/lib/swap.ts` 25줄](src/lib/swap.ts#L25) |
 | 데이터의 새 쓰임 | 새 사실과 근거 | 첫 화면의 "신림 월세 40만 원 방 51건 중 24건"과 동네별 막대 | [`src/lib/pages.ts` 72줄](src/lib/pages.ts#L72), [`src/components/Narrow.tsx` 8줄](src/components/Narrow.tsx#L8) |
-| 사용자와 문제 | 누가 언제 쓰는지 | 첫 화면 제목 아래 한 줄 | [`src/components/Hero.tsx` 10줄](src/components/Hero.tsx#L10) |
+| 사용자와 문제 | 누가 언제 쓰는지 | 첫 화면 제목 아래 첫 줄 | [`src/components/Hero.tsx` 10줄](src/components/Hero.tsx#L10) |
 | 사용자와 문제 | 다시 올 이유 | 첫 화면의 이번 주 순위, 방 보러 가는 날, 담아 둔 방. 자취 준비 목록에서 챙긴 것을 체크해 두고 이어서 봐요 | [`src/components/Again.tsx` 9줄](src/components/Again.tsx#L9), [`src/components/Weekly.tsx` 6줄](src/components/Weekly.tsx#L6), [`src/components/Changed.tsx` 10줄](src/components/Changed.tsx#L10), [`src/components/Took.tsx` 9줄](src/components/Took.tsx#L9), [`src/lib/took.ts` 4줄](src/lib/took.ts#L4) |
 | 핵심 기능 | 이어서 할 일 | 다른 순위로 바꾸기, 방 담기와 보내기, 그날 잴 것을 달력에 넣기 | [`src/components/Swaps.tsx` 10줄](src/components/Swaps.tsx#L10), [`src/components/Send.tsx` 20줄](src/components/Send.tsx#L20), [`src/lib/visit.ts` 36줄](src/lib/visit.ts#L36) |
-| 디자인과 만듦새 | 휴대폰 화면에 맞추기 | 가로 넘침, 누르는 칸 높이, 첫 화면에 보이는 것을 쟀어요. 아래 [화면을 재 본 값](#screen-check)에 적었어요 | [`src/styles/app.css` 7줄](src/styles/app.css#L7) |
+| 디자인과 만듦새 | 휴대폰 화면에 맞추기 | 무엇을 왜 이 순서로 놓았는지와 정한 색, 글자 크기, 여백을 [DESIGN.md](DESIGN.md)에 적었어요. 자리, 가로 넘침, 글자 대비, 누르는 칸은 스크립트로 재요. 위의 [휴대폰 화면](#휴대폰-화면)에도 있어요 | [`scripts/measure.mjs`](scripts/measure.mjs), [`src/styles/app.css` 596줄](src/styles/app.css#L596), [`src/styles/tokens.css` 67~73줄](src/styles/tokens.css#L67-L73) |
 | 검색 노출 | 첫 HTML에 내용, 페이지마다 제목과 설명 | 지역, 살림, 제품, 자취 질문마다 따로 열리는 주소 | [`src/lib/pages.ts` 147줄](src/lib/pages.ts#L147), [`src/lib/asks.ts` 7줄](src/lib/asks.ts#L7), [`src/lib/site.ts` 9줄](src/lib/site.ts#L9), [`src/app/sitemap.ts` 7줄](src/app/sitemap.ts#L7) |
 | 검색 노출 | 공유 그림 | 페이지마다 그 방과 결과, 또는 AI가 꼽은 이름을 그린 그림 | [`src/app/og/[file]/route.tsx` 21줄](src/app/og/%5Bfile%5D/route.tsx#L21) |
 | 검색 노출 | 구조화 데이터 | 제품 크기, 순위, 방 크기 자료, 질문과 답 | [`src/lib/ld.ts` 13~32줄](src/lib/ld.ts#L13-L32) |
-| GenRank.com 연결 | GenRank 링크와 측정 주 | 순위와 거기서 센 숫자 옆마다 그 질문의 링크와 주 | [`src/components/RankCite.tsx` 9줄](src/components/RankCite.tsx#L9), [`src/components/When.tsx` 5줄](src/components/When.tsx#L5) |
+| GenRank.com 연결 | GenRank 링크와 측정 주 | 순위와 거기서 센 숫자 옆마다 그 질문의 링크와 주, 이름마다 GenRank의 그 이름 페이지. 화면마다 센 수는 위의 [링크 표](#화면마다-genrank로-가는-링크)에 있어요 | [`src/components/RankCite.tsx` 9줄](src/components/RankCite.tsx#L9), [`src/components/When.tsx` 5줄](src/components/When.tsx#L5), [`src/lib/genrank.ts` 2줄](src/lib/genrank.ts#L2) |
 | GenRank.com 연결 | 저장과 주간 갱신 | 매일 아침 새 주를 확인하고, 실패하면 지난주 결과를 둬요 | [`.github/workflows/weekly.yml` 7줄](.github/workflows/weekly.yml#L7) |
 | 안정성 | 키 숨기기 | 키는 수집할 때만 환경 변수에서 읽어요. 올리기 전에 파일과 커밋 기록을 검사해요 | [`scripts/lib/genrank.mjs` 27줄](scripts/lib/genrank.mjs#L27), [`scripts/check-keys.mjs` 12줄](scripts/check-keys.mjs#L12) |
 | 안정성 | 느린 응답과 실패 | "자료를 가져오고 있어요", "다시 가져오기" 단추. 화면이 멈추면 "다시 해 보기" 단추 | [`src/components/LoadNotice.tsx` 12~13줄](src/components/LoadNotice.tsx#L12-L13), [`src/app/error.tsx` 12줄](src/app/error.tsx#L12) |
@@ -398,6 +511,7 @@ http://localhost:3210 을 열면 돼요.
 | `npm run preview` | 만든 페이지 보기(http://localhost:3211) |
 | `npm test` | 자리 찾기, 문 열기, 숫자, 페이지 확인(빌드한 뒤에) |
 | `npm run check:pages` | 모든 페이지의 링크, 제목, 공유 그림 확인 |
+| `npm run measure` | 빌드한 화면을 Chrome으로 재서 DESIGN.md의 표 바꾸기 |
 | `npm run check:keys` | 파일과 커밋 기록에 키가 없는지 확인 |
 
 <details>
@@ -420,21 +534,6 @@ npm run build
 ```
 
 </details>
-
-<a id="screen-check"></a>
-
-**화면을 재 본 값**
-
-2026년 12월 31일에 빌드한 화면을 Chrome으로 쟀고, 가로 넘침은 2027년 1월 1일에 첫 화면, 계산 방법, 세탁건조기, 자취 준비, 관악구 다섯 쪽에서 다시 쟀어요. 휴대폰은 폭 390px 흉내 화면이고, 실제 휴대폰에서 잰 값은 아니에요.
-
-| 잰 것 | 값 |
-|---|---|
-| 폭 320, 390, 820, 1180, 1280px에서 가로 넘침 | 없음 |
-| 폭 390px에서 누르는 칸의 높이 | 머리줄 단추 44px, 살림의 "방에 놓기" 44px, 그 밖의 단추와 고르는 칸도 44px 이상. 바닥 그림의 TV처럼 작은 살림은 그림이 32px이고 누르는 자리만 44px |
-| 폭 390px, 높이 844px 첫 화면에 스크롤 없이 보이는 것 | 3D 방, "신림 월세 40만 원 방 51건 중 24건"과 GenRank 링크와 측정 주, 다시 올 때 볼 것 네 가지, 고른 조건, 바닥 그림의 윗부분 |
-| 느린 연결(초당 200KB, CPU 4배 느리게)에서 첫 글자가 보이는 때(세 번 잰 가운데값) | 1.9초 |
-| 같은 조건에서 화면이 밀린 정도(CLS) | 0.001 이하 |
-| PC 3D를 화면 가득 돌릴 때 한 장면(Intel UHD 620, 1920 x 1080) | 16.7ms, 초당 60번 |
 
 3D를 못 여는 브라우저에서는 까닭과 다시 여는 방법을 알려 주고, 위에서 본 그림은 그대로 쓸 수 있어요.
 
@@ -467,6 +566,8 @@ npm run build
 ## AI 도구를 쓴 범위
 
 Claude Code로 코드와 시험, 화면 문구 초안, 자료 조사를 했어요. 3D 방과 가구 모양은 Claude의 3D Builds로 만들어 코드로 옮겼고, 화면은 dangto-design 스킬의 규칙을 따랐어요. 주제와 쓰는 사람, 2D로 놓고 3D로 체험하는 순서, 옵션과 집 종류, 첫 화면 구성은 사람이 정했어요.
+
+로고와 앱 아이콘: ChatGPT 이미지 생성
 
 [시연 영상](https://youtu.be/7JmaAfyqv2c)은 실제 서비스를 녹화한 화면이에요. 녹화는 Codex의 Capture로, 편집은 HyperFrames와 FFmpeg로 했고, 자막 배치와 확대, 검수를 AI가 도왔어요.
 

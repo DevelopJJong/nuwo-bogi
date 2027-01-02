@@ -8,6 +8,7 @@ import { RankCite } from '@/components/RankCite.tsx';
 import { RentFit } from '@/components/RentFit.tsx';
 import { items, rules, week } from '@/lib/data.ts';
 import type { ItemKey } from '@/lib/furnish.ts';
+import { nameUrl } from '@/lib/genrank.ts';
 import { listLd } from '@/lib/ld.ts';
 import { BRAND_ONLY, changeOf, groundOf, HOME, itemAnswer, itemNote, itemStory, planHref, productPath, totalOf, withProduct } from '@/lib/pages.ts';
 import { meta } from '@/lib/site.ts';
@@ -56,6 +57,7 @@ export default async function ItemPage({ params }: Props) {
                   </tr>); })}
               </tbody>
             </table></div>
+            <p className="sub">GenRank에서 이름별로 보기: {info.choices.map((c, i) => <span key={c.id}>{i > 0 && ', '}<a href={nameUrl(c.slug)}>{c.name}</a></span>)}</p>
             <a className="dt-btn dt-btn--primary" href={planHref(HOME, best.index === first.index && key !== 'washer' ? {} : withProduct(best))}>{best.index === first.index ? '내 방에 놓아 보기' : `${best.choice.rank}위로 바꿔 내 방에 놓아 보기`}</a>
             {BRAND_ONLY.includes(key) && <p className="sub">AI 추천은 브랜드까지예요. 크기는 그 브랜드의 {info.label} 하나로 그렸어요.</p>}
           </section>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   // 검색 등록 확인용. 값이 없으면 태그를 넣지 않는다
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined, other: process.env.NAVER_SITE_VERIFICATION ? { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } : undefined },
   ...meta('/', `${NAME}: AI 추천 살림으로 해 보는 원룸 가구 배치`,
-    '내 보증금과 월세로 구할 원룸에 AI가 추천한 침대, 냉장고, 소파를 실제 크기로 놓고 누워 봐요. 출처 GenRank.com, 국토교통부 실거래가.', 'home'),
+    'AI가 추천한 침대, 냉장고, 소파를 방에 실제 크기로 놓아 보고 누워 봐요. 방은 내 보증금과 월세로 구할 원룸 크기예요. 출처 GenRank.com, 국토교통부 실거래가.', 'home'),
 };
 export const viewport: Viewport = {
   viewportFit: 'cover', colorScheme: 'light dark',

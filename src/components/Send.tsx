@@ -24,7 +24,7 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
     const to = link(), text = `${about}. ${title}.`;
     setUrl('');
     if (touch() && navigator.share) {
-      try { await navigator.share({ title: '내 보증금으로 누워 보기', text, url: to }); setSaid(''); return; } catch (e) { if (quit(e)) return; }
+      try { await navigator.share({ title: '누워보기', text, url: to }); setSaid(''); return; } catch (e) { if (quit(e)) return; }
     }
     try { await navigator.clipboard.writeText(`${text}\n${to}`); setSaid('주소를 복사했어요. 대화창에 붙여 넣으면 이 방이 그대로 열려요.'); }
     catch { setSaid('주소를 복사하지 못했어요. 아래 주소를 길게 눌러 복사해 주세요.'); setUrl(to); }
@@ -42,9 +42,9 @@ export function Send({ data, view, title, about, own, main, saved, label, link, 
           ...tagsOf(home, placed).map((t) => ({ text: [t.name], x: t.x, y: t.y })),
           ...placed.map((p) => ({ text: label(p.id) === '세탁건조기' ? ['세탁', '건조기'] : label(p.id).split(' ').slice(0, 3), x: p.rect.x + p.rect.w / 2, y: p.rect.y + (p.id === 'bed' ? p.rect.h - 16 : p.rect.h / 2) })),
         ].filter((l) => inside(l.x, l.y)).map((l) => ({ ...l, x: l.x - at!.x, y: l.y - at!.y })),
-        foot: ['내 보증금으로 누워 보기', `출처: GenRank.com ${data.week}${own ? '' : ', 국토교통부 실거래가'}`],
+        foot: ['누워보기', `출처: GenRank.com ${data.week}${own ? '' : ', 국토교통부 실거래가'}`],
       });
-      const file = new File([blob], '누워 보기.png', { type: 'image/png' });
+      const file = new File([blob], '누워보기.png', { type: 'image/png' });
       if (touch() && navigator.canShare?.({ files: [file] })) {
         try { await navigator.share({ files: [file] }); setSaid(''); return; } catch (err) { if (quit(err)) return; }
       }

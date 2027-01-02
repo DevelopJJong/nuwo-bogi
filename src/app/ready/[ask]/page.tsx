@@ -4,6 +4,7 @@ import { Ld } from '@/components/Ld.tsx';
 import { RankCite } from '@/components/RankCite.tsx';
 import { Week } from '@/components/When.tsx';
 import { agree, answerOf, askNote, asks, backing, nearOf, sinceLast, WEEK } from '@/lib/asks.ts';
+import { nameUrl } from '@/lib/genrank.ts';
 import { askedLd, listLd } from '@/lib/ld.ts';
 import { items } from '@/lib/data.ts';
 import { itemAnswer, label, narrow, planHref, total } from '@/lib/pages.ts';
@@ -34,9 +35,9 @@ export default async function AskPage({ params }: Props) {
             <p>“{a.text}”라고 물은 답변 {a.answers}개로 매겼어요. <a href={a.url}>GenRank <Week t={WEEK} /></a>{a.weeks < 2 && '. 한 주만 잰 결과예요'}</p>
             <table className="rents goods">
               <thead><tr><th scope="col">AI 추천 순위</th><th scope="col">나온 답변</th><th scope="col">말한 AI</th></tr></thead>
-              <tbody>{a.more.map((t, i) => <tr key={t.name}><th scope="row"><span>{i + 1}위 {t.name}</span></th><td><b>{t.mentions}</b>/{a.answers}</td><td>{t.ai}개</td></tr>)}</tbody>
+              <tbody>{a.more.map((t, i) => <tr key={t.slug}><th scope="row"><span>{i + 1}위 <a href={nameUrl(t.slug)}>{t.name}</a></span></th><td><b>{t.mentions}</b>/{a.answers}</td><td>{t.ai}개</td></tr>)}</tbody>
             </table>
-            <p className="sub">답변에서 먼저 나올수록 순위가 높아요. 두 번 이상 나온 이름만 적었어요. <a href="/how#rank">순위를 매긴 방법</a></p>
+            <p className="sub">답변에서 먼저 나올수록 순위가 높아요. 두 번 이상 나온 이름만 적었고, 누르면 GenRank의 그 이름 페이지로 가요. <a href="/how#rank">순위를 매긴 방법</a></p>
           </section>
           <section className="block" aria-labelledby="by">
             <h2 id="by">{agree(a)}</h2>
